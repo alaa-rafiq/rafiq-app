@@ -1,15 +1,26 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, NavLink, Outlet } from "react-router-dom";
 import { useLang } from "../i18n";
 import { useAuth } from "../auth";
 import { db } from "../data/db";
-import { useAsync, useFmt, useLogDose, useToday, Time } from "../lib/hooks";
+import { currentDaypart, useAsync, useFmt, useLogDose, useToday, Time } from "../lib/hooks";
 import { searchDrugs } from "../lib/api";
 import { Avatar, Badge, Btn, Card, Empty, Icon, LangSwitch, Logo, PageHead, ProgressRing, Skel, StatusBadge } from "../components/ui";
-import { DoneArt, SunArt } from "../components/art";
+import { DoneArt, MoonArt, SunArt } from "../components/art";
 
 export function PatientShell() {
   const { t } = useLang();
+  useEffect(() => {
+    const apply = () => {
+      document.documentElement.dataset.daypart = currentDaypart();
+    };
+    apply();
+    const id = setInterval(apply, 60000);
+    return () => {
+      clearInterval(id);
+      delete document.documentElement.dataset.daypart;
+    };
+  }, []);
   const tabs: [string, string, string, boolean][] = [
     ["/patient", "home", "common.home", true],
     ["/patient/today", "calendar", "nav.today", false],
@@ -56,7 +67,7 @@ export function PatientHome() {
   return (
     <>
       <Card tone="hero" className="greet rise">
-        <SunArt />
+        {currentDaypart(view.now) === "evening" ? <MoonArt /> : <SunArt />}
         <div>
           <h1>
             {greeting}

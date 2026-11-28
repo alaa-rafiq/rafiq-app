@@ -50,6 +50,16 @@ export function useLogDose(reload: () => Promise<void>) {
   };
 }
 
+
+// Calm time-of-day theme: "morning" (default) or "evening" (17:00-05:00).
+// localStorage "rafiq.daypart" can force a value (testing / future settings toggle).
+export function currentDaypart(now = new Date()): "morning" | "evening" {
+  const forced = localStorage.getItem("rafiq.daypart");
+  if (forced === "morning" || forced === "evening") return forced;
+  const h = now.getHours();
+  return h >= 17 || h < 5 ? "evening" : "morning";
+}
+
 const LRI = "⁦";
 const PDI = "⁩";
 

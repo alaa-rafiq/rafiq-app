@@ -326,6 +326,10 @@ export function CaregiverHome() {
     { taken: 0, total: 0, overdue: 0, expected: 0, weekTaken: 0 },
   );
   const pct = totals.expected > 0 ? Math.round((totals.weekTaken / totals.expected) * 100) : null;
+  const nowAlerts = viewable.flatMap((l: any) => {
+    const v = multi.views[l.patient_profile_id];
+    return v ? v.overdue.map((ev: any) => ({ key: ev.key, name: l.patient_name, med: v.nameOf(ev.medId), at: ev.at })) : [];
+  });
   const stats: [string, string, string, string][] = [
     ["users", String(active.length), "caregiver.statPatients", ""],
     ["pill", `${totals.taken}/${totals.total}`, "caregiver.statDoses", "yellow"],
@@ -361,6 +365,24 @@ export function CaregiverHome() {
         </h1>
         <p className="lead muted">{t("caregiver.patientsHeading")}</p>
       </div>
+      {nowAlerts.length > 0 && (
+        <Card tone="bad" className="dose-alert rise" role="alert">
+          <h2>
+            <Icon name="alert" size={24} />
+            {t("caregiver.alertMissedTitle", { n: nowAlerts.length })}
+          </h2>
+          <ul>
+            {nowAlerts.slice(0, 3).map((a: any) => (
+              <li key={a.key}>
+                <bdi>{a.name}</bdi>
+                {" — "}
+                <bdi>{a.med}</bdi> · <Time d={a.at} />
+              </li>
+            ))}
+          </ul>
+          <small className="muted">{t("caregiver.alertMissedNote")}</small>
+        </Card>
+      )}
       {links.error && (
         <p className="error" role="alert">
           {t("caregiver.loadError")}

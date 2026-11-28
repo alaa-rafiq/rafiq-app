@@ -150,6 +150,8 @@ export const en: typeof import("./ar").ar = {
     "noData": "Not enough data yet",
     "last7": "Last 7 days",
     "needsLog": "{n} need recording",
+    "alertMissedTitle": "Alert: {n} missed dose(s) need follow-up",
+    "alertMissedNote": "Alerts are in-app for now; instant phone notifications and SMS will come with the backend connection.",
     "nextAt": "Next {time}",
     "activeMeds": "{n} active medications",
     "adherenceNote": "Share of due doses recorded as taken.",
