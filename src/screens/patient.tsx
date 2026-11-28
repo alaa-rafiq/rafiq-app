@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, NavLink, Outlet } from "react-router-dom";
+import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import { useLang } from "../i18n";
 import { useAuth } from "../auth";
 import { db } from "../data/db";
@@ -27,6 +27,8 @@ export function PatientShell() {
     ["/patient/meds", "pill", "nav.meds", false],
     ["/patient/settings", "user", "nav.me", false],
   ];
+  const { pathname } = useLocation();
+  const activeTab = Math.max(0, tabs.findIndex(([to, , , end]) => (end ? pathname === to : pathname.startsWith(to))));
   return (
     <div className="p-shell">
       <a className="skip" href="#main">
@@ -40,6 +42,7 @@ export function PatientShell() {
         <Outlet />
       </main>
       <nav className="tabbar" aria-label={t("nav.main")}>
+        <span className="tab-glider" style={{ "--tab": activeTab } as any} aria-hidden="true" />
         {tabs.map(([to, icon, label, end]) => (
           <NavLink key={to} to={to} end={end} className="tab">
             <Icon name={icon} size={26} />
@@ -220,7 +223,7 @@ export function TodayView({ patientId, canLog }: { patientId: string; canLog: bo
         {doses.map((dose, i) => {
           const state = states[i];
           return (
-            <Card key={dose.key} className={`dose dose-${state} rise`} style={{ "--i": i } as any}>
+            <Card key={dose.key} className={`dose dose-${state} rise${logger.done === dose.key ? " just-taken" : ""}`} style={{ "--i": i } as any}>
               <div className="dose-time">
                 <Time d={dose.at} />
               </div>

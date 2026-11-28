@@ -36,16 +36,24 @@ export function useToday(patientId: string | undefined) {
 export function useLogDose(reload: () => Promise<void>) {
   const [busy, setBusy] = useState("");
   const [fail, setFail] = useState(false);
+  const [done, setDone] = useState("");
   return {
     busy,
     fail,
+    done,
     record: async (ev: { key: string; scheduleId: string; at: Date }, status: string) => {
       setBusy(ev.key + status);
       setFail(false);
       const res = await logDose(ev.scheduleId, ev.at, status);
       setBusy("");
       if (res.error) setFail(true);
-      else await reload();
+      else {
+        if (status === "taken") {
+          setDone(ev.key);
+          window.setTimeout(() => setDone(""), 1400);
+        }
+        await reload();
+      }
     },
   };
 }
