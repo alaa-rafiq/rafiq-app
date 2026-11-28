@@ -1,0 +1,227 @@
+import { useState } from "react";
+import { Link, useParams } from "react-router-dom";
+import { useLang } from "../i18n";
+import { useAuth } from "../auth";
+import { useAsync } from "../lib/hooks";
+import { getDrug, searchDrugs } from "../lib/api";
+import { Badge, Card, Empty, Field, PageHead, Skel } from "../components/ui";
+import { Icon } from "../components/Icon";
+
+const FACT_SECTIONS: [string, string][] = [
+  ["boxed_warning", "alert"],
+  ["indication", "check"],
+  ["mechanism", "activity"],
+  ["side_effect", "info"],
+  ["contraindication", "x"],
+  ["precaution", "shield"],
+];
+
+function ReviewNote() {
+  const { t } = useLang();
+  return (
+    <p className="review-note" role="note">
+      <Icon name="alert" size={22} />
+      <span>{t("library.disclaimer")}</span>
+    </p>
+  );
+}
+
+export function Library() {
+  const { t } = useLang();
+  const { role } = useAuth();
+  const [query, setQuery] = useState("");
+  const { data, error, loading } = useAsync(() => searchDrugs(query), [query]);
+
+  return (
+    <>
+      <PageHead title={t("library.title")} sub={data ? t("library.count", { n: data.drugs.length }) : undefined} icon="book" />
+      <ReviewNote />
+      <Field id="q" type="search" icon="search" label={t("library.search")} value={query} onChange={(e) => setQuery(e.target.value)} dir="ltr" autoComplete="off" />
+      {error && (
+        <p className="error" role="alert">
+          {t("library.error")}
+        </p>
+      )}
+      {loading && !data && (
+        <>
+          <Skel h={96} />
+          <Skel h={96} />
+        </>
+      )}
+      {!loading && !error && data?.drugs.length === 0 && (
+        <Card>
+          <Empty icon="search" title={t("library.none")} />
+        </Card>
+      )}
+      <div className="stack">
+        {data?.drugs.map((drug: any, i: number) => (
+          <Link key={drug.id} to={`/${role}/library/${drug.id}`} className="card druglink rise" style={{ "--i": i } as any}>
+            <span className="iconwrap yellow">
+              <Icon name="pill" size={28} />
+            </span>
+            <div>
+              <h2>
+                <bdi>{drug.generic_name}</bdi>
+              </h2>
+              <p className="muted">
+                <bdi>{drug.drug_class}</bdi>
+                {data.brands[drug.id] ? (
+                  <>
+                    {" "}
+                    · <bdi>{data.brands[drug.id].join(", ")}</bdi>
+                  </>
+                ) : null}
+              </p>
+            </div>
+            <Icon name="chevron" size={24} className="chev" />
+          </Link>
+        ))}
+      </div>
+    </>
+  );
+}
+
+export function DrugDetail() {
+  const { id } = useParams();
+  const { t } = useLang();
+  const { role } = useAuth();
+  const { data, error } = useAsync(() => getDrug(id ?? ""), [id]);
+
+  if (error)
+    return (
+      <p className="error" role="alert">
+        {t("library.error")}
+      </p>
+    );
+  if (!data)
+    return (
+      <>
+        <Skel h={200} />
+        <Skel h={140} />
+      </>
+    );
+
+  const { drug, brands, forms, facts, sources } = data;
+  const sourceNums = new Map<string, number>();
+  const numOf = (sid: string) => {
+    if (!sourceNums.has(sid)) sourceNums.set(sid, sourceNums.size + 1);
+    return sourceNums.get(sid)!;
+  };
+  const sup = (sid: string) => (
+    <sup className="src-sup">
+      <a href={`#src-${sid}`}>[{numOf(sid)}]</a>
+    </sup>
+  );
+
+  const usedSources = Array.from(sourceNums.entries())
+    .sort((a, b) => a[1] - b[1])
+    .map(([sid]) => sources.find((s: any) => s.id === sid))
+    .filter(Boolean);
+
+  return (
+    <>
+      <p>
+        <Link to={`/${role}/library`} className="row">
+          <Icon name="arrow" size={20} className="flip-both" />
+          {t("nav.back")}
+        </Link>
+      </p>
+      <Card className="drug-head rise">
+        <div className="pkg-placeholder" role="img" aria-label={t("library.image")}>
+          <Icon name="pill" size={40} />
+          <strong>{t("library.image")}</strong>
+          <small>{t("library.imageNote")}</small>
+        </div>
+        <div>
+          <h1>
+            <bdi>{drug.generic_name}</bdi>
+          </h1>
+          <p>
+            <strong>{t("library.ingredient")}:</strong> <bdi>{drug.active_ingredient}</bdi>
+          </p>
+          <p>
+            <strong>{t("library.cls")}:</strong> <bdi>{drug.drug_class}</bdi>
+          </p>
+          <p>
+            <strong>{t("library.brands")}:</strong>{" "}
+            {brands.map((b: any, i: number) => (
+              <span key={b.brand_name}>
+                {i ? ", " : ""}
+                <bdi>
+                  {b.brand_name} ({b.region})
+                </bdi>
+                {sup(b.source_id)}
+              </span>
+            ))}
+          </p>
+          {drug.review_status !== "pharmacist_reviewed" && (
+            <Badge tone="warn" icon="alert">
+              {t("library.draft")}
+            </Badge>
+          )}
+        </div>
+      </Card>
+      <ReviewNote />
+      <Card className="fact-card">
+        <h2>
+          <Icon name="pill" size={22} />
+          {t("library.forms")}
+        </h2>
+        <ul className="list">
+          {forms.map((f: any) => (
+            <li key={f.id}>
+              <bdi>
+                {f.dosage_form} ({f.route})
+              </bdi>
+              : {f.strength ? <bdi>{f.strength}</bdi> : <em>{t("library.strengthSee")}</em>}
+              {sup(f.source_id)}
+            </li>
+          ))}
+        </ul>
+      </Card>
+      {FACT_SECTIONS.map(([category, icon], i) => {
+        const rows = facts.filter((f: any) => f.category === category);
+        if (rows.length === 0) return null;
+        return (
+          <Card key={category} className={`fact-card rise${category === "boxed_warning" ? " boxed" : ""}`} style={{ "--i": i } as any}>
+            <h2>
+              <Icon name={icon} size={22} />
+              {t(`library.${category}`)}
+            </h2>
+            <ul>
+              {rows.map((f: any) => (
+                <li key={f.fact_text}>
+                  <bdi>{f.fact_text}</bdi>
+                  {sup(f.source_id)}
+                </li>
+              ))}
+            </ul>
+          </Card>
+        );
+      })}
+      <Card>
+        <details open>
+          <summary className="sum">
+            <h2 style={{ display: "inline-flex" }}>
+              <Icon name="file" size={22} />
+              {t("library.sources")}
+            </h2>
+          </summary>
+          <ol className="srclist" dir="ltr">
+            {usedSources.map(
+              (s: any) =>
+                s && (
+                  <li key={s.id} id={`src-${s.id}`}>
+                    {s.title}. {s.publisher}. {s.label_version}. {t("library.accessed")} {s.accessed_on}.{" "}
+                    <a href={s.url} target="_blank" rel="noopener noreferrer">
+                      {s.url}
+                    </a>
+                  </li>
+                ),
+            )}
+          </ol>
+        </details>
+      </Card>
+    </>
+  );
+}

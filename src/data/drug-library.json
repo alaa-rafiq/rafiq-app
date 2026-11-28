@@ -1,0 +1,785 @@
+{
+  "_note": "Compiled 2026-11-25 from official-label excerpts retrieved via web search (not full-label review). Every fact, brand, and formulation carries a source id. review_status stays draft_unreviewed until a pharmacist signs off.",
+  "sources": [
+    {
+      "id": "fda-aricept-2012",
+      "title": "ARICEPT (donepezil) tablets / ODT prescribing information",
+      "publisher": "U.S. FDA (Drugs@FDA)",
+      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2012/020690s035,021720s008,022568s005lbl.pdf",
+      "doc_type": "regulator_label",
+      "label_version": "Revised 2/2012 (FDA notes it may not be the latest label)"
+    },
+    {
+      "id": "dc-aricept",
+      "title": "Aricept Tablets prescribing information",
+      "publisher": "Drugs.com (republished PI)",
+      "url": "https://www.drugs.com/pro/aricept-tablets.html",
+      "doc_type": "secondary_label_copy",
+      "label_version": "Revised 11/2022"
+    },
+    {
+      "id": "dc-aricept-odt",
+      "title": "Aricept ODT prescribing information",
+      "publisher": "Drugs.com (republished PI)",
+      "url": "https://www.drugs.com/pro/aricept-odt.html",
+      "doc_type": "secondary_label_copy",
+      "label_version": "not stated"
+    },
+    {
+      "id": "dc-aricept-os",
+      "title": "Aricept Oral Solution prescribing information",
+      "publisher": "Drugs.com (republished PI)",
+      "url": "https://drugs.com/pro/aricept-oral-solution.html",
+      "doc_type": "secondary_label_copy",
+      "label_version": "Last updated 3/25/2024"
+    },
+    {
+      "id": "mirror-aricept",
+      "title": "ARICEPT full prescribing information (label mirror)",
+      "publisher": "chemoinfo.ipmc.cnrs.fr (mirror of FDA label)",
+      "url": "https://chemoinfo.ipmc.cnrs.fr/MOLDB/labels/20690.pdf",
+      "doc_type": "label_mirror",
+      "label_version": "not stated"
+    },
+    {
+      "id": "nia-idaho",
+      "title": "Alzheimer's Medications: Dosage and Side Effects (fact sheet)",
+      "publisher": "National Institute on Aging fact sheet, hosted by Idaho Commission on Aging",
+      "url": "https://aging.idaho.gov/wp-content/uploads/2018/09/alzheimers-disease-medications-fact-sheet-1.pdf",
+      "doc_type": "government_fact_sheet",
+      "label_version": "2018 copy"
+    },
+    {
+      "id": "nia-govdocs",
+      "title": "Alzheimer's Medications fact sheet (govdocs archive copy)",
+      "publisher": "National Institute on Aging (archive copy)",
+      "url": "https://corpora.tika.apache.org/base/docs/govdocs1/509/509744.pdf",
+      "doc_type": "government_fact_sheet",
+      "label_version": "older copy"
+    },
+    {
+      "id": "fda-exelon-caps-2015",
+      "title": "EXELON capsules / oral solution prescribing information",
+      "publisher": "U.S. FDA (Drugs@FDA)",
+      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2015/020823s032,021025s022lbl.pdf",
+      "doc_type": "regulator_label",
+      "label_version": "Revised 1/2015 (may not be latest)"
+    },
+    {
+      "id": "fda-exelon-patch-2016",
+      "title": "EXELON PATCH prescribing information",
+      "publisher": "U.S. FDA (Drugs@FDA)",
+      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2016/022083s023lbl.pdf",
+      "doc_type": "regulator_label",
+      "label_version": "2016 (may not be latest)"
+    },
+    {
+      "id": "dc-exelon-patch",
+      "title": "Exelon Patch prescribing information",
+      "publisher": "Drugs.com (republished PI)",
+      "url": "https://www.drugs.com/pro/exelon-patch.html",
+      "doc_type": "secondary_label_copy",
+      "label_version": "Last updated 5/18/2026"
+    },
+    {
+      "id": "hc-exelon-patch",
+      "title": "EXELON PATCH product monograph",
+      "publisher": "Health Canada (Drug Product Database)",
+      "url": "https://pdf.hres.ca/dpd_pm/00013580.PDF",
+      "doc_type": "regulator_label",
+      "label_version": "not stated"
+    },
+    {
+      "id": "ph-exelon-patch",
+      "title": "EXELON PATCH prescribing information (DRP-7419)",
+      "publisher": "Philippine FDA",
+      "url": "https://verification.fda.gov.ph/files/DRP-7419_PI_01.pdf",
+      "doc_type": "regulator_label",
+      "label_version": "not stated"
+    },
+    {
+      "id": "fda-razadyne-2017",
+      "title": "RAZADYNE ER / RAZADYNE prescribing information",
+      "publisher": "U.S. FDA (Drugs@FDA)",
+      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2017/021169orig1s032,021224orig1s030,021615orig1s023lbl.pdf",
+      "doc_type": "regulator_label",
+      "label_version": "2017 (FDA notes it may not be the latest label)"
+    },
+    {
+      "id": "dc-razadyne",
+      "title": "Razadyne prescribing information",
+      "publisher": "Drugs.com (republished PI)",
+      "url": "https://www.drugs.com/pro/razadyne.html",
+      "doc_type": "secondary_label_copy",
+      "label_version": "Revised 10/2022"
+    },
+    {
+      "id": "dc-galantamine",
+      "title": "Galantamine tablets prescribing information",
+      "publisher": "Drugs.com (republished PI)",
+      "url": "https://drugs.com/pro/galantamine.html",
+      "doc_type": "secondary_label_copy",
+      "label_version": "Revised 1/2022"
+    },
+    {
+      "id": "dc-galantamine-mono",
+      "title": "Galantamine (monograph)",
+      "publisher": "Drugs.com (AHFS-style monograph)",
+      "url": "https://www.drugs.com/monograph/galantamine.html",
+      "doc_type": "drug_monograph",
+      "label_version": "not stated"
+    },
+    {
+      "id": "fda-namenda-2013",
+      "title": "NAMENDA tablets / oral solution prescribing information",
+      "publisher": "U.S. FDA (Drugs@FDA)",
+      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2013/021487s010s012s014%2c021627s008lbl.pdf",
+      "doc_type": "regulator_label",
+      "label_version": "Revised 10/2013 (may not be latest)"
+    },
+    {
+      "id": "dm-namenda-xr",
+      "title": "NAMENDA XR (memantine) extended-release capsules label",
+      "publisher": "DailyMed (U.S. National Library of Medicine)",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=617dcd31-3215-4dd8-9b6e-d888d3bf30f3",
+      "doc_type": "regulator_label",
+      "label_version": "Updated 7/16/2014; revised 3/2016"
+    },
+    {
+      "id": "dc-namenda",
+      "title": "Namenda prescribing information",
+      "publisher": "Drugs.com (republished PI)",
+      "url": "https://www.drugs.com/pro/namenda.html",
+      "doc_type": "secondary_label_copy",
+      "label_version": "Revised 11/2018"
+    },
+    {
+      "id": "gc-namenda",
+      "title": "Namenda (memantine hydrochloride) tablet label",
+      "publisher": "Guideline Central (republished DailyMed label)",
+      "url": "https://www.guidelinecentral.com/drug/b9f27baf-aa2a-443a-9ef5-e002d23407ba",
+      "doc_type": "label_mirror",
+      "label_version": "not stated"
+    },
+    {
+      "id": "fda-leqembi-2026",
+      "title": "LEQEMBI (lecanemab-irmb) prescribing information",
+      "publisher": "U.S. FDA (Drugs@FDA)",
+      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/761375s001lbl.pdf",
+      "doc_type": "regulator_label",
+      "label_version": "Revised 7/2026"
+    },
+    {
+      "id": "fda-leqembi-2023",
+      "title": "LEQEMBI (lecanemab-irmb) initial prescribing information",
+      "publisher": "U.S. FDA (Drugs@FDA)",
+      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2023/761269s000lbl.pdf",
+      "doc_type": "regulator_label",
+      "label_version": "Revised 1/2023 (superseded; FDA notes it may not be the latest)"
+    },
+    {
+      "id": "dm-leqembi",
+      "title": "LEQEMBI (lecanemab) injection label",
+      "publisher": "DailyMed (U.S. National Library of Medicine)",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9d1ff786-e577-410a-a273-c4d7d0e4e975",
+      "doc_type": "regulator_label",
+      "label_version": "Updated 7/21/2026"
+    },
+    {
+      "id": "fda-leqembi-news-home",
+      "title": "FDA Approves First At-home Starting Dose for Alzheimer's Disease Treatment",
+      "publisher": "U.S. FDA",
+      "url": "https://www.fda.gov/drugs/news-events-human-drugs/fda-approves-first-home-starting-dose-alzheimers-disease-treatment",
+      "doc_type": "regulator_announcement",
+      "label_version": "n/a"
+    },
+    {
+      "id": "fda-leqembi-news-trad",
+      "title": "FDA Converts Novel Alzheimer's Disease Treatment to Traditional Approval",
+      "publisher": "U.S. FDA",
+      "url": "https://www.fda.gov/news-events/press-announcements/fda-converts-novel-alzheimers-disease-treatment-traditional-approval",
+      "doc_type": "regulator_announcement",
+      "label_version": "n/a"
+    },
+    {
+      "id": "mlp-lecanemab",
+      "title": "Lecanemab-irmb Injection",
+      "publisher": "MedlinePlus (U.S. National Library of Medicine)",
+      "url": "https://medlineplus.gov/druginfo/meds/a623004.html",
+      "doc_type": "patient_drug_info",
+      "label_version": "n/a"
+    },
+    {
+      "id": "fda-kisunla-pi",
+      "title": "KISUNLA (donanemab-azbt) prescribing information",
+      "publisher": "U.S. FDA",
+      "url": "https://fda.gov/media/180803/download",
+      "doc_type": "regulator_label",
+      "label_version": "Revised 7/2024 (may not be latest)"
+    },
+    {
+      "id": "fda-kisunla-news",
+      "title": "FDA approves treatment for adults with Alzheimer's disease",
+      "publisher": "U.S. FDA",
+      "url": "https://www.fda.gov/drugs/news-events-human-drugs/fda-approves-treatment-adults-alzheimers-disease",
+      "doc_type": "regulator_announcement",
+      "label_version": "n/a"
+    },
+    {
+      "id": "lilly-kisunla-hcp",
+      "title": "Kisunla (donanemab-azbt) healthcare professional information",
+      "publisher": "Eli Lilly and Company (manufacturer)",
+      "url": "https://kisunla.lilly.com/hcp",
+      "doc_type": "manufacturer",
+      "label_version": "not stated"
+    },
+    {
+      "id": "lilly-kisunla-news",
+      "title": "Kisunla (donanemab-azbt)",
+      "publisher": "Eli Lilly and Company (manufacturer)",
+      "url": "https://www.lilly.com/news/media/kisunla",
+      "doc_type": "manufacturer",
+      "label_version": "not stated"
+    }
+  ],
+  "drugs": [
+    {
+      "id": "donepezil",
+      "generic_name": "Donepezil",
+      "active_ingredient": "Donepezil hydrochloride",
+      "drug_class": "Cholinesterase inhibitor",
+      "brands": [
+        {
+          "name": "Aricept",
+          "region": "US",
+          "source": "dc-aricept"
+        },
+        {
+          "name": "Aricept ODT",
+          "region": "US",
+          "source": "dc-aricept"
+        }
+      ],
+      "formulations": [
+        {
+          "form": "Film-coated tablet",
+          "route": "Oral",
+          "strength": "5 mg, 10 mg, 23 mg",
+          "source": "dc-aricept"
+        },
+        {
+          "form": "Orally disintegrating tablet (ODT)",
+          "route": "Oral",
+          "strength": "5 mg, 10 mg",
+          "source": "dc-aricept"
+        }
+      ],
+      "facts": [
+        {
+          "cat": "indication",
+          "text": "Treatment of dementia of the Alzheimer's type. Efficacy has been demonstrated in patients with mild, moderate, and severe Alzheimer's disease.",
+          "source": "dc-aricept-odt"
+        },
+        {
+          "cat": "mechanism",
+          "text": "Reversible inhibitor of acetylcholinesterase; postulated to exert its therapeutic effect by enhancing cholinergic function (increasing acetylcholine concentration). There is no evidence that it alters the course of the underlying dementing process.",
+          "source": "dc-aricept-os"
+        },
+        {
+          "cat": "side_effect",
+          "text": "Most common adverse reactions in clinical studies: nausea, diarrhea, insomnia, vomiting, muscle cramps, fatigue, and anorexia.",
+          "source": "mirror-aricept"
+        },
+        {
+          "cat": "side_effect",
+          "text": "Can cause vomiting; patients should be observed closely at initiation of treatment and after dose increases.",
+          "source": "dc-aricept-odt"
+        },
+        {
+          "cat": "contraindication",
+          "text": "Known hypersensitivity to donepezil hydrochloride or to piperidine derivatives.",
+          "source": "dc-aricept"
+        },
+        {
+          "cat": "precaution",
+          "text": "As a cholinesterase inhibitor, likely to exaggerate succinylcholine-type muscle relaxation during anesthesia.",
+          "source": "dc-aricept-odt"
+        },
+        {
+          "cat": "precaution",
+          "text": "Syncopal episodes have been reported in association with its use (see label section on cardiovascular conditions).",
+          "source": "mirror-aricept"
+        },
+        {
+          "cat": "precaution",
+          "text": "Cholinomimetics may cause bladder outflow obstruction.",
+          "source": "dc-aricept-odt"
+        },
+        {
+          "cat": "precaution",
+          "text": "The label has a warning section on neurological conditions including seizures (section 5.7); see the current label.",
+          "source": "dc-aricept-odt"
+        },
+        {
+          "cat": "precaution",
+          "text": "Based on animal data, may cause fetal harm (label section 8.1).",
+          "source": "dc-aricept"
+        }
+      ]
+    },
+    {
+      "id": "rivastigmine",
+      "generic_name": "Rivastigmine",
+      "active_ingredient": "Rivastigmine (tartrate in oral forms; base in the transdermal system)",
+      "drug_class": "Cholinesterase inhibitor",
+      "brands": [
+        {
+          "name": "Exelon",
+          "region": "US",
+          "source": "fda-exelon-caps-2015"
+        },
+        {
+          "name": "Exelon Patch",
+          "region": "US",
+          "source": "fda-exelon-patch-2016"
+        }
+      ],
+      "formulations": [
+        {
+          "form": "Capsule",
+          "route": "Oral",
+          "strength": "1.5 mg, 3 mg, 4.5 mg, 6 mg (rivastigmine base equivalent)",
+          "source": "fda-exelon-caps-2015"
+        },
+        {
+          "form": "Oral solution",
+          "route": "Oral",
+          "strength": "2 mg/mL",
+          "source": "fda-exelon-caps-2015"
+        },
+        {
+          "form": "Transdermal system (patch)",
+          "route": "Transdermal",
+          "strength": "4.6 mg/24 hours, 9.5 mg/24 hours, 13.3 mg/24 hours",
+          "source": "fda-exelon-patch-2016"
+        }
+      ],
+      "facts": [
+        {
+          "cat": "indication",
+          "text": "Alzheimer's disease dementia: capsules/oral solution are for mild to moderate disease; the patch is also for severe Alzheimer's disease.",
+          "source": "nia-idaho"
+        },
+        {
+          "cat": "indication",
+          "text": "Dementia associated with Parkinson's disease (listed in the patch label, section 1.2).",
+          "source": "fda-exelon-patch-2016"
+        },
+        {
+          "cat": "mechanism",
+          "text": "Cholinesterase inhibitor; prevents the breakdown of acetylcholine in the brain.",
+          "source": "nia-govdocs"
+        },
+        {
+          "cat": "side_effect",
+          "text": "Can cause gastrointestinal adverse reactions, including significant nausea, vomiting and diarrhea.",
+          "source": "dc-exelon-patch"
+        },
+        {
+          "cat": "side_effect",
+          "text": "Patch: application site reactions may occur; treatment should be discontinued if reactions spread beyond the patch size.",
+          "source": "fda-exelon-patch-2016"
+        },
+        {
+          "cat": "side_effect",
+          "text": "Weight loss can occur; the patient's weight should be monitored during therapy.",
+          "source": "hc-exelon-patch"
+        },
+        {
+          "cat": "contraindication",
+          "text": "Known hypersensitivity to rivastigmine, other carbamate derivatives, or other components of the formulation.",
+          "source": "fda-exelon-patch-2016"
+        },
+        {
+          "cat": "contraindication",
+          "text": "History of application site reaction with the rivastigmine patch suggestive of allergic contact dermatitis, in the absence of negative allergy testing.",
+          "source": "fda-exelon-caps-2015"
+        },
+        {
+          "cat": "precaution",
+          "text": "Concomitant use with metoclopramide, beta-blockers, or cholinomimetic and anticholinergic drugs is not recommended.",
+          "source": "fda-exelon-caps-2015"
+        },
+        {
+          "cat": "precaution",
+          "text": "Patch: medication errors resulting in overdose are a labeled warning (section 5.1).",
+          "source": "fda-exelon-patch-2016"
+        },
+        {
+          "cat": "precaution",
+          "text": "In cognitively impaired people, safe use of the patch may require supervision; patients and caregivers should be instructed in proper use.",
+          "source": "hc-exelon-patch"
+        },
+        {
+          "cat": "precaution",
+          "text": "As a cholinesterase inhibitor, likely to exaggerate succinylcholine-type muscle relaxation during anesthesia.",
+          "source": "hc-exelon-patch"
+        },
+        {
+          "cat": "precaution",
+          "text": "Care is needed in patients with sick sinus syndrome or conduction defects (sino-atrial or atrio-ventricular block).",
+          "source": "hc-exelon-patch"
+        },
+        {
+          "cat": "precaution",
+          "text": "In Parkinson's disease dementia, worsening of parkinsonian symptoms, particularly tremor, has been observed with capsules and may also occur with patches.",
+          "source": "ph-exelon-patch"
+        }
+      ]
+    },
+    {
+      "id": "galantamine",
+      "generic_name": "Galantamine",
+      "active_ingredient": "Galantamine hydrobromide",
+      "drug_class": "Cholinesterase inhibitor",
+      "brands": [
+        {
+          "name": "Razadyne",
+          "region": "US",
+          "source": "fda-razadyne-2017"
+        },
+        {
+          "name": "Razadyne ER",
+          "region": "US",
+          "source": "fda-razadyne-2017"
+        }
+      ],
+      "formulations": [
+        {
+          "form": "Tablet",
+          "route": "Oral",
+          "strength": null,
+          "strength_note": "Strengths not verified in sources reviewed; see the current label.",
+          "source": "fda-razadyne-2017"
+        },
+        {
+          "form": "Oral solution",
+          "route": "Oral",
+          "strength": null,
+          "strength_note": "Strengths not verified in sources reviewed; see the current label.",
+          "source": "fda-razadyne-2017"
+        },
+        {
+          "form": "Extended-release capsule",
+          "route": "Oral",
+          "strength": null,
+          "strength_note": "Strengths not verified in sources reviewed; see the current label.",
+          "source": "fda-razadyne-2017"
+        }
+      ],
+      "facts": [
+        {
+          "cat": "indication",
+          "text": "Treatment of mild to moderate dementia of the Alzheimer's type.",
+          "source": "fda-razadyne-2017"
+        },
+        {
+          "cat": "mechanism",
+          "text": "Cholinesterase inhibitor.",
+          "source": "nia-idaho"
+        },
+        {
+          "cat": "side_effect",
+          "text": "Most common adverse reactions (5% or more): nausea, vomiting, diarrhea, dizziness, headache, decreased appetite, and decreased weight.",
+          "source": "dc-galantamine"
+        },
+        {
+          "cat": "contraindication",
+          "text": "Known hypersensitivity to galantamine hydrobromide or to any excipients used in the formulation.",
+          "source": "dc-razadyne"
+        },
+        {
+          "cat": "precaution",
+          "text": "Serious skin reactions (Stevens-Johnson syndrome and acute generalized exanthematous pustulosis) have been reported.",
+          "source": "dc-razadyne"
+        },
+        {
+          "cat": "precaution",
+          "text": "Can cause nausea, vomiting, diarrhea, anorexia and weight loss; weight should be monitored during therapy.",
+          "source": "dc-razadyne"
+        },
+        {
+          "cat": "precaution",
+          "text": "In moderate hepatic impairment (Child-Pugh 7-9) the label says the dosage should generally not exceed 16 mg/day; see the label for hepatic impairment.",
+          "source": "fda-razadyne-2017"
+        },
+        {
+          "cat": "precaution",
+          "text": "Higher incidence of death than placebo was reported in two studies in patients with mild cognitive impairment who did not meet criteria for Alzheimer's disease; not FDA-approved for this use.",
+          "source": "dc-galantamine-mono"
+        },
+        {
+          "cat": "precaution",
+          "text": "Name confusion has occurred: the former trade name Reminyl was confused with Amaryl (glimepiride); the trade name was changed to Razadyne.",
+          "source": "dc-galantamine-mono"
+        }
+      ]
+    },
+    {
+      "id": "memantine",
+      "generic_name": "Memantine",
+      "active_ingredient": "Memantine hydrochloride",
+      "drug_class": "NMDA receptor antagonist",
+      "brands": [
+        {
+          "name": "Namenda",
+          "region": "US",
+          "source": "fda-namenda-2013"
+        },
+        {
+          "name": "Namenda XR",
+          "region": "US",
+          "source": "dm-namenda-xr"
+        }
+      ],
+      "formulations": [
+        {
+          "form": "Tablet",
+          "route": "Oral",
+          "strength": null,
+          "strength_note": "Strengths not verified in sources reviewed; see the current label.",
+          "source": "fda-namenda-2013"
+        },
+        {
+          "form": "Oral solution",
+          "route": "Oral",
+          "strength": "2 mg/mL",
+          "source": "fda-namenda-2013"
+        },
+        {
+          "form": "Extended-release capsule",
+          "route": "Oral",
+          "strength": null,
+          "strength_note": "Strengths not verified in sources reviewed; see the current label.",
+          "source": "dm-namenda-xr"
+        }
+      ],
+      "facts": [
+        {
+          "cat": "indication",
+          "text": "Treatment of moderate to severe dementia of the Alzheimer's type.",
+          "source": "fda-namenda-2013"
+        },
+        {
+          "cat": "mechanism",
+          "text": "N-methyl-D-aspartate (NMDA) receptor antagonist.",
+          "source": "dm-namenda-xr"
+        },
+        {
+          "cat": "side_effect",
+          "text": "Most common adverse reactions (5% or more and greater than placebo): dizziness, headache, confusion and constipation.",
+          "source": "gc-namenda"
+        },
+        {
+          "cat": "contraindication",
+          "text": "Known hypersensitivity to memantine hydrochloride or to any excipients used in the formulation.",
+          "source": "fda-namenda-2013"
+        },
+        {
+          "cat": "precaution",
+          "text": "Conditions that raise urine pH may decrease urinary elimination of memantine, resulting in increased plasma levels.",
+          "source": "fda-namenda-2013"
+        },
+        {
+          "cat": "precaution",
+          "text": "Not systematically evaluated in patients with a seizure disorder.",
+          "source": "dm-namenda-xr"
+        },
+        {
+          "cat": "precaution",
+          "text": "The label has a section on use with other NMDA antagonists (7.2); see the current label.",
+          "source": "dc-namenda"
+        }
+      ]
+    },
+    {
+      "id": "lecanemab",
+      "generic_name": "Lecanemab",
+      "active_ingredient": "Lecanemab-irmb",
+      "drug_class": "Amyloid beta-directed monoclonal antibody",
+      "brands": [
+        {
+          "name": "Leqembi",
+          "region": "US",
+          "source": "fda-leqembi-2026"
+        },
+        {
+          "name": "Leqembi Iqlik (autoinjector)",
+          "region": "US",
+          "source": "dm-leqembi"
+        }
+      ],
+      "formulations": [
+        {
+          "form": "Injection for intravenous use",
+          "route": "Intravenous",
+          "strength": null,
+          "strength_note": "Strength not verified in sources reviewed; see the current label.",
+          "source": "fda-leqembi-2023"
+        },
+        {
+          "form": "Subcutaneous injection (autoinjector)",
+          "route": "Subcutaneous",
+          "strength": null,
+          "strength_note": "Strength not verified in sources reviewed; see the current label.",
+          "source": "dm-leqembi"
+        }
+      ],
+      "facts": [
+        {
+          "cat": "indication",
+          "text": "Treatment of adult patients with Alzheimer's disease.",
+          "source": "fda-leqembi-news-trad"
+        },
+        {
+          "cat": "indication",
+          "text": "MedlinePlus describes use in patients with mild disease; see the current label for the exact indication wording.",
+          "source": "mlp-lecanemab"
+        },
+        {
+          "cat": "mechanism",
+          "text": "Amyloid beta-directed antibody.",
+          "source": "fda-leqembi-2023"
+        },
+        {
+          "cat": "boxed_warning",
+          "text": "Monoclonal antibodies directed against aggregated forms of beta amyloid, including lecanemab, can cause amyloid related imaging abnormalities (ARIA), characterized as ARIA with edema (ARIA-E) and ARIA with hemosiderin deposition (ARIA-H). ARIA is usually asymptomatic, although serious and life-threatening events can occur.",
+          "source": "fda-leqembi-2026"
+        },
+        {
+          "cat": "boxed_warning",
+          "text": "Patients who are homozygous for the ApoE e4 allele have a higher incidence of ARIA, including symptomatic, serious and severe ARIA, than heterozygotes and noncarriers.",
+          "source": "fda-leqembi-news-home"
+        },
+        {
+          "cat": "boxed_warning",
+          "text": "Intracerebral hemorrhages can occur with this class of medications and can be fatal.",
+          "source": "fda-leqembi-news-home"
+        },
+        {
+          "cat": "side_effect",
+          "text": "Most common side effects: headache, infusion-related reactions, and ARIA.",
+          "source": "fda-leqembi-news-home"
+        },
+        {
+          "cat": "contraindication",
+          "text": "Serious hypersensitivity to lecanemab-irmb or to any of its inactive ingredients. Adverse reactions may include angioedema and anaphylaxis.",
+          "source": "fda-leqembi-news-trad"
+        },
+        {
+          "cat": "precaution",
+          "text": "Caution is recommended in patients taking anticoagulants or with other risk factors for intracerebral hemorrhage.",
+          "source": "fda-leqembi-news-home"
+        },
+        {
+          "cat": "precaution",
+          "text": "Testing for ApoE e4 status should be performed before starting treatment to inform the risk of ARIA.",
+          "source": "fda-leqembi-news-trad"
+        },
+        {
+          "cat": "precaution",
+          "text": "A recent brain MRI is required before starting, and MRI monitoring for ARIA is required during treatment; see the current label for the schedule.",
+          "source": "fda-leqembi-2023"
+        },
+        {
+          "cat": "precaution",
+          "text": "ARIA-E can cause focal neurologic deficits that can mimic an ischemic stroke; clinicians should consider whether symptoms could be due to ARIA-E before giving thrombolytic therapy.",
+          "source": "dm-leqembi"
+        }
+      ]
+    },
+    {
+      "id": "donanemab",
+      "generic_name": "Donanemab",
+      "active_ingredient": "Donanemab-azbt",
+      "drug_class": "Amyloid beta-directed monoclonal antibody",
+      "brands": [
+        {
+          "name": "Kisunla",
+          "region": "US",
+          "source": "fda-kisunla-pi"
+        }
+      ],
+      "formulations": [
+        {
+          "form": "Injection for intravenous infusion",
+          "route": "Intravenous",
+          "strength": "350 mg/20 mL",
+          "source": "lilly-kisunla-news"
+        }
+      ],
+      "facts": [
+        {
+          "cat": "indication",
+          "text": "Treatment of adults with early symptomatic Alzheimer's disease, which includes people with mild cognitive impairment; see the current label for the full indication wording.",
+          "source": "lilly-kisunla-news"
+        },
+        {
+          "cat": "mechanism",
+          "text": "Monoclonal antibody directed against aggregated forms of beta amyloid.",
+          "source": "fda-kisunla-pi"
+        },
+        {
+          "cat": "boxed_warning",
+          "text": "Can cause amyloid related imaging abnormalities (ARIA), as ARIA with edema (ARIA-E) and ARIA with hemosiderin deposition (ARIA-H). ARIA usually occurs early in treatment and is usually asymptomatic, although serious and life-threatening events can occur.",
+          "source": "fda-kisunla-pi"
+        },
+        {
+          "cat": "boxed_warning",
+          "text": "ApoE e4 homozygotes have a higher incidence of ARIA, including symptomatic, serious and severe ARIA, than heterozygotes and noncarriers.",
+          "source": "lilly-kisunla-hcp"
+        },
+        {
+          "cat": "boxed_warning",
+          "text": "Intracerebral hemorrhages larger than 1 cm in diameter have occurred in patients treated with donanemab.",
+          "source": "lilly-kisunla-hcp"
+        },
+        {
+          "cat": "side_effect",
+          "text": "Most common side effects: ARIA and headache.",
+          "source": "fda-kisunla-news"
+        },
+        {
+          "cat": "side_effect",
+          "text": "Can cause serious allergic and infusion-related reactions.",
+          "source": "lilly-kisunla-news"
+        },
+        {
+          "cat": "contraindication",
+          "text": "Known serious hypersensitivity to donanemab-azbt or to any of the excipients. Reactions have included anaphylaxis.",
+          "source": "lilly-kisunla-hcp"
+        },
+        {
+          "cat": "precaution",
+          "text": "Enhanced clinical vigilance for ARIA is recommended during the first 24 weeks of treatment.",
+          "source": "fda-kisunla-pi"
+        },
+        {
+          "cat": "precaution",
+          "text": "The risk of ARIA-E and ARIA-H is increased in patients with pretreatment microhemorrhages and/or superficial siderosis.",
+          "source": "fda-kisunla-pi"
+        },
+        {
+          "cat": "precaution",
+          "text": "Testing for ApoE e4 status should be performed before starting treatment to inform the risk of ARIA.",
+          "source": "lilly-kisunla-hcp"
+        },
+        {
+          "cat": "precaution",
+          "text": "ARIA-E can cause focal neurologic deficits that can mimic an ischemic stroke; consider whether symptoms could be due to ARIA-E before giving thrombolytic therapy. Patients are advised to carry information that they are being treated.",
+          "source": "lilly-kisunla-hcp"
+        }
+      ]
+    }
+  ]
+}

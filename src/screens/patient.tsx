@@ -1,0 +1,798 @@
+import { useState } from "react";
+import { Link, NavLink, Outlet } from "react-router-dom";
+import { useLang } from "../i18n";
+import { useAuth } from "../auth";
+import { db } from "../data/db";
+import { useAsync, useFmt, useLogDose, useToday, Time } from "../lib/hooks";
+import { searchDrugs } from "../lib/api";
+import { Avatar, Badge, Btn, Card, Empty, Icon, LangSwitch, Logo, PageHead, ProgressRing, Skel, StatusBadge } from "../components/ui";
+import { DoneArt, SunArt } from "../components/art";
+
+export function PatientShell() {
+  const { t } = useLang();
+  const tabs: [string, string, string, boolean][] = [
+    ["/patient", "home", "common.home", true],
+    ["/patient/today", "calendar", "nav.today", false],
+    ["/patient/meds", "pill", "nav.meds", false],
+    ["/patient/settings", "user", "nav.me", false],
+  ];
+  return (
+    <div className="p-shell">
+      <a className="skip" href="#main">
+        {t("common.skip")}
+      </a>
+      <header className="topbar">
+        <Logo to="/patient" />
+        <LangSwitch />
+      </header>
+      <main id="main" className="container narrow patient-wide">
+        <Outlet />
+      </main>
+      <nav className="tabbar" aria-label={t("nav.main")}>
+        {tabs.map(([to, icon, label, end]) => (
+          <NavLink key={to} to={to} end={end} className="tab">
+            <Icon name={icon} size={26} />
+            <span>{t(label)}</span>
+          </NavLink>
+        ))}
+      </nav>
+    </div>
+  );
+}
+
+export function PatientHome() {
+  const { t } = useLang();
+  const fmt = useFmt();
+  const { profile, patientProfileId } = useAuth();
+  const view = useToday(patientProfileId ?? undefined);
+  const logger = useLogDose(view.reload);
+  const hour = view.now.getHours();
+  const greeting = t(hour < 12 ? "home.greetMorning" : hour < 17 ? "home.greetAfternoon" : "home.greetEvening");
+  const firstOverdue = view.overdue[0];
+  const focus = firstOverdue ?? view.next;
+  const { taken, total } = view.today;
+  const msg = total === 0 ? "" : taken === total ? "home.msgDone" : taken > 0 ? "home.msgGood" : "home.msgStart";
+
+  return (
+    <>
+      <Card tone="hero" className="greet rise">
+        <SunArt />
+        <div>
+          <h1>
+            {greeting}
+            {t("common.comma")} <bdi>{profile?.full_name}</bdi>
+          </h1>
+          <span className="date">
+            <Icon name="calendar" size={18} />
+            {fmt.date(view.now)}
+          </span>
+        </div>
+      </Card>
+      {view.loading || (!view.data && !view.error) ? (
+        <>
+          <Skel h={300} />
+          <Skel h={130} />
+        </>
+      ) : view.error ? (
+        <p className="error" role="alert">
+          {t("today.error")}
+        </p>
+      ) : view.hasMeds ? (
+        <>
+          {focus ? (
+            <Card className={`next rise${firstOverdue ? " is-overdue" : ""}`} style={{ "--i": 1 } as any}>
+              <span className="next-label">
+                <Icon name={firstOverdue ? "alert" : "clock"} size={20} />
+                {t(firstOverdue ? "home.overdueTitle" : "home.nextDose")}
+              </span>
+              <div className="next-time">
+                <Time d={focus.at} />
+              </div>
+              <h2 className="next-name">
+                <bdi>{view.nameOf(focus.medId)}</bdi>
+              </h2>
+              <p className="next-dose">{firstOverdue ? t("home.overdueText") : view.doseOf(focus.medId)}</p>
+              <Btn size="lg" disabled={!!logger.busy} onClick={() => logger.record(focus, "taken")}>
+                <Icon name="check" size={26} />
+                {t("home.tookIt")}
+              </Btn>
+              {logger.fail && (
+                <p className="error" role="alert">
+                  {t("common.error")}
+                </p>
+              )}
+            </Card>
+          ) : (
+            <Card tone="soft" className="done-card rise" style={{ "--i": 1 } as any}>
+              <DoneArt />
+              <h2>{t("home.allDoneTitle")}</h2>
+              <p className="muted">{t("home.allDoneText")}</p>
+            </Card>
+          )}
+          <Card className="progress-card rise" style={{ "--i": 2 } as any}>
+            <ProgressRing value={taken} max={total} size={112}>
+              <span>
+                {taken}/{total}
+              </span>
+            </ProgressRing>
+            <div>
+              <h2>{t("home.progressTitle")}</h2>
+              <p className="muted">{t("home.progressOf", { n: taken, m: total })}</p>
+              {msg && (
+                <p>
+                  <strong>{t(msg)}</strong>
+                </p>
+              )}
+            </div>
+          </Card>
+        </>
+      ) : (
+        <Card className="rise">
+          <Empty icon="pill" title={t("home.noMedsTitle")} text={t("home.noMedsText")} />
+        </Card>
+      )}
+      <div className="tiles">
+        <Link to="/patient/meds" className="card tile-btn rise" style={{ "--i": 3 } as any}>
+          <span className="iconwrap yellow lg">
+            <Icon name="pill" size={36} />
+          </span>
+          <span className="label">{t("home.myMeds")}</span>
+        </Link>
+        <Link to="/patient/care" className="card tile-btn rise" style={{ "--i": 4 } as any}>
+          <span className="iconwrap lg">
+            <Icon name="users" size={36} />
+          </span>
+          <span className="label">{t("home.myCare")}</span>
+        </Link>
+      </div>
+      <Link to="/patient/library" className="link-row">
+        <Icon name="book" size={22} />
+        {t("home.drugInfo")}
+        <Icon name="chevron" size={20} />
+      </Link>
+    </>
+  );
+}
+
+export function TodayView({ patientId, canLog }: { patientId: string; canLog: boolean }) {
+  const { t } = useLang();
+  const fmt = useFmt();
+  const view = useToday(patientId);
+  const logger = useLogDose(view.reload);
+
+  if (view.error)
+    return (
+      <p className="error" role="alert">
+        {t("today.error")}
+      </p>
+    );
+  if (view.loading || !view.data)
+    return (
+      <>
+        <Skel h={90} />
+        <Skel h={150} />
+        <Skel h={150} />
+      </>
+    );
+  const { doses, states } = view.today;
+  return (
+    <>
+      <PageHead title={t("today.title")} sub={fmt.date(view.now)} icon="calendar" />
+      {view.next && (
+        <p className="notice rise" role="status">
+          <Icon name="clock" size={20} />
+          <span>
+            <strong>{t("today.next")}</strong> <Time d={view.next.at} /> · <bdi>{view.nameOf(view.next.medId)}</bdi>
+          </span>
+        </p>
+      )}
+      {!canLog && (
+        <p className="notice" role="note">
+          <Icon name="info" size={20} />
+          {t("today.viewOnly")}
+        </p>
+      )}
+      {logger.fail && (
+        <p className="error" role="alert">
+          {t("common.error")}
+        </p>
+      )}
+      {doses.length === 0 && (
+        <Card>
+          <Empty icon="calendar" title={t("today.empty")} />
+        </Card>
+      )}
+      <div className="stack">
+        {doses.map((dose, i) => {
+          const state = states[i];
+          return (
+            <Card key={dose.key} className={`dose dose-${state} rise`} style={{ "--i": i } as any}>
+              <div className="dose-time">
+                <Time d={dose.at} />
+              </div>
+              <div>
+                <h2>
+                  <bdi>{view.nameOf(dose.medId)}</bdi>
+                </h2>
+                <p>{view.doseOf(dose.medId)}</p>
+                <StatusBadge state={state} />
+              </div>
+              {canLog && (
+                <div className="actions">
+                  {state !== "taken" && (
+                    <Btn size="sm" disabled={!!logger.busy} onClick={() => logger.record(dose, "taken")}>
+                      <Icon name="check" size={20} />
+                      {t("today.markTaken")}
+                    </Btn>
+                  )}
+                  {state !== "missed" && (
+                    <Btn size="sm" variant="ghost" disabled={!!logger.busy} onClick={() => logger.record(dose, "missed")}>
+                      {t("today.markMissed")}
+                    </Btn>
+                  )}
+                </div>
+              )}
+            </Card>
+          );
+        })}
+      </div>
+      <p className="muted">
+        <Icon name="info" size={16} /> {t("today.noPush")}
+      </p>
+    </>
+  );
+}
+
+export function DoseHistory({ patientId }: { patientId: string }) {
+  const { t } = useLang();
+  const fmt = useFmt();
+  const [shown, setShown] = useState(10);
+  const { data: logs, error } = useAsync(
+    async () => {
+      const since = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString();
+      const res = await db
+        .from("dose_logs")
+        .select("id, scheduled_for, status, patient_medications(drugs(generic_name))")
+        .eq("patient_profile_id", patientId)
+        .gte("scheduled_for", since)
+        .order("scheduled_for", { ascending: false })
+        .limit(200);
+      if (res.error) throw res.error;
+      return res.data;
+    },
+    [patientId],
+    60000,
+  );
+  return (
+    <Card>
+      <h2>
+        <Icon name="activity" size={22} />
+        {t("today.history")} <span className="muted">({t("today.last30")})</span>
+      </h2>
+      {error && (
+        <p className="error" role="alert">
+          {t("today.error")}
+        </p>
+      )}
+      {logs?.length === 0 && <p className="muted">{t("today.none")}</p>}
+      <ul className="list hist">
+        {logs?.slice(0, shown).map((log: any) => {
+          const at = new Date(log.scheduled_for);
+          return (
+            <li key={log.id}>
+              <div>
+                <strong>{fmt.short(at)}</strong> · <Time d={at} />
+              </div>
+              <StatusBadge state={log.status} />
+              <div className="muted">
+                <bdi>{log.patient_medications?.drugs?.generic_name}</bdi>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+      {logs && logs.length > shown && (
+        <Btn variant="ghost" size="sm" onClick={() => setShown(shown + 15)}>
+          {t("common.showMore")}
+        </Btn>
+      )}
+    </Card>
+  );
+}
+
+export function PatientToday() {
+  const { t } = useLang();
+  const { patientProfileId } = useAuth();
+  if (!patientProfileId)
+    return (
+      <p className="error" role="alert">
+        {t("common.error")}
+      </p>
+    );
+  return (
+    <>
+      <TodayView patientId={patientProfileId} canLog />
+      <div className="gap">
+        <DoseHistory patientId={patientProfileId} />
+      </div>
+    </>
+  );
+}
+
+export function PatientMeds() {
+  const { t } = useLang();
+  const { patientProfileId } = useAuth();
+  if (!patientProfileId)
+    return (
+      <p className="error" role="alert">
+        {t("common.error")}
+      </p>
+    );
+  return (
+    <>
+      <MedsManager patientId={patientProfileId} canManage />
+      <div className="actions gap">
+        <Link className="btn btn-ghost" to="/patient/interactions">
+          <Icon name="activity" size={20} />
+          {t("nav.interactions")}
+        </Link>
+        <Link className="btn btn-ghost" to="/patient/library">
+          <Icon name="book" size={20} />
+          {t("nav.library")}
+        </Link>
+      </div>
+    </>
+  );
+}
+
+const ALL_DAYS = [0, 1, 2, 3, 4, 5, 6];
+
+function MedForm({ patientId, med, onDone }: { patientId: string; med?: any; onDone: () => void }) {
+  const { t } = useLang();
+  const library = useAsync(() => searchDrugs(""), []);
+  const [drugId, setDrugId] = useState(med?.drug_id ?? "");
+  const [formulationId, setFormulationId] = useState(med?.formulation_id ?? "");
+  const [forms, setForms] = useState<any[]>([]);
+  const [dose, setDose] = useState(med?.prescribed_dose ?? "");
+  const [instructions, setInstructions] = useState(med?.instructions ?? "");
+  const [prescriber, setPrescriber] = useState(med?.prescriber ?? "");
+  const [startDate, setStartDate] = useState(med?.start_date ?? "");
+  const [endDate, setEndDate] = useState(med?.end_date ?? "");
+  const [times, setTimes] = useState<string[]>((med?.medication_schedules ?? []).map((s: any) => s.time_of_day.slice(0, 5)));
+  const [days, setDays] = useState<number[]>(med?.medication_schedules?.[0]?.days_of_week ?? ALL_DAYS);
+  const [err, setErr] = useState("");
+  const [busy, setBusy] = useState(false);
+
+  useState(() => {
+    if (drugId)
+      db.from("drug_formulations").select("id, dosage_form, strength").eq("drug_id", drugId).then(({ data }: any) => setForms(data ?? []));
+  });
+
+  const pickDrug = (id: string) => {
+    setDrugId(id);
+    setFormulationId("");
+    if (id) db.from("drug_formulations").select("id, dosage_form, strength").eq("drug_id", id).then(({ data }: any) => setForms(data ?? []));
+    else setForms([]);
+  };
+
+  const submit = async (e: any) => {
+    e.preventDefault();
+    setErr("");
+    const uniqueTimes = Array.from(new Set(times.filter(Boolean)));
+    if (!drugId || !dose.trim()) return setErr("auth.errRequired");
+    if (uniqueTimes.length === 0) return setErr("meds.needTime");
+    setBusy(true);
+    try {
+      const payload = {
+        formulation_id: formulationId || null,
+        prescribed_dose: dose.trim(),
+        instructions: instructions || null,
+        prescriber: prescriber || null,
+        start_date: startDate || null,
+        end_date: endDate || null,
+      };
+      let medId = med?.id;
+      if (med) {
+        const res = await db.from("patient_medications").update(payload).eq("id", med.id);
+        if (res.error) throw res.error;
+      } else {
+        const res = await db.from("patient_medications").insert({ ...payload, drug_id: drugId, patient_profile_id: patientId }).select("id").single();
+        if (res.error) throw res.error;
+        medId = res.data.id;
+      }
+      const existing = med?.medication_schedules ?? [];
+      for (const sched of existing) {
+        if (!uniqueTimes.includes(sched.time_of_day.slice(0, 5))) {
+          const res = await db.from("medication_schedules").delete().eq("id", sched.id);
+          if (res.error) throw res.error;
+        }
+      }
+      for (const time of uniqueTimes) {
+        const found = existing.find((s: any) => s.time_of_day.slice(0, 5) === time);
+        const res = found
+          ? await db.from("medication_schedules").update({ days_of_week: days }).eq("id", found.id)
+          : await db.from("medication_schedules").insert({ patient_medication_id: medId, time_of_day: time, days_of_week: days });
+        if (res.error) throw res.error;
+      }
+      onDone();
+    } catch {
+      setErr("common.error");
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <Card>
+      <h2>
+        <Icon name={med ? "gear" : "plus"} size={24} />
+        {t(med ? "meds.edit" : "meds.add")}
+      </h2>
+      <p className="notice">
+        <Icon name="info" size={20} />
+        {t("meds.note")}
+      </p>
+      <form onSubmit={submit} noValidate>
+        <div className="field">
+          <label htmlFor="drug">{t("meds.drug")}</label>
+          <select id="drug" value={drugId} onChange={(e) => pickDrug(e.target.value)} dir="ltr" disabled={!!med}>
+            <option value="">{t("meds.choose")}</option>
+            {library.data?.drugs.map((d: any) => (
+              <option key={d.id} value={d.id}>
+                {d.generic_name}
+              </option>
+            ))}
+          </select>
+        </div>
+        <div className="field">
+          <label htmlFor="form">
+            {t("meds.form")} <span className="hint">({t("common.optional")})</span>
+          </label>
+          <select id="form" value={formulationId} onChange={(e) => setFormulationId(e.target.value)} dir="ltr">
+            <option value="">{t("meds.choose")}</option>
+            {forms.map((f) => (
+              <option key={f.id} value={f.id}>
+                {f.dosage_form}
+                {f.strength ? ` — ${f.strength}` : ""}
+              </option>
+            ))}
+          </select>
+        </div>
+        <div className="field">
+          <label htmlFor="dose">
+            {t("meds.prescribedDose")} <span className="hint">({t("meds.doseHint")})</span>
+          </label>
+          <input id="dose" value={dose} onChange={(e) => setDose(e.target.value)} />
+        </div>
+        <div className="field">
+          <label htmlFor="instr">
+            {t("meds.instructions")} <span className="hint">({t("common.optional")})</span>
+          </label>
+          <input id="instr" value={instructions} onChange={(e) => setInstructions(e.target.value)} />
+        </div>
+        <div className="field">
+          <label htmlFor="presc">
+            {t("meds.prescriber")} <span className="hint">({t("common.optional")})</span>
+          </label>
+          <input id="presc" value={prescriber} onChange={(e) => setPrescriber(e.target.value)} />
+        </div>
+        <div className="field">
+          <label htmlFor="sd">
+            {t("meds.startDate")} <span className="hint">({t("common.optional")})</span>
+          </label>
+          <input id="sd" type="date" value={startDate} onChange={(e) => setStartDate(e.target.value)} dir="ltr" />
+        </div>
+        <div className="field">
+          <label htmlFor="ed">
+            {t("meds.endDate")} <span className="hint">({t("common.optional")})</span>
+          </label>
+          <input id="ed" type="date" value={endDate} onChange={(e) => setEndDate(e.target.value)} dir="ltr" />
+        </div>
+        <fieldset className="field">
+          <legend>{t("meds.times")}</legend>
+          {times.map((time, i) => (
+            <div className="row" key={i}>
+              <input type="time" aria-label={t("meds.times")} value={time} onChange={(e) => setTimes(times.map((x, j) => (j === i ? e.target.value : x)))} dir="ltr" />
+              <Btn type="button" variant="ghost" size="sm" aria-label={t("meds.remove")} onClick={() => setTimes(times.filter((_, j) => j !== i))}>
+                <Icon name="x" size={20} />
+              </Btn>
+            </div>
+          ))}
+          <Btn type="button" variant="ghost" size="sm" onClick={() => setTimes([...times, "08:00"])}>
+            <Icon name="plus" size={20} /> {t("meds.addTime")}
+          </Btn>
+        </fieldset>
+        <fieldset className="field">
+          <legend>{t("meds.days")}</legend>
+          <div className="seg">
+            {ALL_DAYS.map((d) => (
+              <button key={d} type="button" className={`seg-btn ${days.includes(d) ? "on" : ""}`} aria-pressed={days.includes(d)} onClick={() => setDays(days.includes(d) ? days.filter((x) => x !== d) : [...days, d].sort())}>
+                {t(`meds.d${d}`)}
+              </button>
+            ))}
+          </div>
+        </fieldset>
+        {err && (
+          <p className="error" role="alert">
+            {t(err)}
+          </p>
+        )}
+        <div className="actions">
+          <Btn type="submit" size="lg" disabled={busy || days.length === 0}>
+            <Icon name="check" size={22} />
+            {t("common.save")}
+          </Btn>
+          <Btn type="button" variant="ghost" onClick={onDone}>
+            {t("meds.cancel")}
+          </Btn>
+        </div>
+      </form>
+    </Card>
+  );
+}
+
+export function MedsManager({ patientId, canManage }: { patientId: string; canManage: boolean }) {
+  const { t } = useLang();
+  const { role } = useAuth();
+  const { data: meds, error, loading, reload } = useAsync(async () => {
+    const { getPatientMeds } = await import("../lib/api");
+    return getPatientMeds(patientId);
+  }, [patientId]);
+  const [editing, setEditing] = useState<any>(null);
+
+  const stop = async (med: any) => {
+    if (!window.confirm(t("meds.removeConfirm"))) return;
+    const res = await db.from("patient_medications").update({ status: "stopped" }).eq("id", med.id);
+    if (!res.error) reload();
+  };
+
+  return (
+    <>
+      <PageHead title={t("meds.title")} sub={meds ? t("meds.activeCount", { n: meds.length }) : undefined} icon="pill" />
+      {!canManage && (
+        <p className="notice" role="note">
+          <Icon name="info" size={20} />
+          {t("meds.viewOnly")}
+        </p>
+      )}
+      {error && (
+        <p className="error" role="alert">
+          {t("common.error")}
+        </p>
+      )}
+      {loading && !meds && (
+        <>
+          <Skel h={150} />
+          <Skel h={150} />
+        </>
+      )}
+      {editing ? (
+        <MedForm
+          patientId={patientId}
+          med={editing === "new" ? undefined : editing}
+          onDone={() => {
+            setEditing(null);
+            reload();
+          }}
+        />
+      ) : (
+        <>
+          {canManage && (
+            <div className="actions" style={{ marginBottom: 16 }}>
+              <Btn size="lg" onClick={() => setEditing("new")}>
+                <Icon name="plus" size={24} />
+                {t("meds.add")}
+              </Btn>
+            </div>
+          )}
+          {meds?.length === 0 && (
+            <Card>
+              <Empty icon="pill" title={t("meds.empty")} />
+            </Card>
+          )}
+          <div className="stack">
+            {meds?.map((med: any, i: number) => (
+              <Card key={med.id} className="med-card rise" style={{ "--i": i } as any}>
+                <div className="top">
+                  <span className="iconwrap yellow">
+                    <Icon name="pill" size={28} />
+                  </span>
+                  <div>
+                    <h2>
+                      <bdi>{med.drugs?.generic_name}</bdi>
+                    </h2>
+                    <p className="muted" style={{ margin: 0 }}>
+                      {med.prescribed_dose}
+                      {med.drug_formulations ? (
+                        <>
+                          {" "}
+                          · <bdi>{med.drug_formulations.dosage_form}</bdi>
+                        </>
+                      ) : null}
+                    </p>
+                  </div>
+                </div>
+                <div className="times" aria-label={t("meds.scheduled")}>
+                  {(med.medication_schedules ?? [])
+                    .map((s: any) => s.time_of_day.slice(0, 5))
+                    .sort()
+                    .map((time: string) => (
+                      <span key={time} className="time-chip">
+                        <Icon name="clock" size={16} />
+                        <Time d={new Date(2000, 0, 1, Number(time.slice(0, 2)), Number(time.slice(3, 5)))} />
+                      </span>
+                    ))}
+                </div>
+                {med.instructions && <p style={{ margin: 0 }}>{med.instructions}</p>}
+                <Link className="inline-link" to={`/${role}/library/${med.drug_id}`}>
+                  <Icon name="book" size={18} />
+                  {t("meds.about")}
+                  <Icon name="chevron" size={16} />
+                </Link>
+                {canManage && (
+                  <div className="actions">
+                    <Btn size="sm" variant="secondary" onClick={() => setEditing(med)}>
+                      {t("meds.edit")}
+                    </Btn>
+                    <Btn size="sm" variant="ghost" onClick={() => stop(med)}>
+                      {t("meds.remove")}
+                    </Btn>
+                  </div>
+                )}
+              </Card>
+            ))}
+          </div>
+        </>
+      )}
+    </>
+  );
+}
+
+export function PatientInteractions() {
+  const { patientProfileId } = useAuth();
+  return <Interactions patientId={patientProfileId ?? undefined} />;
+}
+
+function pairsOf(ids: string[]) {
+  const sorted = Array.from(new Set(ids)).sort();
+  const pairs: [string, string][] = [];
+  for (let i = 0; i < sorted.length; i++) for (let j = i + 1; j < sorted.length; j++) pairs.push([sorted[i], sorted[j]]);
+  return pairs;
+}
+
+export function Interactions({ patientId }: { patientId?: string }) {
+  const { t, lang } = useLang();
+  const { role } = useAuth();
+  const library = useAsync(() => searchDrugs(""), []);
+  const [selected, setSelected] = useState<string[]>([]);
+  const [result, setResult] = useState<{ pairs: any[]; sources: any[] } | null>(null);
+  const [failed, setFailed] = useState(false);
+  const [busy, setBusy] = useState(false);
+
+  useState(() => {
+    if (patientId)
+      import("../lib/api").then(({ getPatientMeds }) =>
+        getPatientMeds(patientId)
+          .then((meds) => setSelected(Array.from(new Set(meds.map((m: any) => m.drug_id)))))
+          .catch(() => {}),
+      );
+  });
+
+  const check = async () => {
+    setBusy(true);
+    setFailed(false);
+    try {
+      const [rows, sources] = await Promise.all([
+        db.from("drug_interactions").select("*").in("drug_a_id", selected).in("drug_b_id", selected),
+        db.from("interaction_sources").select("id, name, publisher, url, dataset_version"),
+      ]);
+      if (rows.error || sources.error) throw new Error("ix_failed");
+      const pairs = pairsOf(selected).map(([a, b]) => {
+        const found = (rows.data ?? []).filter(
+          (r: any) => (r.drug_a_id === a && r.drug_b_id === b) || (r.drug_a_id === b && r.drug_b_id === a),
+        );
+        return { a, b, status: found.length ? "verified" : "unavailable", rows: found };
+      });
+      setResult({ pairs, sources: sources.data ?? [] });
+    } catch {
+      setFailed(true);
+      setResult(null);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const nameOf = (id: string) => library.data?.drugs.find((d: any) => d.id === id)?.generic_name ?? id;
+  const sourceOf = (id: string) => result?.sources.find((s: any) => s.id === id);
+
+  return (
+    <>
+      <PageHead title={t("ix.title")} sub={t("ix.intro")} icon="activity" />
+      {patientId && (
+        <p className="notice">
+          <Icon name="info" size={20} />
+          {role === "patient" ? t("ix.patientMeds") : t("ix.patientMedsCaregiver")}
+        </p>
+      )}
+      <Card>
+        <fieldset className="field">
+          <legend>
+            {t("meds.drug")}{" "}
+            <span className="hint">
+              ({t("ix.selected", { n: selected.length })})
+            </span>
+          </legend>
+          <div className="seg">
+            {library.data?.drugs.map((d: any) => (
+              <button
+                key={d.id}
+                type="button"
+                className={`seg-btn check-chip ${selected.includes(d.id) ? "on" : ""}`}
+                aria-pressed={selected.includes(d.id)}
+                onClick={() => {
+                  setResult(null);
+                  setSelected(selected.includes(d.id) ? selected.filter((x) => x !== d.id) : [...selected, d.id]);
+                }}
+              >
+                {selected.includes(d.id) && <Icon name="check" size={18} />}
+                <bdi>{d.generic_name}</bdi>
+              </button>
+            ))}
+          </div>
+        </fieldset>
+        {selected.length < 2 && <p className="muted">{t("ix.pickTwo")}</p>}
+        <Btn size="lg" disabled={selected.length < 2 || busy} onClick={check}>
+          <Icon name="search" size={22} />
+          {t("ix.check")}
+        </Btn>
+      </Card>
+      {failed && (
+        <p className="error" role="alert">
+          {t("ix.error")}
+        </p>
+      )}
+      {result && result.sources.length === 0 && (
+        <p className="notice" role="status">
+          <Icon name="info" size={20} />
+          {t("ix.noDb")}
+        </p>
+      )}
+      <div className="stack gap">
+        {result?.pairs.map((pair, i) => (
+          <Card key={pair.a + pair.b} className={`rise ${pair.status === "verified" ? "ix-verified" : "ix-unavailable"}`} style={{ "--i": i } as any}>
+            <h2>
+              <bdi>{nameOf(pair.a)}</bdi> <Icon name="plus" size={18} /> <bdi>{nameOf(pair.b)}</bdi>
+            </h2>
+            <Badge tone={pair.status === "verified" ? "ok" : "info"} icon={pair.status === "verified" ? "check" : "info"}>
+              {t(pair.status === "verified" ? "ix.verified" : "ix.unavailable")}
+            </Badge>
+            {pair.status === "unavailable" ? (
+              <p className="muted gap">{t("ix.unavailableNote")}</p>
+            ) : (
+              pair.rows.map((row: any) => (
+                <div className="gap" key={row.source_id}>
+                  <p>
+                    <strong>{t("ix.severity")}:</strong> {t(`ix.${row.severity}`)}
+                  </p>
+                  <p>
+                    <bdi>{row.description}</bdi>
+                  </p>
+                  {row.management && (
+                    <p>
+                      <strong>{t("ix.management")}:</strong> <bdi>{row.management}</bdi>
+                    </p>
+                  )}
+                  <p className="muted">
+                    {t("ix.source")}: <bdi>{sourceOf(row.source_id)?.name ?? row.source_id}</bdi>
+                    {sourceOf(row.source_id)?.dataset_version ? ` (${sourceOf(row.source_id)?.dataset_version})` : ""} · {t("ix.verifiedOn")}{" "}
+                    {row.verified_on}
+                  </p>
+                </div>
+              ))
+            )}
+          </Card>
+        ))}
+      </div>
+    </>
+  );
+}

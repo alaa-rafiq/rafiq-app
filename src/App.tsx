@@ -1,0 +1,73 @@
+import { HashRouter, Navigate, Route, Routes } from "react-router-dom";
+import { LangProvider } from "./i18n";
+import { AuthProvider, RequireRole } from "./auth";
+import { Landing, Login, Register, Role } from "./screens/public";
+import { Interactions, PatientHome, PatientInteractions, PatientMeds, PatientShell, PatientToday } from "./screens/patient";
+import { Profile, PatientCare, Settings } from "./screens/account";
+import { DrugDetail, Library } from "./screens/library";
+import {
+  CaregiverHome,
+  CaregiverPatient,
+  CaregiverShell,
+  CarePatientInteractions,
+  CarePatientMeds,
+  CarePatientTeam,
+  CarePatientToday,
+} from "./screens/caregiver";
+
+export default function App() {
+  return (
+    <LangProvider>
+      <AuthProvider>
+        <HashRouter>
+          <Routes>
+            <Route path="/" element={<Landing />} />
+            <Route path="/role" element={<Role />} />
+            <Route path="/login/:role" element={<Login />} />
+            <Route path="/register/:role" element={<Register />} />
+            <Route
+              path="/patient"
+              element={
+                <RequireRole role="patient">
+                  <PatientShell />
+                </RequireRole>
+              }
+            >
+              <Route index element={<PatientHome />} />
+              <Route path="today" element={<PatientToday />} />
+              <Route path="meds" element={<PatientMeds />} />
+              <Route path="library" element={<Library />} />
+              <Route path="library/:id" element={<DrugDetail />} />
+              <Route path="interactions" element={<PatientInteractions />} />
+              <Route path="care" element={<PatientCare />} />
+              <Route path="profile" element={<Profile />} />
+              <Route path="settings" element={<Settings />} />
+            </Route>
+            <Route
+              path="/caregiver"
+              element={
+                <RequireRole role="caregiver">
+                  <CaregiverShell />
+                </RequireRole>
+              }
+            >
+              <Route index element={<CaregiverHome />} />
+              <Route path="patients/:pid" element={<CaregiverPatient />}>
+                <Route path="today" element={<CarePatientToday />} />
+                <Route path="meds" element={<CarePatientMeds />} />
+                <Route path="interactions" element={<CarePatientInteractions />} />
+                <Route path="team" element={<CarePatientTeam />} />
+              </Route>
+              <Route path="library" element={<Library />} />
+              <Route path="library/:id" element={<DrugDetail />} />
+              <Route path="interactions" element={<Interactions />} />
+              <Route path="profile" element={<Profile />} />
+              <Route path="settings" element={<Settings />} />
+            </Route>
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </HashRouter>
+      </AuthProvider>
+    </LangProvider>
+  );
+}
