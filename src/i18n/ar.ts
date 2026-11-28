@@ -286,6 +286,7 @@ export const ar = {
     "major": "كبيرة",
     "moderate": "متوسطة",
     "minor": "بسيطة",
+    "none": "لا يوجد تداخل معروف",
     "error": "تعذّر إجراء الفحص.",
     "selected": "{n} محدد"
   },

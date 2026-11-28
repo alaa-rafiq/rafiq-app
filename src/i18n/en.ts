@@ -286,6 +286,7 @@ export const en: typeof import("./ar").ar = {
     "major": "Major",
     "moderate": "Moderate",
     "minor": "Minor",
+    "none": "No known interaction",
     "error": "The check could not be completed.",
     "selected": "{n} selected"
   },

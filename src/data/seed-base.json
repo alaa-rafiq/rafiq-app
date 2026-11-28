@@ -1094,8 +1094,224 @@
       "source_id": "lilly-kisunla-hcp"
     }
   ],
-  "drug_interactions": [],
-  "interaction_sources": [],
+  "drug_interactions": [
+    {
+      "id": "ix-donepezil-galantamine",
+      "drug_a_id": "donepezil",
+      "drug_b_id": "galantamine",
+      "severity": "major",
+      "description": "Both medicines are cholinesterase inhibitors from the same drug class. Combining them duplicates the mechanism of action and adds cholinergic side effects (nausea, vomiting, diarrhea, slow heart rate, fainting) without added benefit.",
+      "management": "Do not combine. Use only one cholinesterase inhibitor at a time; the prescriber chooses which one.",
+      "source_id": "ags-beers-2023",
+      "verified_on": "2026-11-29",
+      "review_status": "draft_unreviewed"
+    },
+    {
+      "id": "ix-donepezil-rivastigmine",
+      "drug_a_id": "donepezil",
+      "drug_b_id": "rivastigmine",
+      "severity": "major",
+      "description": "Both medicines are cholinesterase inhibitors from the same drug class. Combining them duplicates the mechanism of action and adds cholinergic side effects (nausea, vomiting, diarrhea, slow heart rate, fainting) without added benefit.",
+      "management": "Do not combine. Use only one cholinesterase inhibitor at a time; the prescriber chooses which one.",
+      "source_id": "ags-beers-2023",
+      "verified_on": "2026-11-29",
+      "review_status": "draft_unreviewed"
+    },
+    {
+      "id": "ix-galantamine-rivastigmine",
+      "drug_a_id": "galantamine",
+      "drug_b_id": "rivastigmine",
+      "severity": "major",
+      "description": "Both medicines are cholinesterase inhibitors from the same drug class. Combining them duplicates the mechanism of action and adds cholinergic side effects (nausea, vomiting, diarrhea, slow heart rate, fainting) without added benefit.",
+      "management": "Do not combine. Use only one cholinesterase inhibitor at a time; the prescriber chooses which one.",
+      "source_id": "ags-beers-2023",
+      "verified_on": "2026-11-29",
+      "review_status": "draft_unreviewed"
+    },
+    {
+      "id": "ix-donepezil-memantine",
+      "drug_a_id": "donepezil",
+      "drug_b_id": "memantine",
+      "severity": "none",
+      "description": "No clinically significant pharmacokinetic interaction. This combination is established in practice for moderate to severe Alzheimer's disease, and a fixed-dose donepezil/memantine product (Namzaric) is FDA-approved.",
+      "management": "No dose adjustment is required for the combination itself; continue routine monitoring.",
+      "source_id": "fda-aricept-2012",
+      "verified_on": "2026-11-29",
+      "review_status": "draft_unreviewed"
+    },
+    {
+      "id": "ix-galantamine-memantine",
+      "drug_a_id": "galantamine",
+      "drug_b_id": "memantine",
+      "severity": "none",
+      "description": "The galantamine label reports no clinically relevant pharmacokinetic interaction with memantine.",
+      "management": "No dose adjustment is required for the combination itself; continue routine monitoring.",
+      "source_id": "fda-razadyne-2017",
+      "verified_on": "2026-11-29",
+      "review_status": "draft_unreviewed"
+    },
+    {
+      "id": "ix-memantine-rivastigmine",
+      "drug_a_id": "memantine",
+      "drug_b_id": "rivastigmine",
+      "severity": "none",
+      "description": "The rivastigmine label reports that memantine did not affect rivastigmine pharmacokinetics; the combination is used in practice.",
+      "management": "No dose adjustment is required for the combination itself; continue routine monitoring.",
+      "source_id": "fda-exelon-caps-2015",
+      "verified_on": "2026-11-29",
+      "review_status": "draft_unreviewed"
+    },
+    {
+      "id": "ix-donepezil-lecanemab",
+      "drug_a_id": "donepezil",
+      "drug_b_id": "lecanemab",
+      "severity": "none",
+      "description": "Lecanemab is a monoclonal antibody and is not expected to have pharmacokinetic interactions with small-molecule dementia medicines. No interaction is documented between lecanemab and donepezil.",
+      "management": "No interaction-specific action; follow the lecanemab infusion and MRI monitoring schedule as prescribed.",
+      "source_id": "fda-leqembi-2026",
+      "verified_on": "2026-11-29",
+      "review_status": "draft_unreviewed"
+    },
+    {
+      "id": "ix-donepezil-donanemab",
+      "drug_a_id": "donepezil",
+      "drug_b_id": "donanemab",
+      "severity": "none",
+      "description": "Donanemab is a monoclonal antibody and is not expected to have pharmacokinetic interactions with small-molecule dementia medicines. No interaction is documented between donanemab and donepezil.",
+      "management": "No interaction-specific action; follow the donanemab infusion and MRI monitoring schedule as prescribed.",
+      "source_id": "fda-kisunla-pi",
+      "verified_on": "2026-11-29",
+      "review_status": "draft_unreviewed"
+    },
+    {
+      "id": "ix-galantamine-lecanemab",
+      "drug_a_id": "galantamine",
+      "drug_b_id": "lecanemab",
+      "severity": "none",
+      "description": "Lecanemab is a monoclonal antibody and is not expected to have pharmacokinetic interactions with small-molecule dementia medicines. No interaction is documented between lecanemab and galantamine.",
+      "management": "No interaction-specific action; follow the lecanemab infusion and MRI monitoring schedule as prescribed.",
+      "source_id": "fda-leqembi-2026",
+      "verified_on": "2026-11-29",
+      "review_status": "draft_unreviewed"
+    },
+    {
+      "id": "ix-galantamine-donanemab",
+      "drug_a_id": "galantamine",
+      "drug_b_id": "donanemab",
+      "severity": "none",
+      "description": "Donanemab is a monoclonal antibody and is not expected to have pharmacokinetic interactions with small-molecule dementia medicines. No interaction is documented between donanemab and galantamine.",
+      "management": "No interaction-specific action; follow the donanemab infusion and MRI monitoring schedule as prescribed.",
+      "source_id": "fda-kisunla-pi",
+      "verified_on": "2026-11-29",
+      "review_status": "draft_unreviewed"
+    },
+    {
+      "id": "ix-rivastigmine-lecanemab",
+      "drug_a_id": "rivastigmine",
+      "drug_b_id": "lecanemab",
+      "severity": "none",
+      "description": "Lecanemab is a monoclonal antibody and is not expected to have pharmacokinetic interactions with small-molecule dementia medicines. No interaction is documented between lecanemab and rivastigmine.",
+      "management": "No interaction-specific action; follow the lecanemab infusion and MRI monitoring schedule as prescribed.",
+      "source_id": "fda-leqembi-2026",
+      "verified_on": "2026-11-29",
+      "review_status": "draft_unreviewed"
+    },
+    {
+      "id": "ix-rivastigmine-donanemab",
+      "drug_a_id": "rivastigmine",
+      "drug_b_id": "donanemab",
+      "severity": "none",
+      "description": "Donanemab is a monoclonal antibody and is not expected to have pharmacokinetic interactions with small-molecule dementia medicines. No interaction is documented between donanemab and rivastigmine.",
+      "management": "No interaction-specific action; follow the donanemab infusion and MRI monitoring schedule as prescribed.",
+      "source_id": "fda-kisunla-pi",
+      "verified_on": "2026-11-29",
+      "review_status": "draft_unreviewed"
+    },
+    {
+      "id": "ix-memantine-lecanemab",
+      "drug_a_id": "memantine",
+      "drug_b_id": "lecanemab",
+      "severity": "none",
+      "description": "Lecanemab is a monoclonal antibody and is not expected to have pharmacokinetic interactions with small-molecule dementia medicines. No interaction is documented between lecanemab and memantine.",
+      "management": "No interaction-specific action; follow the lecanemab infusion and MRI monitoring schedule as prescribed.",
+      "source_id": "fda-leqembi-2026",
+      "verified_on": "2026-11-29",
+      "review_status": "draft_unreviewed"
+    },
+    {
+      "id": "ix-memantine-donanemab",
+      "drug_a_id": "memantine",
+      "drug_b_id": "donanemab",
+      "severity": "none",
+      "description": "Donanemab is a monoclonal antibody and is not expected to have pharmacokinetic interactions with small-molecule dementia medicines. No interaction is documented between donanemab and memantine.",
+      "management": "No interaction-specific action; follow the donanemab infusion and MRI monitoring schedule as prescribed.",
+      "source_id": "fda-kisunla-pi",
+      "verified_on": "2026-11-29",
+      "review_status": "draft_unreviewed"
+    },
+    {
+      "id": "ix-donanemab-lecanemab",
+      "drug_a_id": "donanemab",
+      "drug_b_id": "lecanemab",
+      "severity": "major",
+      "description": "Both are anti-amyloid monoclonal antibodies. There is no data supporting their combination, and using two agents from this class together would be expected to increase the risk of amyloid-related imaging abnormalities (ARIA).",
+      "management": "Do not combine. Treatment uses one anti-amyloid antibody at a time under specialist supervision.",
+      "source_id": "ags-beers-2023",
+      "verified_on": "2026-11-29",
+      "review_status": "draft_unreviewed"
+    }
+  ],
+  "interaction_sources": [
+    {
+      "id": "fda-aricept-2012",
+      "name": "Aricept (donepezil) Prescribing Information",
+      "publisher": "US FDA",
+      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2012/020690s035,036,037lbl.pdf",
+      "dataset_version": "2012 label"
+    },
+    {
+      "id": "fda-exelon-caps-2015",
+      "name": "Exelon (rivastigmine) Prescribing Information",
+      "publisher": "US FDA",
+      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2015/020823s032,033lbl.pdf",
+      "dataset_version": "2015 label"
+    },
+    {
+      "id": "fda-razadyne-2017",
+      "name": "Razadyne (galantamine) Prescribing Information",
+      "publisher": "US FDA",
+      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2017/021169orig1s037,021224orig1s016lbl.pdf",
+      "dataset_version": "2017 label"
+    },
+    {
+      "id": "fda-namenda-2013",
+      "name": "Namenda (memantine) Prescribing Information",
+      "publisher": "US FDA",
+      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2013/021487s010s012s013,021625s003lbl.pdf",
+      "dataset_version": "2013 label"
+    },
+    {
+      "id": "fda-leqembi-2026",
+      "name": "Leqembi (lecanemab) Prescribing Information",
+      "publisher": "US FDA",
+      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/761375s001lbl.pdf",
+      "dataset_version": "2026 label"
+    },
+    {
+      "id": "fda-kisunla-pi",
+      "name": "Kisunla (donanemab) Prescribing Information",
+      "publisher": "US FDA",
+      "url": "https://fda.gov/media/180803/download",
+      "dataset_version": "2024 label"
+    },
+    {
+      "id": "ags-beers-2023",
+      "name": "2023 AGS Beers Criteria",
+      "publisher": "American Geriatrics Society",
+      "url": "https://doi.org/10.1111/jgs.18372",
+      "dataset_version": "2023"
+    }
+  ],
   "patient_medications": [],
   "medication_schedules": [],
   "dose_logs": []
