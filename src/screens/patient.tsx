@@ -225,7 +225,7 @@ export function TodayView({ patientId, canLog }: { patientId: string; canLog: bo
                       {t("today.markTaken")}
                     </Btn>
                   )}
-                  {state !== "missed" && (
+                  {state !== "missed" && state !== "taken" && (
                     <Btn size="sm" variant="ghost" disabled={!!logger.busy} onClick={() => logger.record(dose, "missed")}>
                       {t("today.markMissed")}
                     </Btn>

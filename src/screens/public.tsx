@@ -47,7 +47,8 @@ function Footer() {
 }
 
 export function Landing() {
-  const { t } = useLang();
+  const { t, lang } = useLang();
+  const a = lang === "ar";
   const features: [string, string, string][] = [
     ["user", "f1", "yellow"],
     ["users", "f2", "teal"],
@@ -91,6 +92,25 @@ export function Landing() {
               <p>{t(`landing.${key}d`)}</p>
             </Card>
           ))}
+        </section>
+        <section className="how-section" aria-labelledby="how-title">
+          <h2 id="how-title">{a ? "من أول خطوة، ليوم أهدى" : "A calmer day, one step at a time"}</h2>
+          <div className="how-grid">
+            {[
+              [a ? "جهّز حسابك" : "Set up your account", a ? "اختار حساب لنفسك أو لمقدم الرعاية." : "Choose a personal or caregiver account."],
+              [a ? "رتّب مواعيدك" : "Organize your routine", a ? "أضف الأدوية ومواعيدها حسب الوصفة." : "Add medicines and times exactly as prescribed."],
+              [a ? "تابع يومك" : "Follow your day", a ? "شوف الجرعة الجاية وسجّل اللي أخدته، خطوة بخطوة." : "See what is next and record each dose you take."]
+            ].map(([title,desc],i)=><article className="how-step" key={title}><span className="step-number">{i+1}</span><h3>{title}</h3><p>{desc}</p></article>)}
+          </div>
+        </section>
+        <section className="preview-section" aria-labelledby="preview-title">
+          <h2 id="preview-title">{a ? "جولة جوه رفيق" : "A look inside RAFIQ"}</h2>
+          <p className="muted">{a ? "صور فعلية من النسخة التجريبية، ببيانات خيالية." : "Screens from the demo, using fictional data."}</p>
+          <div className="preview-grid">
+            <figure><div className="phone-preview"><img src="/previews/today.webp" width="390" height="775" loading="lazy" alt={a ? "الشاشة الرئيسية الشخصية في رفيق" : "RAFIQ personal home screen"}/></div><figcaption><h3>{a ? "يومك واضح قدامك" : "Your day at a glance"}</h3><p>{a ? "الجرعات والتقدم اليومي في مكان واحد." : "Doses and daily progress in one place."}</p></figcaption></figure>
+            <figure><div className="phone-preview"><img src="/previews/care.webp" width="390" height="775" loading="lazy" alt={a ? "لوحة متابعة مقدم الرعاية" : "Caregiver overview"}/></div><figcaption><h3>{a ? "متابعة من غير لخبطة" : "A clearer overview"}</h3><p>{a ? "ملخص لكل شخص، وسجل للجرعات اللي اتسجلت." : "A separate overview and dose history for each person."}</p></figcaption></figure>
+          </div>
+          <p className="preview-note">{a ? "دي نسخة تجريبية. التذكير حاليًا داخل التطبيق، ومعلومات الأدوية لسه بانتظار مراجعة الصيدلي. لا تستخدمها لاتخاذ قرار علاجي." : "Demo version. Reminders currently work inside the app. Medicine information awaits pharmacist review and must not guide treatment decisions."}</p>
         </section>
       </main>
       <Footer />
