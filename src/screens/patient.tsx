@@ -58,7 +58,10 @@ export function PatientHome() {
   const view = useToday(patientProfileId ?? undefined);
   const logger = useLogDose(view.reload);
   const hour = view.now.getHours();
-  const greeting = t(hour < 12 ? "home.greetMorning" : hour < 17 ? "home.greetAfternoon" : "home.greetEvening");
+  const forcedDaypart = localStorage.getItem("rafiq.daypart");
+  const greeting = forcedDaypart === "morning" ? t("home.greetMorning")
+    : currentDaypart(view.now) === "evening" ? t("home.greetEvening")
+    : t(hour < 12 ? "home.greetMorning" : "home.greetAfternoon");
   const firstOverdue = view.overdue[0];
   const focus = firstOverdue ?? view.next;
   const { taken, total } = view.today;
