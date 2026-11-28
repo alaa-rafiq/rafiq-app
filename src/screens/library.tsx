@@ -6,6 +6,7 @@ import { useAsync } from "../lib/hooks";
 import { getDrug, searchDrugs } from "../lib/api";
 import { Badge, Card, Empty, Field, PageHead, Skel } from "../components/ui";
 import { Icon } from "../components/Icon";
+import { PackArt } from "../components/art";
 
 const FACT_SECTIONS: [string, string][] = [
   ["boxed_warning", "alert"],
@@ -56,8 +57,8 @@ export function Library() {
       <div className="stack">
         {data?.drugs.map((drug: any, i: number) => (
           <Link key={drug.id} to={`/${role}/library/${drug.id}`} className="card druglink rise" style={{ "--i": i } as any}>
-            <span className="iconwrap yellow">
-              <Icon name="pill" size={28} />
+            <span className="iconwrap pack-wrap">
+              <PackArt color={drug.pack?.color} form={drug.pack?.form} photo={drug.pack?.photo_url} size={56} />
             </span>
             <div>
               <h2>
@@ -128,7 +129,7 @@ export function DrugDetail() {
       </p>
       <Card className="drug-head rise">
         <div className="pkg-placeholder" role="img" aria-label={t("library.image")}>
-          <Icon name="pill" size={40} />
+          <PackArt color={drug.pack?.color} form={drug.pack?.form} photo={drug.pack?.photo_url} size={104} />
           <strong>{t("library.image")}</strong>
           <small>{t("library.imageNote")}</small>
         </div>

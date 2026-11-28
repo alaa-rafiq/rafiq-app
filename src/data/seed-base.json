@@ -63,42 +63,72 @@
       "generic_name": "Donepezil",
       "active_ingredient": "Donepezil hydrochloride",
       "drug_class": "Cholinesterase inhibitor",
-      "review_status": "draft_unreviewed"
+      "review_status": "draft_unreviewed",
+      "pack": {
+        "color": "#3d5a80",
+        "form": "tablet",
+        "photo_url": null
+      }
     },
     {
       "id": "rivastigmine",
       "generic_name": "Rivastigmine",
       "active_ingredient": "Rivastigmine (tartrate in oral forms; base in the transdermal system)",
       "drug_class": "Cholinesterase inhibitor",
-      "review_status": "draft_unreviewed"
+      "review_status": "draft_unreviewed",
+      "pack": {
+        "color": "#8c5e2a",
+        "form": "patch",
+        "photo_url": null
+      }
     },
     {
       "id": "galantamine",
       "generic_name": "Galantamine",
       "active_ingredient": "Galantamine hydrobromide",
       "drug_class": "Cholinesterase inhibitor",
-      "review_status": "draft_unreviewed"
+      "review_status": "draft_unreviewed",
+      "pack": {
+        "color": "#5a7d5a",
+        "form": "tablet",
+        "photo_url": null
+      }
     },
     {
       "id": "memantine",
       "generic_name": "Memantine",
       "active_ingredient": "Memantine hydrochloride",
       "drug_class": "NMDA receptor antagonist",
-      "review_status": "draft_unreviewed"
+      "review_status": "draft_unreviewed",
+      "pack": {
+        "color": "#6a4a7a",
+        "form": "tablet",
+        "photo_url": null
+      }
     },
     {
       "id": "lecanemab",
       "generic_name": "Lecanemab",
       "active_ingredient": "Lecanemab-irmb",
       "drug_class": "Amyloid beta-directed monoclonal antibody",
-      "review_status": "draft_unreviewed"
+      "review_status": "draft_unreviewed",
+      "pack": {
+        "color": "#17666a",
+        "form": "infusion",
+        "photo_url": null
+      }
     },
     {
       "id": "donanemab",
       "generic_name": "Donanemab",
       "active_ingredient": "Donanemab-azbt",
       "drug_class": "Amyloid beta-directed monoclonal antibody",
-      "review_status": "draft_unreviewed"
+      "review_status": "draft_unreviewed",
+      "pack": {
+        "color": "#9a3b3b",
+        "form": "infusion",
+        "photo_url": null
+      }
     }
   ],
   "drug_sources": [

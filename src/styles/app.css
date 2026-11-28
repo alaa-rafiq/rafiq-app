@@ -2166,3 +2166,17 @@ body,
   0% { opacity: 0; transform: translateY(-10px); }
   100% { opacity: 1; transform: none; }
 }
+
+/* Drawn pack cards (drug library placeholders; swap-free path to real photos) */
+.pack-art {
+  display: block;
+  border-radius: 10px;
+}
+.pack-wrap {
+  background: transparent;
+  box-shadow: none;
+  padding: 0;
+}
+.pkg-placeholder .pack-art {
+  margin-bottom: 10px;
+}

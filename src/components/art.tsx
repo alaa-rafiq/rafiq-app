@@ -88,3 +88,52 @@ export function CompanionArt() {
     </svg>
   );
 }
+
+// Drawn pack card for the drug library. Renders a real photo when one exists
+// (caregiver-taken box photo), otherwise a calm drawn placeholder keyed by
+// pack color + dosage form, so real photos drop in later with no rework.
+export function PackArt({
+  color = "#17666a",
+  form = "tablet",
+  photo,
+  size = 64,
+}: {
+  color?: string;
+  form?: string;
+  photo?: string | null;
+  size?: number;
+}) {
+  const h = Math.round(size * 0.75);
+  if (photo) return <img className="pack-art" src={photo} alt="" width={size} height={h} loading="lazy" />;
+  return (
+    <svg className="pack-art" viewBox="0 0 64 48" width={size} height={h} aria-hidden="true">
+      <rect x="2" y="4" width="60" height="40" rx="8" fill={color} />
+      <rect x="2" y="4" width="60" height="13" rx="6.5" fill="#ffffff" opacity="0.16" />
+      {form === "capsule" && (
+        <g transform="rotate(-28 32 27)">
+          <rect x="19" y="21" width="26" height="12" rx="6" fill="#f8f7f1" />
+          <rect x="32" y="21" width="13" height="12" rx="6" fill="#ffc400" />
+        </g>
+      )}
+      {form === "patch" && (
+        <g>
+          <rect x="20" y="15" width="24" height="24" rx="5" fill="#f8f7f1" />
+          <rect x="24.5" y="19.5" width="15" height="15" rx="3" fill="none" stroke={color} strokeWidth="2" strokeDasharray="3 3" />
+        </g>
+      )}
+      {form === "infusion" && (
+        <g fill="#f8f7f1">
+          <rect x="28" y="8" width="8" height="4" rx="2" />
+          <rect x="24" y="13" width="16" height="20" rx="4" />
+          <rect x="30" y="33" width="4" height="8" />
+        </g>
+      )}
+      {form !== "capsule" && form !== "patch" && form !== "infusion" && (
+        <g>
+          <circle cx="32" cy="27" r="9" fill="#f8f7f1" />
+          <rect x="23" y="26" width="18" height="2.4" fill={color} />
+        </g>
+      )}
+    </svg>
+  );
+}
