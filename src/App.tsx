@@ -1,3 +1,4 @@
+import { BrandIntro } from "./components/BrandIntro";
 import { HashRouter, Navigate, Route, Routes } from "react-router-dom";
 import { LangProvider } from "./i18n";
 import { AuthProvider, RequireRole } from "./auth";
@@ -18,6 +19,7 @@ import {
 export default function App() {
   return (
     <LangProvider>
+      <BrandIntro />
       <AuthProvider>
         <HashRouter>
           <Routes>
