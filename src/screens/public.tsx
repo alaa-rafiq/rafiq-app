@@ -3,7 +3,6 @@ import { Link, Navigate, useNavigate, useParams } from "react-router-dom";
 import { useLang } from "../i18n";
 import { useAuth } from "../auth";
 import { Badge, Btn, BtnLink, Card, Field, Icon, LangSwitch, Logo } from "../components/ui";
-import { CompanionArt } from "../components/art";
 import heroImg from "../assets/hero.png";
 
 function TopBar() {
@@ -118,6 +117,50 @@ export function Landing() {
           </div>
           <p className="preview-note">{a ? "دي نسخة تجريبية. التذكير حاليًا داخل التطبيق، ومعلومات الأدوية لسه بانتظار مراجعة الصيدلي. لا تستخدمها لاتخاذ قرار علاجي." : "Demo version. Reminders currently work inside the app. Medicine information awaits pharmacist review and must not guide treatment decisions."}</p>
         </section>
+        <section className="inside-section" aria-labelledby="inside-title">
+          <h2 id="inside-title">{a ? "إيه اللي جوه رفيق" : "What is inside RAFIQ"}</h2>
+          <div className="inside-grid">
+            {([
+              ["bell", a ? "تذكير بالجرعات" : "Dose reminders", a ? "تنبيه داخل التطبيق بالجرعة الجاية، وتنبيه هادي لو جرعة فاتت." : "In-app prompts for the next dose and a calm alert for a missed one."],
+              ["check", a ? "سجل يومي" : "Daily log", a ? "تأكيد بسيط لكل جرعة، وملخص لليوم." : "A simple confirmation for each dose and a summary of the day."],
+              ["users", a ? "متابعة مقدم الرعاية" : "Caregiver overview", a ? "صفحة لكل شخص فيها الجرعات والملاحظات والتنبيهات." : "A page per person with doses, notes and flags."],
+              ["book", a ? "مكتبة أدوية مصرية" : "Egyptian drug library", a ? "أسماء تجارية متداولة في مصر وصور علب من مواقع الشركات. نسخة أولية." : "Brand names sold in Egypt with pack photos from manufacturer pages. Early draft."],
+              ["alert", a ? "تنبيهات التداخل" : "Interaction flags", a ? "أزواج غير مغطاة تظهر \"غير مقيّمة\" ولا تظهر كآمنة." : "Pairs we do not cover show as \"unassessed\", never as safe."],
+              ["globe", a ? "عربي وإنجليزي" : "Arabic and English", a ? "واجهة عربية أولًا، بخط واضح وأزرار كبيرة، وثيمات مريحة للعين." : "Arabic-first, clear type, large buttons and eye-friendly themes."]
+            ] as [string, string, string][]).map(([ic, ti, de]) => (
+              <article className="inside-card" key={ti}>
+                <span className="iconwrap"><Icon name={ic} size={26} /></span>
+                <h3>{ti}</h3>
+                <p>{de}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+        <section className="trust-section" aria-labelledby="trust-title">
+          <span className="iconwrap lg"><Icon name="shield" size={34} /></span>
+          <div>
+            <h2 id="trust-title">{a ? "الأمان والخصوصية" : "Safety and privacy"}</h2>
+            <ul className="ticks-dark">
+              {[
+                a ? "النسخة الحالية تجريبية وببيانات خيالية. لا تدخل بيانات مريض حقيقي." : "This is a demo with fictional data. Do not enter real patient data.",
+                a ? "معلومات الأدوية والتداخلات مسودة بانتظار مراجعة صيدلي أو طبيب، ومش بديل عن رأيهم." : "Medicine and interaction information is a draft awaiting pharmacist or doctor review. It does not replace their advice.",
+                a ? "أي حاجة مش مغطاة بتظهر \"غير مقيّمة\"، مش \"آمنة\"." : "Anything we do not cover is shown as \"unassessed\", never as safe.",
+                a ? "أنت اللي تحدد مين يشوف بياناتك." : "You decide who can see your data."
+              ].map((x) => <li key={x}><Icon name="check" size={18} />{x}</li>)}
+            </ul>
+          </div>
+        </section>
+        <section className="faq-section" aria-labelledby="faq-title">
+          <h2 id="faq-title">{a ? "أسئلة شائعة" : "Common questions"}</h2>
+          {[
+            [a ? "هل رفيق بيدي نصايح علاجية؟" : "Does RAFIQ give medical advice?", a ? "لا. رفيق بينظم المواعيد ويعرض معلومات مسودة، والقرار العلاجي دايمًا للطبيب أو الصيدلي." : "No. RAFIQ organizes routines and shows draft information. Treatment decisions stay with the doctor or pharmacist."],
+            [a ? "هل التذكير بيوصل لمقدم الرعاية؟" : "Are reminders sent to the caregiver?", a ? "لسه. التذكير حاليًا داخل التطبيق فقط، والإرسال لمقدم الرعاية مش متاح في النسخة التجريبية." : "Not yet. Reminders currently work inside the app only. Sending them to a caregiver is not in the demo."],
+            [a ? "الأدوية دي مصرية؟" : "Are these medicines sold in Egypt?", a ? "المكتبة مبنية على أسماء تجارية متداولة في مصر، ولسه محتاجة مراجعة صيدلي." : "The library is built on brand names sold in Egypt and still needs pharmacist review."],
+            [a ? "أقدر أستخدمه بدل ما أسجل؟" : "Can I try it without signing up?", a ? "أيوه. النسخة التجريبية بتفتح من غير تسجيل ببيانات خيالية." : "Yes. The demo opens without sign-up and uses fictional data."]
+          ].map(([q, ans]) => (
+            <details className="faq" key={q}><summary>{q}</summary><p>{ans}</p></details>
+          ))}
+        </section>
         <section className="cta-band">
           <h2>{a ? "ابدأ يوم أهدى النهاردة" : "Start a calmer day today"}</h2>
           <p>{a ? "جرّب النسخة التجريبية ببيانات خيالية، من غير تسجيل." : "Try the demo with fictional data. No sign-up."}</p>
@@ -182,8 +225,8 @@ function AuthLayout({ role, title, sub, children }: { role: string; title: strin
             </li>
           ))}
         </ul>
-        <div className="art-wrap">
-          <CompanionArt />
+        <div className="art-wrap auth-phone" aria-hidden="true">
+          <img src="/previews/today.webp" width="390" height="775" alt="" />
         </div>
       </aside>
       <div className="auth-main">
