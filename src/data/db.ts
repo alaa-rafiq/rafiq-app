@@ -5,6 +5,7 @@ import seedBase from "./seed-base.json";
 import drugLibrary from "./drug-library.json";
 
 type Row = Record<string, any>;
+const nar = (x: string) => x.toLowerCase().replace(/[\u064B-\u0652\u0640]/g, "").replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه");
 
 const DAY = 24 * 60 * 60 * 1000;
 const iso = (d: Date) => d.toISOString();
@@ -327,12 +328,12 @@ export class MockClient {
         return "ok";
       },
       search_drugs: (p) => {
-        const q = (p.q ?? "").toLowerCase();
+        const q = nar(p.q ?? "");
         return ge.drugs.filter(
           (d) =>
-            d.generic_name.toLowerCase().includes(q) ||
-            d.active_ingredient.toLowerCase().includes(q) ||
-            ge.drug_brand_names.some((b) => b.drug_id === d.id && (b.brand_name.toLowerCase().includes(q) || (b.brand_name_ar ?? "").includes(q))),
+            nar(d.generic_name).includes(q) ||
+            nar(d.active_ingredient).includes(q) ||
+            ge.drug_brand_names.some((b) => b.drug_id === d.id && (nar(b.brand_name).includes(q) || nar(b.brand_name_ar ?? "").includes(q))),
         );
       },
     };

@@ -351,6 +351,7 @@ export function PatientMeds() {
 }
 
 const ALL_DAYS = [0, 1, 2, 3, 4, 5, 6];
+const nar = (x: string) => x.toLowerCase().replace(/[\u064B-\u0652\u0640]/g, "").replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه");
 const CUSTOM = "custom:";
 const medLabel = (m: any) => (m.drugs?.generic_name as string) ?? (String(m.drug_id).startsWith(CUSTOM) ? String(m.drug_id).slice(CUSTOM.length) : m.drug_id);
 const isCustom = (id: string) => String(id).startsWith(CUSTOM);
@@ -386,7 +387,7 @@ function MedForm({ patientId, med, onDone }: { patientId: string; med?: any; onD
       (x: any) =>
         x.generic_name.toLowerCase() === q ||
         (library.data.brands[x.id] ?? []).some((b: string) => b.toLowerCase() === q) ||
-        (library.data.brandsAr?.[x.id] ?? []).some((b: string) => b === txt.trim()),
+        (library.data.brandsAr?.[x.id] ?? []).some((b: string) => nar(b) === nar(txt.trim())),
     );
     return d ?? null;
   };
@@ -928,7 +929,7 @@ export function Interactions({ patientId }: { patientId?: string }) {
                       return (
                         d.generic_name.toLowerCase().includes(q) ||
                         (library.data?.brands[d.id] ?? []).some((b: string) => b.toLowerCase().includes(q)) ||
-                        (library.data?.brandsAr?.[d.id] ?? []).some((b: string) => b.includes(ixq.trim()))
+                        (library.data?.brandsAr?.[d.id] ?? []).some((b: string) => nar(b).includes(nar(ixq.trim())))
                       );
                     })
                     .slice(0, 8)
