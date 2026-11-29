@@ -134,9 +134,7 @@ export function DrugDetail() {
       <Card className="drug-head rise">
         <div className={`pkg-placeholder${drug.pack?.photo_url ? " has-photo" : ""}`} role="img" aria-label={t("library.image")}>
           <PackArt color={drug.pack?.color} form={drug.pack?.form} photo={drug.pack?.photo_url} size={drug.pack?.photo_url ? 280 : 104} />
-          {drug.pack?.photo_url ? (
-            <small>{t("library.imageProto")}</small>
-          ) : (
+          {drug.pack?.photo_url ? null : (
             <>
               <strong>{t("library.image")}</strong>
               <small>{t("library.imageNote")}</small>

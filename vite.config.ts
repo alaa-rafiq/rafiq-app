@@ -7,7 +7,7 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: "autoUpdate",
-      includeAssets: ["icons/favicon.png", "icons/apple-touch-icon.png"],
+      includeAssets: ["icons/favicon-v2.png", "icons/apple-touch-icon.png"],
       manifest: {
         name: "رفيق — RAFIQ",
         short_name: "رفيق",
@@ -19,9 +19,9 @@ export default defineConfig({
         background_color: "#F8F7F1",
         theme_color: "#17666A",
         icons: [
-          { src: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
-          { src: "/icons/icon-512.png", sizes: "512x512", type: "image/png" },
-          { src: "/icons/icon-maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" }
+          { src: "/icons/icon-192.png?v=2", sizes: "192x192", type: "image/png" },
+          { src: "/icons/icon-512.png?v=2", sizes: "512x512", type: "image/png" },
+          { src: "/icons/icon-maskable-512.png?v=2", sizes: "512x512", type: "image/png", purpose: "maskable" }
         ]
       },
       workbox: { skipWaiting: true, clientsClaim: true, cleanupOutdatedCaches: true, globPatterns: ["**/*.{js,css,html,png,svg,webp,woff2}"] }
