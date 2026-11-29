@@ -365,6 +365,8 @@ function MedForm({ patientId, med, onDone }: { patientId: string; med?: any; onD
   const [endDate, setEndDate] = useState(med?.end_date ?? "");
   const [times, setTimes] = useState<string[]>((med?.medication_schedules ?? []).map((s: any) => s.time_of_day.slice(0, 5)));
   const [days, setDays] = useState<number[]>(med?.medication_schedules?.[0]?.days_of_week ?? ALL_DAYS);
+  const [supply, setSupply] = useState<string>(med?.supply_count != null ? String(med.supply_count) : "");
+  const [unitsPerDose, setUnitsPerDose] = useState<string>(String(med?.units_per_dose ?? 1));
   const [err, setErr] = useState("");
   const [busy, setBusy] = useState(false);
 
@@ -395,6 +397,10 @@ function MedForm({ patientId, med, onDone }: { patientId: string; med?: any; onD
         prescriber: prescriber || null,
         start_date: startDate || null,
         end_date: endDate || null,
+        units_per_dose: Math.max(1, Math.floor(Number(unitsPerDose) || 1)),
+        ...(String(med?.supply_count ?? "") !== supply.trim()
+          ? { supply_count: supply.trim() === "" ? null : Math.max(0, Math.floor(Number(supply) || 0)), supply_set_at: new Date().toISOString() }
+          : {}),
       };
       let medId = med?.id;
       if (med) {
@@ -492,6 +498,16 @@ function MedForm({ patientId, med, onDone }: { patientId: string; med?: any; onD
             {t("meds.endDate")} <span className="hint">({t("common.optional")})</span>
           </label>
           <input id="ed" type="date" value={endDate} onChange={(e) => setEndDate(e.target.value)} dir="ltr" />
+        </div>
+        <div className="field">
+          <label htmlFor="supply">
+            {t("meds.supplyCount")} <span className="hint">({t("meds.supplyHint")})</span>
+          </label>
+          <input id="supply" type="number" inputMode="numeric" min="0" value={supply} onChange={(e) => setSupply(e.target.value)} dir="ltr" />
+        </div>
+        <div className="field">
+          <label htmlFor="upd">{t("meds.unitsPerDose")}</label>
+          <input id="upd" type="number" inputMode="numeric" min="1" value={unitsPerDose} onChange={(e) => setUnitsPerDose(e.target.value)} dir="ltr" />
         </div>
         <fieldset className="field">
           <legend>{t("meds.times")}</legend>
@@ -601,6 +617,19 @@ export function MedsManager({ patientId, canManage }: { patientId: string; canMa
     return getPatientMeds(patientId);
   }, [patientId]);
   const [editing, setEditing] = useState<any>(null);
+  const taken = useAsync(async () => {
+    const res = await db.from("dose_logs").select("patient_medication_id, scheduled_for").eq("patient_profile_id", patientId).eq("status", "taken");
+    return (res.data ?? []) as any[];
+  }, [patientId, editing]);
+  const supplyOf = (med: any) => {
+    if (med.supply_count == null || !med.supply_set_at) return null;
+    const used = (taken.data ?? []).filter((l) => l.patient_medication_id === med.id && l.scheduled_for >= med.supply_set_at).length;
+    const perDay = (med.medication_schedules ?? []).reduce((a: number, s: any) => a + ((s.days_of_week ?? []).length / 7) * (med.units_per_dose ?? 1), 0);
+    const left = med.supply_count - used * (med.units_per_dose ?? 1);
+    if (left <= 0) return { out: true, days: 0 };
+    if (perDay <= 0) return null;
+    return { out: false, days: Math.floor(left / perDay) };
+  };
 
   const stop = async (med: any) => {
     if (!window.confirm(t("meds.removeConfirm"))) return;
@@ -686,6 +715,19 @@ export function MedsManager({ patientId, canManage }: { patientId: string; canMa
                       </span>
                     ))}
                 </div>
+                {(() => {
+                  const sp = supplyOf(med);
+                  if (!sp) return null;
+                  const low = sp.out || sp.days <= 7;
+                  return (
+                    <p className={low ? "notice" : "muted"} role="note" style={{ margin: 0 }}>
+                      <Icon name={low ? "info" : "clock"} size={18} />{" "}
+                      {sp.out ? t("meds.supplyOut") : t(low ? "meds.supplyLow" : "meds.supplyLeft", { n: sp.days })}
+                      <br />
+                      <small>{t("meds.supplyNote")}</small>
+                    </p>
+                  );
+                })()}
                 {med.instructions && <p style={{ margin: 0 }}>{med.instructions}</p>}
                 <Link className="inline-link" to={`/${role}/library/${med.drug_id}`}>
                   <Icon name="book" size={18} />

@@ -180,3 +180,6 @@ end $$;
 revoke execute on all functions in schema public from public, anon;
 grant execute on function public.owns_patient(uuid), public.create_patient_for_caregiver(text, date),
   public.log_dose(uuid, timestamptz, text), public.list_my_links(), public.delete_my_account() to authenticated;
+
+-- Refill tracker (added later): what the caregiver entered about the supply on hand.
+alter table public.patient_medications add column if not exists supply_count integer, add column if not exists supply_set_at timestamptz, add column if not exists units_per_dose integer not null default 1;

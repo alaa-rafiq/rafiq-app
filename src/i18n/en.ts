@@ -251,6 +251,13 @@ export const en: typeof import("./ar").ar = {
     "count": "{n} drugs"
   },
   "meds": {
+    "supplyCount": "Supply on hand now (optional)",
+    "supplyHint": "the number of tablets or units you actually have",
+    "unitsPerDose": "Units per dose",
+    "supplyLeft": "About {n} days left",
+    "supplyLow": "Running low: about {n} days left",
+    "supplyOut": "Supply used up, based on what was entered",
+    "supplyNote": "An estimate from the amount you entered and the doses logged. Check the actual count.",
     "spacingTitle": "Daily schedule and close doses",
     "spacingDraft": "Draft pending pharmacist/doctor review. This only shows the scheduled times. It is not medical advice.",
     "spacingClose": "{n} medicines are scheduled within {m} minutes of each other around {time}",

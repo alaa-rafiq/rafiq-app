@@ -46,7 +46,7 @@ export async function getPatientMeds(patientId: string, includeInactive = false)
   let q = db
     .from("patient_medications")
     .select(
-      "id, drug_id, formulation_id, prescribed_dose, instructions, prescriber, start_date, end_date, status, created_at, medication_schedules(id, time_of_day, days_of_week)",
+      "id, drug_id, formulation_id, prescribed_dose, instructions, prescriber, start_date, end_date, status, created_at, supply_count, supply_set_at, units_per_dose, medication_schedules(id, time_of_day, days_of_week)",
     )
     .eq("patient_profile_id", patientId)
     .order("created_at");
