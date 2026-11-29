@@ -372,6 +372,18 @@
         "form": "tablet",
         "photo_url": null
       }
+    },
+    {
+      "id": "donepezil_memantine",
+      "generic_name": "Donepezil + Memantine (fixed combination)",
+      "active_ingredient": "Memantine hydrochloride + donepezil hydrochloride",
+      "drug_class": "Cholinesterase inhibitor + NMDA receptor antagonist (fixed combination)",
+      "review_status": "draft_unreviewed",
+      "pack": {
+        "color": "#5a7a6a",
+        "form": "capsule",
+        "photo_url": null
+      }
     }
   ],
   "drug_sources": [
@@ -842,6 +854,15 @@
       "doc_type": "regulator_label",
       "label_version": "Label published Nov 25, 2026 on DailyMed",
       "accessed_on": "2026-11-30"
+    },
+    {
+      "id": "egy-registry",
+      "title": "Egyptian drug database (open registry of medicines on the Egyptian market, CC0)",
+      "publisher": "karem505 / GitHub (community dataset, not an official EDA publication)",
+      "url": "https://github.com/karem505/egyptian-drug-database",
+      "doc_type": "other",
+      "label_version": "data/egyptian-drugs.csv, updated Jun 2026",
+      "accessed_on": "2026-11-30"
     }
   ],
   "drug_brand_names": [
@@ -1138,6 +1159,657 @@
       "brand_name": "امانتين (Amantine)",
       "region": "EG",
       "source_id": "eg-dawaagate"
+    },
+    {
+      "id": "egy-1",
+      "drug_id": "donepezil",
+      "brand_name": "Alkapezil",
+      "region": "EG",
+      "source_id": "egy-registry"
+    },
+    {
+      "id": "egy-2",
+      "drug_id": "donepezil",
+      "brand_name": "Alzaglob",
+      "region": "EG",
+      "source_id": "egy-registry"
+    },
+    {
+      "id": "egy-3",
+      "drug_id": "donepezil",
+      "brand_name": "Alzepizil",
+      "region": "EG",
+      "source_id": "egy-registry"
+    },
+    {
+      "id": "egy-4",
+      "drug_id": "donepezil",
+      "brand_name": "Alzimer",
+      "region": "EG",
+      "source_id": "egy-registry"
+    },
+    {
+      "id": "egy-5",
+      "drug_id": "donepezil",
+      "brand_name": "Aricept",
+      "region": "EG",
+      "source_id": "egy-registry"
+    },
+    {
+      "id": "egy-6",
+      "drug_id": "donepezil",
+      "brand_name": "Donazil",
+      "region": "EG",
+      "source_id": "egy-registry"
+    },
+    {
+      "id": "egy-7",
+      "drug_id": "rivastigmine",
+      "brand_name": "Exelon",
+      "region": "EG",
+      "source_id": "egy-registry"
+    },
+    {
+      "id": "egy-8",
+      "drug_id": "rivastigmine",
+      "brand_name": "Rivamash",
+      "region": "EG",
+      "source_id": "egy-registry"
+    },
+    {
+      "id": "egy-9",
+      "drug_id": "rivastigmine",
+      "brand_name": "Rivamep",
+      "region": "EG",
+      "source_id": "egy-registry"
+    },
+    {
+      "id": "egy-10",
+      "drug_id": "rivastigmine",
+      "brand_name": "Rivaxel",
+      "region": "EG",
+      "source_id": "egy-registry"
+    },
+    {
+      "id": "egy-11",
+      "drug_id": "rivastigmine",
+      "brand_name": "Unirivastigmine",
+      "region": "EG",
+      "source_id": "egy-registry"
+    },
+    {
+      "id": "egy-12",
+      "drug_id": "galantamine",
+      "brand_name": "Famalzyl",
+      "region": "EG",
+      "source_id": "egy-registry"
+    },
+    {
+      "id": "egy-13",
+      "drug_id": "galantamine",
+      "brand_name": "Razantamin",
+      "region": "EG",
+      "source_id": "egy-registry"
+    },
+    {
+      "id": "egy-14",
+      "drug_id": "galantamine",
+      "brand_name": "Reminyl",
+      "region": "EG",
+      "source_id": "egy-registry"
+    },
+    {
+      "id": "egy-16",
+      "drug_id": "memantine",
+      "brand_name": "Alzixa",
+      "region": "EG",
+      "source_id": "egy-registry"
+    },
+    {
+      "id": "egy-17",
+      "drug_id": "memantine",
+      "brand_name": "Alzmenda",
+      "region": "EG",
+      "source_id": "egy-registry"
+    },
+    {
+      "id": "egy-19",
+      "drug_id": "memantine",
+      "brand_name": "Delmenda",
+      "region": "EG",
+      "source_id": "egy-registry"
+    },
+    {
+      "id": "egy-20",
+      "drug_id": "memantine",
+      "brand_name": "Dementexa",
+      "region": "EG",
+      "source_id": "egy-registry"
+    },
+    {
+      "id": "egy-21",
+      "drug_id": "memantine",
+      "brand_name": "Ebixa",
+      "region": "EG",
+      "source_id": "egy-registry"
+    },
+    {
+      "id": "egy-22",
+      "drug_id": "oxybutynin",
+      "brand_name": "Contimax",
+      "region": "EG",
+      "source_id": "egy-registry"
+    },
+    {
+      "id": "egy-23",
+      "drug_id": "oxybutynin",
+      "brand_name": "Detronin",
+      "region": "EG",
+      "source_id": "egy-registry"
+    },
+    {
+      "id": "egy-24",
+      "drug_id": "oxybutynin",
+      "brand_name": "Dry Tropan",
+      "region": "EG",
+      "source_id": "egy-registry"
+    },
+    {
+      "id": "egy-25",
+      "drug_id": "oxybutynin",
+      "brand_name": "Oxurate",
+      "region": "EG",
+      "source_id": "egy-registry"
+    },
+    {
+      "id": "egy-26",
+      "drug_id": "oxybutynin",
+      "brand_name": "Oxybin",
+      "region": "EG",
+      "source_id": "egy-registry"
+    },
+    {
+      "id": "egy-27",
+      "drug_id": "oxybutynin",
+      "brand_name": "Uripan",
+      "region": "EG",
+      "source_id": "egy-registry"
+    },
+    {
+      "id": "egy-28",
+      "drug_id": "metoclopramide",
+      "brand_name": "Ametic",
+      "region": "EG",
+      "source_id": "egy-registry"
+    },
+    {
+      "id": "egy-29",
+      "drug_id": "metoclopramide",
+      "brand_name": "Clopram",
+      "region": "EG",
+      "source_id": "egy-registry"
+    },
+    {
+      "id": "egy-30",
+      "drug_id": "metoclopramide",
+      "brand_name": "Meclopram",
+      "region": "EG",
+      "source_id": "egy-registry"
+    },
+    {
+      "id": "egy-31",
+      "drug_id": "metoclopramide",
+      "brand_name": "Plemazol",
+      "region": "EG",
+      "source_id": "egy-registry"
+    },
+    {
+      "id": "egy-32",
+      "drug_id": "metoclopramide",
+      "brand_name": "Primperan",
+      "region": "EG",
+      "source_id": "egy-registry"
+    },
+    {
+      "id": "egy-33",
+      "drug_id": "metoclopramide",
+      "brand_name": "Sunnypyramid",
+      "region": "EG",
+      "source_id": "egy-registry"
+    },
+    {
+      "id": "egy-34",
+      "drug_id": "bisoprolol",
+      "brand_name": "Bisobeta",
+      "region": "EG",
+      "source_id": "egy-registry"
+    },
+    {
+      "id": "egy-35",
+      "drug_id": "bisoprolol",
+      "brand_name": "Bisocard",
+      "region": "EG",
+      "source_id": "egy-registry"
+    },
+    {
+      "id": "egy-36",
+      "drug_id": "bisoprolol",
+      "brand_name": "Bisolock",
+      "region": "EG",
+      "source_id": "egy-registry"
+    },
+    {
+      "id": "egy-37",
+      "drug_id": "bisoprolol",
+      "brand_name": "Bistol",
+      "region": "EG",
+      "source_id": "egy-registry"
+    },
+    {
+      "id": "egy-38",
+      "drug_id": "bisoprolol",
+      "brand_name": "Caprol",
+      "region": "EG",
+      "source_id": "egy-registry"
+    },
+    {
+      "id": "egy-39",
+      "drug_id": "bisoprolol",
+      "brand_name": "Concor",
+      "region": "EG",
+      "source_id": "egy-registry"
+    },
+    {
+      "id": "egy-40",
+      "drug_id": "amantadine",
+      "brand_name": "Adamine",
+      "region": "EG",
+      "source_id": "egy-registry"
+    },
+    {
+      "id": "egy-41",
+      "drug_id": "amantadine",
+      "brand_name": "Amantine",
+      "region": "EG",
+      "source_id": "egy-registry"
+    },
+    {
+      "id": "egy-42",
+      "drug_id": "amantadine",
+      "brand_name": "Infex",
+      "region": "EG",
+      "source_id": "egy-registry"
+    },
+    {
+      "id": "egy-43",
+      "drug_id": "amantadine",
+      "brand_name": "Pk-Merz",
+      "region": "EG",
+      "source_id": "egy-registry"
+    },
+    {
+      "id": "egy-44",
+      "drug_id": "amantadine",
+      "brand_name": "Viraflu",
+      "region": "EG",
+      "source_id": "egy-registry"
+    },
+    {
+      "id": "egy-45",
+      "drug_id": "tolterodine",
+      "brand_name": "Blad Norm L.A",
+      "region": "EG",
+      "source_id": "egy-registry"
+    },
+    {
+      "id": "egy-46",
+      "drug_id": "tolterodine",
+      "brand_name": "Conturine",
+      "region": "EG",
+      "source_id": "egy-registry"
+    },
+    {
+      "id": "egy-47",
+      "drug_id": "tolterodine",
+      "brand_name": "Cystoridine",
+      "region": "EG",
+      "source_id": "egy-registry"
+    },
+    {
+      "id": "egy-48",
+      "drug_id": "tolterodine",
+      "brand_name": "Incont L.A.",
+      "region": "EG",
+      "source_id": "egy-registry"
+    },
+    {
+      "id": "egy-49",
+      "drug_id": "tolterodine",
+      "brand_name": "Noctopex",
+      "region": "EG",
+      "source_id": "egy-registry"
+    },
+    {
+      "id": "egy-50",
+      "drug_id": "tolterodine",
+      "brand_name": "Sedoter",
+      "region": "EG",
+      "source_id": "egy-registry"
+    },
+    {
+      "id": "egy-52",
+      "drug_id": "atenolol",
+      "brand_name": "Amotenolol",
+      "region": "EG",
+      "source_id": "egy-registry"
+    },
+    {
+      "id": "egy-53",
+      "drug_id": "atenolol",
+      "brand_name": "Atelol",
+      "region": "EG",
+      "source_id": "egy-registry"
+    },
+    {
+      "id": "egy-54",
+      "drug_id": "atenolol",
+      "brand_name": "Ateno",
+      "region": "EG",
+      "source_id": "egy-registry"
+    },
+    {
+      "id": "egy-55",
+      "drug_id": "atenolol",
+      "brand_name": "Betenvac",
+      "region": "EG",
+      "source_id": "egy-registry"
+    },
+    {
+      "id": "egy-56",
+      "drug_id": "atenolol",
+      "brand_name": "Blokium",
+      "region": "EG",
+      "source_id": "egy-registry"
+    },
+    {
+      "id": "egy-57",
+      "drug_id": "atenolol",
+      "brand_name": "Swabilol",
+      "region": "EG",
+      "source_id": "egy-registry"
+    },
+    {
+      "id": "egy-58",
+      "drug_id": "phenytoin",
+      "brand_name": "Epanutin",
+      "region": "EG",
+      "source_id": "egy-registry"
+    },
+    {
+      "id": "egy-59",
+      "drug_id": "phenytoin",
+      "brand_name": "Epilog",
+      "region": "EG",
+      "source_id": "egy-registry"
+    },
+    {
+      "id": "egy-60",
+      "drug_id": "phenytoin",
+      "brand_name": "Ipanten",
+      "region": "EG",
+      "source_id": "egy-registry"
+    },
+    {
+      "id": "egy-61",
+      "drug_id": "phenytoin",
+      "brand_name": "Pharotoin",
+      "region": "EG",
+      "source_id": "egy-registry"
+    },
+    {
+      "id": "egy-62",
+      "drug_id": "phenytoin",
+      "brand_name": "Phentolept",
+      "region": "EG",
+      "source_id": "egy-registry"
+    },
+    {
+      "id": "egy-63",
+      "drug_id": "carbamazepine",
+      "brand_name": "Alextol",
+      "region": "EG",
+      "source_id": "egy-registry"
+    },
+    {
+      "id": "egy-64",
+      "drug_id": "carbamazepine",
+      "brand_name": "Arbateg",
+      "region": "EG",
+      "source_id": "egy-registry"
+    },
+    {
+      "id": "egy-65",
+      "drug_id": "carbamazepine",
+      "brand_name": "Carbapex",
+      "region": "EG",
+      "source_id": "egy-registry"
+    },
+    {
+      "id": "egy-66",
+      "drug_id": "carbamazepine",
+      "brand_name": "Carbatol",
+      "region": "EG",
+      "source_id": "egy-registry"
+    },
+    {
+      "id": "egy-67",
+      "drug_id": "carbamazepine",
+      "brand_name": "Epimazepine Cr",
+      "region": "EG",
+      "source_id": "egy-registry"
+    },
+    {
+      "id": "egy-68",
+      "drug_id": "carbamazepine",
+      "brand_name": "Mazemal",
+      "region": "EG",
+      "source_id": "egy-registry"
+    },
+    {
+      "id": "egy-69",
+      "drug_id": "rifampin",
+      "brand_name": "Rifabiotic",
+      "region": "EG",
+      "source_id": "egy-registry"
+    },
+    {
+      "id": "egy-70",
+      "drug_id": "rifampin",
+      "brand_name": "Rifactine",
+      "region": "EG",
+      "source_id": "egy-registry"
+    },
+    {
+      "id": "egy-71",
+      "drug_id": "rifampin",
+      "brand_name": "Rifam",
+      "region": "EG",
+      "source_id": "egy-registry"
+    },
+    {
+      "id": "egy-72",
+      "drug_id": "rifampin",
+      "brand_name": "Rifamox",
+      "region": "EG",
+      "source_id": "egy-registry"
+    },
+    {
+      "id": "egy-73",
+      "drug_id": "rifampin",
+      "brand_name": "Rifocin",
+      "region": "EG",
+      "source_id": "egy-registry"
+    },
+    {
+      "id": "egy-74",
+      "drug_id": "rifampin",
+      "brand_name": "Rimactane",
+      "region": "EG",
+      "source_id": "egy-registry"
+    },
+    {
+      "id": "egy-76",
+      "drug_id": "dexamethasone",
+      "brand_name": "Dexazone",
+      "region": "EG",
+      "source_id": "egy-registry"
+    },
+    {
+      "id": "egy-78",
+      "drug_id": "dexamethasone",
+      "brand_name": "Orazone",
+      "region": "EG",
+      "source_id": "egy-registry"
+    },
+    {
+      "id": "egy-79",
+      "drug_id": "phenobarbital",
+      "brand_name": "Sominal",
+      "region": "EG",
+      "source_id": "egy-registry"
+    },
+    {
+      "id": "egy-80",
+      "drug_id": "phenobarbital",
+      "brand_name": "Sominaletta",
+      "region": "EG",
+      "source_id": "egy-registry"
+    },
+    {
+      "id": "egy-81",
+      "drug_id": "ibuprofen",
+      "brand_name": "Alphafen",
+      "region": "EG",
+      "source_id": "egy-registry"
+    },
+    {
+      "id": "egy-82",
+      "drug_id": "ibuprofen",
+      "brand_name": "Brufemol-N",
+      "region": "EG",
+      "source_id": "egy-registry"
+    },
+    {
+      "id": "egy-83",
+      "drug_id": "ibuprofen",
+      "brand_name": "Brufen",
+      "region": "EG",
+      "source_id": "egy-registry"
+    },
+    {
+      "id": "egy-84",
+      "drug_id": "ibuprofen",
+      "brand_name": "Brufen Retard",
+      "region": "EG",
+      "source_id": "egy-registry"
+    },
+    {
+      "id": "egy-85",
+      "drug_id": "ibuprofen",
+      "brand_name": "Cetafen-N",
+      "region": "EG",
+      "source_id": "egy-registry"
+    },
+    {
+      "id": "egy-86",
+      "drug_id": "ibuprofen",
+      "brand_name": "Contafever N",
+      "region": "EG",
+      "source_id": "egy-registry"
+    },
+    {
+      "id": "egy-87",
+      "drug_id": "diclofenac",
+      "brand_name": "Actifast",
+      "region": "EG",
+      "source_id": "egy-registry"
+    },
+    {
+      "id": "egy-88",
+      "drug_id": "diclofenac",
+      "brand_name": "Adwiflam",
+      "region": "EG",
+      "source_id": "egy-registry"
+    },
+    {
+      "id": "egy-89",
+      "drug_id": "diclofenac",
+      "brand_name": "Antiflam",
+      "region": "EG",
+      "source_id": "egy-registry"
+    },
+    {
+      "id": "egy-90",
+      "drug_id": "diclofenac",
+      "brand_name": "Anuva",
+      "region": "EG",
+      "source_id": "egy-registry"
+    },
+    {
+      "id": "egy-91",
+      "drug_id": "diclofenac",
+      "brand_name": "Arthrofast",
+      "region": "EG",
+      "source_id": "egy-registry"
+    },
+    {
+      "id": "egy-92",
+      "drug_id": "diclofenac",
+      "brand_name": "Articavol",
+      "region": "EG",
+      "source_id": "egy-registry"
+    },
+    {
+      "id": "egy-93",
+      "drug_id": "ketamine",
+      "brand_name": "Keiran",
+      "region": "EG",
+      "source_id": "egy-registry"
+    },
+    {
+      "id": "egy-94",
+      "drug_id": "ketamine",
+      "brand_name": "Ketam",
+      "region": "EG",
+      "source_id": "egy-registry"
+    },
+    {
+      "id": "egy-95",
+      "drug_id": "ketamine",
+      "brand_name": "Ketamar",
+      "region": "EG",
+      "source_id": "egy-registry"
+    },
+    {
+      "id": "egy-96",
+      "drug_id": "acetazolamide",
+      "brand_name": "Cidamex",
+      "region": "EG",
+      "source_id": "egy-registry"
+    },
+    {
+      "id": "egy-c134",
+      "drug_id": "donepezil_memantine",
+      "brand_name": "Donazepine",
+      "region": "EG",
+      "source_id": "egy-registry"
+    },
+    {
+      "id": "egy-c135",
+      "drug_id": "donepezil_memantine",
+      "brand_name": "Mixmazil",
+      "region": "EG",
+      "source_id": "egy-registry"
     }
   ],
   "drug_formulations": [
@@ -2200,6 +2872,30 @@
       "fact_text": "Hypersensitivity to acetazolamide or any excipients in the formulation. Since acetazolamide is a sulfonamide derivative, cross sensitivity between acetazolamide, sulfonamides and other sulfonamide derivatives is possible. Acetazolamide therapy is contraindicated in situations in which sodium and/or potassium blood serum levels are depressed, in cases of marked kidney and liver disease or dysfunction, in suprarenal gland failure, and in hyperchloremic acidosis.",
       "sort_order": 38,
       "source_id": "dm-268db224"
+    },
+    {
+      "id": "g4-1",
+      "drug_id": "donepezil_memantine",
+      "category": "indication",
+      "fact_text": "NAMZARIC is indicated for the treatment of moderate to severe dementia of the Alzheimer’s type in patients stabilized on 10 mg of donepezil hydrochloride once daily.",
+      "sort_order": 1,
+      "source_id": "dm-90fedc32"
+    },
+    {
+      "id": "g4-2",
+      "drug_id": "donepezil_memantine",
+      "category": "contraindication",
+      "fact_text": "NAMZARIC is contraindicated in patients with known hypersensitivity to memantine hydrochloride, donepezil hydrochloride, piperidine derivatives, or to any excipients used in the formulation . NAMZARIC is contraindicated in patients with known hypersensitivity to memantine hydrochloride, donepezil hydrochloride, piperidine derivatives, or to any excipients used in the formulation.",
+      "sort_order": 2,
+      "source_id": "dm-90fedc32"
+    },
+    {
+      "id": "g4-3",
+      "drug_id": "donepezil_memantine",
+      "category": "side_effect",
+      "fact_text": "The most common adverse reactions, occurring at a frequency of at least 5% and greater than placebo with memantine hydrochloride extended-release 28 mg/day, were headache, diarrhea, and dizziness.",
+      "sort_order": 3,
+      "source_id": "dm-90fedc32"
     }
   ],
   "drug_interactions": [
