@@ -332,7 +332,7 @@ export class MockClient {
           (d) =>
             d.generic_name.toLowerCase().includes(q) ||
             d.active_ingredient.toLowerCase().includes(q) ||
-            ge.drug_brand_names.some((b) => b.drug_id === d.id && b.brand_name.toLowerCase().includes(q)),
+            ge.drug_brand_names.some((b) => b.drug_id === d.id && (b.brand_name.toLowerCase().includes(q) || (b.brand_name_ar ?? "").includes(q))),
         );
       },
     };

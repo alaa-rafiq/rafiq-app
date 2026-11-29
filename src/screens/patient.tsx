@@ -383,7 +383,10 @@ function MedForm({ patientId, med, onDone }: { patientId: string; med?: any; onD
     const q = txt.trim().toLowerCase();
     if (!q || !library.data) return null;
     const d = library.data.drugs.find(
-      (x: any) => x.generic_name.toLowerCase() === q || (library.data.brands[x.id] ?? []).some((b: string) => b.toLowerCase() === q),
+      (x: any) =>
+        x.generic_name.toLowerCase() === q ||
+        (library.data.brands[x.id] ?? []).some((b: string) => b.toLowerCase() === q) ||
+        (library.data.brandsAr?.[x.id] ?? []).some((b: string) => b === txt.trim()),
     );
     return d ?? null;
   };
@@ -473,7 +476,7 @@ function MedForm({ patientId, med, onDone }: { patientId: string; med?: any; onD
           </label>
           <input id="drug" list="drug-list" value={typed} onChange={(e) => onType(e.target.value)} disabled={!!med} autoComplete="off" />
           <datalist id="drug-list">
-            {library.data?.drugs.flatMap((d: any) => [d.generic_name, ...(library.data.brands[d.id] ?? [])]).map((n: string, i: number) => (
+            {library.data?.drugs.flatMap((d: any) => [d.generic_name, ...(library.data.brands[d.id] ?? []), ...(library.data.brandsAr?.[d.id] ?? [])]).map((n: string, i: number) => (
               <option key={i} value={n} />
             ))}
           </datalist>
@@ -572,7 +575,7 @@ function MedForm({ patientId, med, onDone }: { patientId: string; med?: any; onD
         <div className="actions">
           <Btn type="submit" size="lg" disabled={busy || days.length === 0}>
             <Icon name="check" size={22} />
-            {t("common.save")}
+            {busy ? t("common.saving") : t("common.save")}
           </Btn>
           <Btn type="button" variant="ghost" onClick={onDone}>
             {t("meds.cancel")}
@@ -802,6 +805,8 @@ export function Interactions({ patientId }: { patientId?: string }) {
   const { role } = useAuth();
   const library = useAsync(() => searchDrugs(""), []);
   const [selected, setSelected] = useState<string[]>([]);
+  const [mine, setMine] = useState<string[]>([]);
+  const [customCount, setCustomCount] = useState(0);
   const [result, setResult] = useState<{ pairs: any[]; sources: any[] } | null>(null);
   const [failed, setFailed] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -810,7 +815,12 @@ export function Interactions({ patientId }: { patientId?: string }) {
     if (patientId)
       import("../lib/api").then(({ getPatientMeds }) =>
         getPatientMeds(patientId)
-          .then((meds) => setSelected(Array.from(new Set(meds.map((m: any) => m.drug_id).filter((x: string) => !isCustom(x))))))
+          .then((meds) => {
+            const ids = Array.from(new Set(meds.map((m: any) => m.drug_id).filter((x: string) => !isCustom(x)))) as string[];
+            setSelected(ids);
+            setMine(ids);
+            setCustomCount(meds.filter((m: any) => isCustom(m.drug_id)).length);
+          })
           .catch(() => {}),
       );
   });
@@ -873,6 +883,12 @@ export function Interactions({ patientId }: { patientId?: string }) {
           </Card>
         );
       })()}
+      {customCount > 0 && (
+        <p className="notice">
+          <Icon name="info" size={20} />
+          {t("ix.customNote", { n: customCount })}
+        </p>
+      )}
       <Card>
         <fieldset className="field">
           <legend>
@@ -882,7 +898,7 @@ export function Interactions({ patientId }: { patientId?: string }) {
             </span>
           </legend>
           <div className="seg">
-            {library.data?.drugs.map((d: any) => (
+            {library.data?.drugs.filter((d: any) => !patientId || mine.includes(d.id)).map((d: any) => (
               <button
                 key={d.id}
                 type="button"
@@ -898,6 +914,28 @@ export function Interactions({ patientId }: { patientId?: string }) {
               </button>
             ))}
           </div>
+          {patientId && (
+            <details className="more">
+              <summary>{t("ix.others")}</summary>
+              <div className="seg">
+            {library.data?.drugs.filter((d: any) => patientId && !mine.includes(d.id)).map((d: any) => (
+              <button
+                key={d.id}
+                type="button"
+                className={`seg-btn check-chip ${selected.includes(d.id) ? "on" : ""}`}
+                aria-pressed={selected.includes(d.id)}
+                onClick={() => {
+                  setResult(null);
+                  setSelected(selected.includes(d.id) ? selected.filter((x) => x !== d.id) : [...selected, d.id]);
+                }}
+              >
+                {selected.includes(d.id) && <Icon name="check" size={18} />}
+                <bdi>{d.generic_name}</bdi>
+              </button>
+            ))}
+              </div>
+            </details>
+          )}
         </fieldset>
         {selected.length < 2 && <p className="muted">{t("ix.pickTwo")}</p>}
         <Btn size="lg" disabled={selected.length < 2 || busy} onClick={check}>
@@ -925,6 +963,13 @@ export function Interactions({ patientId }: { patientId?: string }) {
             <Badge tone={pair.status === "verified" ? "ok" : "info"} icon={pair.status === "verified" ? "check" : "info"}>
               {t(pair.status === "verified" ? "ix.verified" : "ix.unassessed")}
             </Badge>
+            <p className="gap">
+              <strong>
+                {pair.status === "verified"
+                  ? t("ix.summaryFound", { a: nameOf(pair.a), b: nameOf(pair.b) })
+                  : t("ix.summaryNone", { a: nameOf(pair.a), b: nameOf(pair.b) })}
+              </strong>
+            </p>
             {pair.status === "unavailable" ? (
               <p className="muted gap">{t("ix.unassessedNote")}</p>
             ) : (

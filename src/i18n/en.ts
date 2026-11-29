@@ -4,6 +4,7 @@ export const en: typeof import("./ar").ar = {
     "tagline": "Your Companion in Every Step"
   },
   "common": {
+    "saving": "Saving…",
     "language": "Language",
     "arabic": "العربية",
     "english": "English",
@@ -333,6 +334,10 @@ export const en: typeof import("./ar").ar = {
     "error": "Could not load doses."
   },
   "ix": {
+    "summaryFound": "The drug label mentions combining {a} and {b}. Ask the pharmacist or doctor before changing anything.",
+    "summaryNone": "{a} and {b}: nothing recorded in our library. That does not mean they suit each other, ask the pharmacist.",
+    "others": "Other medicines to compare",
+    "customNote": "{n} medicine(s) are saved by name only and are not part of this check.",
     "title": "Drug interaction checker",
     "intro": "Choose two or more medications to see any interaction information from a verified source.",
     "pickTwo": "Choose at least two medications.",

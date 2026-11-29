@@ -10,13 +10,17 @@ export async function searchDrugs(q: string) {
   const drugs = res.data ?? [];
   const brandRes = await db
     .from("drug_brand_names")
-    .select("drug_id, brand_name, region")
+    .select("drug_id, brand_name, brand_name_ar, region")
     .in("drug_id", drugs.map((d: any) => d.id));
   if (brandRes.error) throw brandRes.error;
   const brands: Record<string, string[]> = {};
   const egFirst = (a: any, b: any) => (a.region === "EG" ? -1 : 0) - (b.region === "EG" ? -1 : 0);
-  for (const b of (brandRes.data ?? []).sort(egFirst)) (brands[b.drug_id] ??= []).push(b.brand_name);
-  return { drugs, brands };
+  const brandsAr: Record<string, string[]> = {};
+  for (const b of (brandRes.data ?? []).sort(egFirst)) {
+    (brands[b.drug_id] ??= []).push(b.brand_name);
+    if (b.brand_name_ar) (brandsAr[b.drug_id] ??= []).push(b.brand_name_ar);
+  }
+  return { drugs, brands, brandsAr };
 }
 
 export async function getDrug(id: string) {

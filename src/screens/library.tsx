@@ -28,7 +28,7 @@ function ReviewNote() {
 }
 
 export function Library() {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const { role } = useAuth();
   const [query, setQuery] = useState("");
   const { data, error, loading } = useAsync(() => searchDrugs(query), [query]);
@@ -37,7 +37,7 @@ export function Library() {
     <>
       <PageHead title={t("library.title")} sub={data ? t("library.count", { n: data.drugs.length }) : undefined} icon="book" />
       <ReviewNote />
-      <Field id="q" type="search" icon="search" label={t("library.search")} value={query} onChange={(e) => setQuery(e.target.value)} dir="ltr" autoComplete="off" />
+      <Field id="q" type="search" icon="search" label={t("library.search")} value={query} onChange={(e) => setQuery(e.target.value)} autoComplete="off" />
       {error && (
         <p className="error" role="alert">
           {t("library.error")}
@@ -66,13 +66,13 @@ export function Library() {
               </h2>
               <p className="muted">
                 <bdi>{drug.drug_class}</bdi>
-                {data.brands[drug.id] ? (
+                {(lang === "ar" && data.brandsAr?.[drug.id]?.length ? data.brandsAr[drug.id] : data.brands[drug.id]) ? (
                   <>
                     {" "}
                     ·{" "}
                     <bdi>
-                      {data.brands[drug.id].slice(0, 3).join("، ")}
-                      {data.brands[drug.id].length > 3 ? ` +${data.brands[drug.id].length - 3}` : ""}
+                      {(lang === "ar" && data.brandsAr?.[drug.id]?.length ? data.brandsAr[drug.id] : data.brands[drug.id]).slice(0, 3).join("، ")}
+                      {(lang === "ar" && data.brandsAr?.[drug.id]?.length ? data.brandsAr[drug.id] : data.brands[drug.id]).length > 3 ? ` +${(lang === "ar" && data.brandsAr?.[drug.id]?.length ? data.brandsAr[drug.id] : data.brands[drug.id]).length - 3}` : ""}
                     </bdi>
                   </>
                 ) : null}
@@ -88,7 +88,7 @@ export function Library() {
 
 export function DrugDetail() {
   const { id } = useParams();
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const { role } = useAuth();
   const { data, error } = useAsync(() => getDrug(id ?? ""), [id]);
 
@@ -157,7 +157,7 @@ export function DrugDetail() {
               <span key={b.brand_name}>
                 {i ? ", " : ""}
                 <bdi>
-                  {b.brand_name} ({b.region})
+                  {lang === "ar" && b.brand_name_ar ? b.brand_name_ar : b.brand_name} ({b.region})
                 </bdi>
                 {sup(b.source_id)}
               </span>
@@ -193,10 +193,13 @@ export function DrugDetail() {
         if (rows.length === 0) return null;
         return (
           <Card key={category} className={`fact-card rise${category === "boxed_warning" ? " boxed" : ""}`} style={{ "--i": i } as any}>
-            <h2>
-              <Icon name={icon} size={22} />
-              {t(`library.${category}`)}
-            </h2>
+            <details open={category === "boxed_warning" || category === "indication"}>
+            <summary className="sum">
+              <h2 style={{ display: "inline-flex" }}>
+                <Icon name={icon} size={22} />
+                {t(`library.${category}`)}
+              </h2>
+            </summary>
             <ul>
               {rows.map((f: any) => (
                 <li key={f.fact_text}>
@@ -205,6 +208,7 @@ export function DrugDetail() {
                 </li>
               ))}
             </ul>
+            </details>
           </Card>
         );
       })}
