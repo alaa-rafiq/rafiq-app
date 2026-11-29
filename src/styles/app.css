@@ -2191,3 +2191,26 @@ body,
   height: auto;
   border-radius: var(--radius-lg);
 }
+
+/* Landing "wow" pass */
+.hero-wow{position:relative;overflow:hidden;margin-top:12px;padding:40px 24px;border-radius:32px;color:#f8f7f1;background:radial-gradient(520px 320px at 85% 10%,rgba(255,196,0,.28),transparent 60%),radial-gradient(480px 360px at 5% 100%,rgba(120,210,200,.25),transparent 60%),linear-gradient(160deg,#0f4b4e,#17666a 60%,#1d7b7f)}
+.hero-wow h1{color:#fff}
+.hero-wow .hl{background:linear-gradient(transparent 66%,rgba(255,196,0,.55) 66%)}
+.hero-wow .lead{color:#e3f1ef}
+.hero-wow .eyebrow{background:rgba(255,255,255,.14);color:#fff}
+.hero-wow .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
+.phones{position:relative;height:430px;display:grid;place-items:center}
+.phone{position:absolute;width:210px;aspect-ratio:390/700;overflow:hidden;border:6px solid #0b3436;border-radius:30px;background:var(--cream);box-shadow:0 24px 50px rgba(0,0,0,.35)}
+.phone img{display:block;width:100%;height:auto}
+.phone.back{transform:translateX(-62px) rotate(-7deg) scale(.92);opacity:.92}
+.phone.front{transform:translateX(46px) rotate(4deg)}
+[dir=rtl] .phone.back{transform:translateX(62px) rotate(7deg) scale(.92)}
+[dir=rtl] .phone.front{transform:translateX(-46px) rotate(-4deg)}
+.chips{list-style:none;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:0;margin:24px 0 8px}
+.chips li{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;background:var(--mint);color:var(--teal-night);font-weight:700;font-size:.92rem}
+.chips svg{color:var(--teal)}
+.cta-band{margin:48px 0 40px;padding:44px 24px;text-align:center;border-radius:32px;color:#fff;background:radial-gradient(420px 260px at 20% 0%,rgba(255,196,0,.3),transparent 60%),linear-gradient(160deg,#0f4b4e,#17666a)}
+.cta-band h2{color:#fff;margin:0 0 8px;font-size:clamp(1.5rem,4vw,2.1rem)}
+.cta-band p{margin:0 0 22px;color:#dcefed}
+@media(min-width:860px){.hero-wow{padding:56px 48px}}
+@media(prefers-reduced-motion:reduce){.hero-wow .float{animation:none}}

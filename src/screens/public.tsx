@@ -58,7 +58,7 @@ export function Landing() {
     <>
       <TopBar />
       <main className="container">
-        <section className="hero">
+        <section className="hero hero-wow">
           <div className="rise">
             <span className="eyebrow">
               <Icon name="heart" size={18} /> {t("brand.name")}
@@ -77,11 +77,17 @@ export function Landing() {
             </div>
           </div>
           <div className="hero-art rise" style={{ "--i": 2 } as any}>
-            <div className="float">
-              <img className="art hero-img" src={heroImg} alt="" />
+            <div className="phones" aria-hidden="true">
+              <div className="phone back"><img src="/previews/care.webp" width="390" height="775" alt="" /></div>
+              <div className="phone front float"><img src="/previews/today.webp" width="390" height="775" alt="" /></div>
             </div>
           </div>
         </section>
+        <ul className="chips" aria-label={a ? "مميزات" : "Highlights"}>
+          {[a ? "عربي أولًا" : "Arabic first", a ? "أزرار كبيرة وواضحة" : "Large, clear buttons", a ? "تتحكم في من يرى بياناتك" : "You control who sees your data", a ? "مصمم لسوق الدواء المصري" : "Built around the Egyptian drug market"].map((c) => (
+            <li key={c}><Icon name="check" size={18} />{c}</li>
+          ))}
+        </ul>
         <section className="features" aria-label={t("brand.name")}>
           {features.map(([icon, key, tone], i) => (
             <Card className="feature rise" style={{ "--i": i + 3 } as any} key={key}>
@@ -111,6 +117,11 @@ export function Landing() {
             <figure><div className="phone-preview"><img src="/previews/care.webp" width="390" height="775" loading="lazy" alt={a ? "لوحة متابعة مقدم الرعاية" : "Caregiver overview"}/></div><figcaption><h3>{a ? "متابعة من غير لخبطة" : "A clearer overview"}</h3><p>{a ? "ملخص لكل شخص، وسجل للجرعات اللي اتسجلت." : "A separate overview and dose history for each person."}</p></figcaption></figure>
           </div>
           <p className="preview-note">{a ? "دي نسخة تجريبية. التذكير حاليًا داخل التطبيق، ومعلومات الأدوية لسه بانتظار مراجعة الصيدلي. لا تستخدمها لاتخاذ قرار علاجي." : "Demo version. Reminders currently work inside the app. Medicine information awaits pharmacist review and must not guide treatment decisions."}</p>
+        </section>
+        <section className="cta-band">
+          <h2>{a ? "ابدأ يوم أهدى النهاردة" : "Start a calmer day today"}</h2>
+          <p>{a ? "جرّب النسخة التجريبية ببيانات خيالية، من غير تسجيل." : "Try the demo with fictional data. No sign-up."}</p>
+          <BtnLink to="/role" size="lg">{t("landing.start")} <Icon name="arrow" size={22} /></BtnLink>
         </section>
       </main>
       <Footer />
