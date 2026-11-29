@@ -1,0 +1,29 @@
+{
+  "_note": "Pack images collected for the private RAFIQ prototype only. Sources are official manufacturer product pages. Rights must be cleared with each manufacturer before any public launch. Where no reliable official image exists, the drawn PackArt card is used instead.",
+  "images": [
+    {
+      "drug_id": "memantine",
+      "brand": "Mantine 10 mg film-coated tablets (ADWIA, Egypt)",
+      "file": "/packs/memantine-mantine-10mg-adwia.webp",
+      "source_url": "https://adwia.com/en/mantine-10-mg",
+      "source_image_url": "https://adwia.com//upfiles/thumbs/000/0004299_Man.png",
+      "fetched_on": "2026-11-29",
+      "rights": "manufacturer product page render; prototype use only"
+    },
+    {
+      "drug_id": "rivastigmine",
+      "brand": "Rivamash 3 mg hard gelatin capsules (Mash Premiere, Egypt)",
+      "file": "/packs/rivastigmine-rivamash-3mg-mashpremiere.webp",
+      "source_url": "https://mashpremiere.net/product/rivamash-3mg-caps/",
+      "source_image_url": "https://mashpremiere.net/wp-content/uploads/2021/06/Rivamash-3.png",
+      "fetched_on": "2026-11-29",
+      "rights": "manufacturer product page render; prototype use only"
+    }
+  ],
+  "no_official_image_found": [
+    {"drug_id": "donepezil", "checked": ["apexpharmaeg.com (Donhimer page, no pack image)", "nerhadou.com (site under construction)", "globalnapi.com (Alzepizil listed, no public product page)"], "fallback": "drawn PackArt card"},
+    {"drug_id": "galantamine", "checked": ["augpharma.com/product/razantine (page exists, no usable pack image)", "octoberpharma.com (under construction)"], "fallback": "drawn PackArt card"},
+    {"drug_id": "lecanemab", "checked": ["not routinely available in Egyptian pharmacies; named-patient import only"], "fallback": "drawn PackArt card"},
+    {"drug_id": "donanemab", "checked": ["not routinely available in Egyptian pharmacies"], "fallback": "drawn PackArt card"}
+  ]
+}

@@ -212,6 +212,7 @@ export const en: typeof import("./ar").ar = {
     "accessed": "Accessed",
     "image": "Package image (placeholder)",
     "imageNote": "No real package images have been added yet.",
+    "imageProto": "Pack image from the manufacturer's official page, for internal preview only. Rights to be cleared before any public launch.",
     "draft": "Draft: not yet reviewed by a pharmacist",
     "disclaimer": "Reference information taken from the official labels and sources listed below. It has not yet been reviewed by a pharmacist, is in English only, and does not replace advice from a doctor or pharmacist.",
     "error": "Could not load the library. Check your Supabase connection and that the seed file was run.",
