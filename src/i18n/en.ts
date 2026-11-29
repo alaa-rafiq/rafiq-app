@@ -251,6 +251,11 @@ export const en: typeof import("./ar").ar = {
     "count": "{n} drugs"
   },
   "meds": {
+    "spacingTitle": "Daily schedule and close doses",
+    "spacingDraft": "Draft pending pharmacist/doctor review. This only shows the scheduled times. It is not medical advice.",
+    "spacingClose": "{n} medicines are scheduled within {m} minutes of each other around {time}",
+    "spacingOk": "No medicines are scheduled close together.",
+    "spacingUnassessed": "Whether these need spacing is unassessed. Ask the pharmacist or doctor, and do not change times without advice.",
     "title": "Medications",
     "add": "Add medication",
     "edit": "Edit",

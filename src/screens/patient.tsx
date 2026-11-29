@@ -536,6 +536,63 @@ function MedForm({ patientId, med, onDone }: { patientId: string; med?: any; onD
   );
 }
 
+function SpacingCard({ meds }: { meds: any[] }) {
+  const { t } = useLang();
+  const WINDOW = 60;
+  const items: { min: number; name: string }[] = [];
+  meds.forEach((m) =>
+    (m.medication_schedules ?? []).forEach((s: any) => {
+      const [h, mi] = String(s.time_of_day).split(":").map(Number);
+      items.push({ min: h * 60 + mi, name: m.drugs?.generic_name ?? m.drug_id });
+    }),
+  );
+  items.sort((a, b) => a.min - b.min);
+  const groups: { min: number; names: string[] }[] = [];
+  let cur: typeof items = [];
+  const flush = () => {
+    const names = Array.from(new Set(cur.map((c) => c.name)));
+    if (names.length > 1) groups.push({ min: cur[0].min, names });
+    cur = [];
+  };
+  items.forEach((it) => {
+    if (cur.length && it.min - cur[cur.length - 1].min > WINDOW) flush();
+    cur.push(it);
+  });
+  if (cur.length) flush();
+  return (
+    <Card>
+      <h2>
+        <Icon name="clock" size={22} />
+        {t("meds.spacingTitle")}
+      </h2>
+      <p className="notice" role="note">
+        <Icon name="info" size={20} />
+        {t("meds.spacingDraft")}
+      </p>
+      {groups.length === 0 ? (
+        <p className="muted">{t("meds.spacingOk")}</p>
+      ) : (
+        <ul className="activity">
+          {groups.map((g) => (
+            <li key={g.min}>
+              <span className="txt">
+                {t("meds.spacingClose", { n: g.names.length, m: WINDOW, time: "" }).replace(/\s*$/, " ")}
+                <Time d={new Date(2000, 0, 1, Math.floor(g.min / 60), g.min % 60)} />
+                <small>
+                  <bdi>{g.names.join(" · ")}</bdi>
+                </small>
+              </span>
+            </li>
+          ))}
+        </ul>
+      )}
+      <p className="muted" style={{ margin: 0, fontSize: ".9rem" }}>
+        {t("meds.spacingUnassessed")}
+      </p>
+    </Card>
+  );
+}
+
 export function MedsManager({ patientId, canManage }: { patientId: string; canManage: boolean }) {
   const { t } = useLang();
   const { role } = useAuth();
@@ -595,6 +652,7 @@ export function MedsManager({ patientId, canManage }: { patientId: string; canMa
               <Empty icon="pill" title={t("meds.empty")} />
             </Card>
           )}
+          {role === "caregiver" && meds && meds.length > 1 && <SpacingCard meds={meds} />}
           <div className="stack">
             {meds?.map((med: any, i: number) => (
               <Card key={med.id} className="med-card rise" style={{ "--i": i } as any}>
