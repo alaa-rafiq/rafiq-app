@@ -2214,3 +2214,5 @@ body,
 .cta-band p{margin:0 0 22px;color:#dcefed}
 @media(min-width:860px){.hero-wow{padding:56px 48px}}
 @media(prefers-reduced-motion:reduce){.hero-wow .float{animation:none}}
+.hero-wow .hl{background:none;color:#ffd24a}
+.hero-wow .btn-ghost{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.7)}
