@@ -8,3 +8,14 @@ createRoot(document.getElementById("root")!).render(
     <App />
   </StrictMode>,
 );
+
+// Make sure a returning visitor gets the newest build: when a new service worker takes control, reload once.
+if ("serviceWorker" in navigator) {
+  let reloaded = false;
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (reloaded || !navigator.serviceWorker.controller) return;
+    reloaded = true;
+    location.reload();
+  });
+  navigator.serviceWorker.getRegistrations().then((rs) => rs.forEach((r) => r.update()));
+}
