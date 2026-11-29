@@ -9,7 +9,7 @@ import { getPatientData } from "../lib/api";
 import { Avatar, Badge, Btn, Card, Empty, Field, LangSwitch, Logo, PageHead, ProgressRing, Skel, StatusBadge } from "../components/ui";
 import { Icon } from "../components/Icon";
 import { Notifier } from "../components/Notifier";
-import { ALL_PERMS, LinkByCode, LinkCodeCreator, LinksList, useLinks } from "./account";
+import { ALL_PERMS, LinkCodeCreator, LinksList, useLinks } from "./account";
 import { DoseHistory, Interactions, MedsManager, TodayView } from "./patient";
 
 function CaregiverNotifier() {
@@ -462,12 +462,6 @@ export function CaregiverHome() {
             </Btn>
           </form>
         </Card>
-        <LinkByCode
-          onLinked={() => {
-            links.reload();
-            nav("/caregiver");
-          }}
-        />
       </div>
     </>
   );

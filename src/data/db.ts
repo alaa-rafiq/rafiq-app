@@ -362,6 +362,30 @@ export class MockClient {
   };
 }
 
-// M2: replace with createClient(supabaseUrl, supabaseAnonKey) from @supabase/supabase-js.
-export const db = new MockClient();
+// Real backend (Supabase). The drug library is a read-only static bundle and keeps using the in-memory
+// tables above; everything that belongs to a person (accounts, patients, medicines, dose logs) is stored in Supabase.
+import { createClient } from "@supabase/supabase-js";
+
+const DRUG_TABLES = new Set([
+  "drugs", "drug_sources", "drug_brand_names", "drug_formulations", "drug_facts", "drug_interactions", "interaction_sources",
+]);
+
+const url = import.meta.env.VITE_SUPABASE_URL as string;
+const key = import.meta.env.VITE_SUPABASE_KEY as string;
+export const supabase = createClient(url, key, {
+  auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false },
+});
+const library = new MockClient();
+
+export const db = {
+  from(table: string): any {
+    return DRUG_TABLES.has(table) ? library.from(table) : supabase.from(table);
+  },
+  async rpc(name: string, params: any = {}): Promise<{ data: any; error: any }> {
+    if (name === "search_drugs") return library.rpc(name, params);
+    const res = await supabase.rpc(name, params);
+    return { data: res.data, error: res.error };
+  },
+  auth: supabase.auth,
+};
 export const drugLibraryMeta = drugLibrary._note as string;

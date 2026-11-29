@@ -2262,3 +2262,6 @@ body,
 .phone{box-shadow:0 40px 70px -20px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.08)}
 @media(min-width:860px){.hero-wow{padding:72px 56px;border-radius:40px}.hero-wow h1{font-size:3.1rem}}
 @media(prefers-reduced-motion:reduce){.brand-intro *{animation:none!important}}
+
+.linklike { background: none; border: 0; padding: 6px 0; color: var(--primary); font: inherit; font-weight: 700; cursor: pointer; text-decoration: underline; }
+.auth-layout form .error, .auth-layout form .notice { margin-bottom: 14px; }

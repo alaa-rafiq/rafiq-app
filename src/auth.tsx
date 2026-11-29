@@ -18,15 +18,16 @@ interface AuthCtx {
   patientProfileId: string | null;
   prefs: Prefs;
   ready: boolean;
-  signIn: (email: string, password: string, role: Role) => Promise<void>;
-  signUp: (role: Role) => Promise<void>;
+  signIn: (email: string, password: string) => Promise<{ error: string | null }>;
+  signUp: (role: Role, email: string, password: string, name: string) => Promise<{ error: string | null; needsCode: boolean }>;
+  verifyCode: (email: string, code: string) => Promise<{ error: string | null }>;
+  resendCode: (email: string) => Promise<{ error: string | null }>;
   signOut: () => Promise<void>;
   updatePrefs: (p: Partial<Prefs>) => Promise<void>;
   refreshProfile: () => Promise<void>;
 }
 
 const DEFAULT_PREFS: Prefs = { text_size: "large", high_contrast: false, language: "ar" };
-const ROLE_OF: Record<string, Role> = { "u-patient": "patient", "u-caregiver": "caregiver" };
 
 const Ctx = createContext<AuthCtx>(null as any);
 
@@ -82,16 +83,33 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     () => ({
       userId,
       email,
-      role: userId ? (ROLE_OF[userId] ?? null) : null,
+      role: userId ? ((profile?.role as Role) ?? null) : null,
       profile,
       patientProfileId,
       prefs,
       ready,
-      signIn: async (email, password, role) => {
-        await db.auth.signInWithPassword({ email, password }, role);
+      signIn: async (email, password) => {
+        const { error } = await db.auth.signInWithPassword({ email: email.trim(), password });
+        return { error: error ? error.message : null };
       },
-      signUp: async (role) => {
-        await db.auth.signUp({ options: { data: { role } } });
+      signUp: async (role, email, password, name) => {
+        const { data, error } = await db.auth.signUp({
+          email: email.trim(),
+          password,
+          options: { data: { role, full_name: name.trim() } },
+        });
+        if (error) return { error: error.message, needsCode: false };
+        // An address that is already registered comes back with no identities and no session.
+        if (data.user && data.user.identities && data.user.identities.length === 0) return { error: "already_registered", needsCode: false };
+        return { error: null, needsCode: !data.session };
+      },
+      verifyCode: async (email, code) => {
+        const { error } = await db.auth.verifyOtp({ email: email.trim(), token: code.trim(), type: "signup" });
+        return { error: error ? error.message : null };
+      },
+      resendCode: async (email) => {
+        const { error } = await db.auth.resend({ type: "signup", email: email.trim() });
+        return { error: error ? error.message : null };
       },
       signOut: async () => {
         await db.auth.signOut();

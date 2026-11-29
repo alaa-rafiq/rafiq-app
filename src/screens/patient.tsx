@@ -158,12 +158,6 @@ export function PatientHome() {
           </span>
           <span className="label">{t("home.myMeds")}</span>
         </Link>
-        <Link to="/patient/care" className="card tile-btn rise" style={{ "--i": 4 } as any}>
-          <span className="iconwrap lg">
-            <Icon name="users" size={36} />
-          </span>
-          <span className="label">{t("home.myCare")}</span>
-        </Link>
       </div>
       <Link to="/patient/library" className="link-row">
         <Icon name="book" size={22} />
