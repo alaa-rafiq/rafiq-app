@@ -92,7 +92,7 @@ export const en: typeof import("./ar").ar = {
     "show": "Show",
     "hide": "Hide",
     "p1": "Simple, large and clear screens",
-    "p2": "Secure linking with one-time codes",
+    "p2": "Your account is protected by a code sent to your email",
     "p3": "Arabic and English, switch instantly",
     "forPatient": "Personal account",
     "forCaregiver": "Caregiver account",

@@ -79,13 +79,28 @@ export async function getPatientData(patientId: string) {
     db.from("patient_profiles").select("user_id").eq("id", patientId).maybeSingle(),
   ]);
   if (logs.error) throw logs.error;
-  const rows: any[] = logs.data ?? [];
+  return { meds, logs: await withDrugNames(logs.data ?? []), patientUserId: patient.data?.user_id ?? null };
+}
+
+async function withDrugNames(rows: any[]) {
   const medIds = Array.from(new Set(rows.map((l) => l.patient_medication_id)));
   const medRows = medIds.length ? (await db.from("patient_medications").select("id, drug_id").in("id", medIds)).data ?? [] : [];
   const names = await drugNames(medRows.map((m: any) => m.drug_id));
   const nameOfMed: Record<string, string> = Object.fromEntries(medRows.map((m: any) => [m.id, names[m.drug_id] ?? m.drug_id]));
-  const enriched = rows.map((l) => ({ ...l, patient_medications: { drugs: { generic_name: nameOfMed[l.patient_medication_id] ?? "" } } }));
-  return { meds, logs: enriched, patientUserId: patient.data?.user_id ?? null };
+  return rows.map((l) => ({ ...l, patient_medications: { drugs: { generic_name: nameOfMed[l.patient_medication_id] ?? "" } } }));
+}
+
+export async function getDoseHistory(patientId: string) {
+  const since = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString();
+  const res = await db
+    .from("dose_logs")
+    .select("id, patient_medication_id, scheduled_for, status")
+    .eq("patient_profile_id", patientId)
+    .gte("scheduled_for", since)
+    .order("scheduled_for", { ascending: false })
+    .limit(200);
+  if (res.error) throw res.error;
+  return withDrugNames(res.data ?? []);
 }
 
 export async function logDose(scheduleId: string, scheduledFor: Date, status: string) {

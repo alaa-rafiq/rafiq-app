@@ -5,7 +5,7 @@ import { useAuth } from "../auth";
 import { db } from "../data/db";
 import { Notifier } from "../components/Notifier";
 import { currentDaypart, useAsync, useFmt, useLogDose, useToday, Time } from "../lib/hooks";
-import { searchDrugs } from "../lib/api";
+import { getDoseHistory, searchDrugs } from "../lib/api";
 import { Avatar, Badge, Btn, Card, Empty, Icon, LangSwitch, Logo, PageHead, ProgressRing, Skel, StatusBadge } from "../components/ui";
 import { DoneArt, MoonArt, SunArt } from "../components/art";
 
@@ -263,16 +263,7 @@ export function DoseHistory({ patientId }: { patientId: string }) {
   const [shown, setShown] = useState(10);
   const { data: logs, error } = useAsync(
     async () => {
-      const since = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString();
-      const res = await db
-        .from("dose_logs")
-        .select("id, scheduled_for, status, patient_medications(drugs(generic_name))")
-        .eq("patient_profile_id", patientId)
-        .gte("scheduled_for", since)
-        .order("scheduled_for", { ascending: false })
-        .limit(200);
-      if (res.error) throw res.error;
-      return res.data;
+      return getDoseHistory(patientId);
     },
     [patientId],
     60000,
