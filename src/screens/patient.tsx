@@ -807,6 +807,7 @@ export function Interactions({ patientId }: { patientId?: string }) {
   const [selected, setSelected] = useState<string[]>([]);
   const [mine, setMine] = useState<string[]>([]);
   const [customCount, setCustomCount] = useState(0);
+  const [ixq, setIxq] = useState("");
   const [result, setResult] = useState<{ pairs: any[]; sources: any[] } | null>(null);
   const [failed, setFailed] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -898,7 +899,7 @@ export function Interactions({ patientId }: { patientId?: string }) {
             </span>
           </legend>
           <div className="seg">
-            {library.data?.drugs.filter((d: any) => !patientId || mine.includes(d.id)).map((d: any) => (
+            {library.data?.drugs.filter((d: any) => (patientId ? mine.includes(d.id) : selected.includes(d.id))).map((d: any) => (
               <button
                 key={d.id}
                 type="button"
@@ -914,6 +915,33 @@ export function Interactions({ patientId }: { patientId?: string }) {
               </button>
             ))}
           </div>
+          {!patientId && (
+            <div className="field">
+              <label htmlFor="ixq">{t("ix.addByName")}</label>
+              <input id="ixq" value={ixq} onChange={(e) => setIxq(e.target.value)} autoComplete="off" />
+              {ixq.trim() && (
+                <div className="seg" style={{ marginTop: 8 }}>
+                  {(library.data?.drugs ?? [])
+                    .filter((d: any) => !selected.includes(d.id))
+                    .filter((d: any) => {
+                      const q = ixq.trim().toLowerCase();
+                      return (
+                        d.generic_name.toLowerCase().includes(q) ||
+                        (library.data?.brands[d.id] ?? []).some((b: string) => b.toLowerCase().includes(q)) ||
+                        (library.data?.brandsAr?.[d.id] ?? []).some((b: string) => b.includes(ixq.trim()))
+                      );
+                    })
+                    .slice(0, 8)
+                    .map((d: any) => (
+                      <button key={d.id} type="button" className="seg-btn check-chip" onClick={() => { setResult(null); setSelected([...selected, d.id]); setIxq(""); }}>
+                        <Icon name="plus" size={18} />
+                        <bdi>{d.generic_name}</bdi>
+                      </button>
+                    ))}
+                </div>
+              )}
+            </div>
+          )}
           {patientId && (
             <details className="more">
               <summary>{t("ix.others")}</summary>

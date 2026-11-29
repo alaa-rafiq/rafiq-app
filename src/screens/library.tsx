@@ -171,6 +171,7 @@ export function DrugDetail() {
         </div>
       </Card>
       <ReviewNote />
+      {forms.length > 0 && (
       <Card className="fact-card">
         <h2>
           <Icon name="pill" size={22} />
@@ -188,6 +189,7 @@ export function DrugDetail() {
           ))}
         </ul>
       </Card>
+      )}
       {FACT_SECTIONS.map(([category, icon], i) => {
         const rows = facts.filter((f: any) => f.category === category);
         if (rows.length === 0) return null;

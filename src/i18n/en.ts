@@ -334,6 +334,7 @@ export const en: typeof import("./ar").ar = {
     "error": "Could not load doses."
   },
   "ix": {
+    "addByName": "Add a medicine by name",
     "summaryFound": "The drug label mentions combining {a} and {b}. Ask the pharmacist or doctor before changing anything.",
     "summaryNone": "{a} and {b}: nothing recorded in our library. That does not mean they suit each other, ask the pharmacist.",
     "others": "Other medicines to compare",
