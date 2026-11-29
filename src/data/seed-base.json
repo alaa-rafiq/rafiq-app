@@ -2885,7 +2885,7 @@
       "id": "g4-2",
       "drug_id": "donepezil_memantine",
       "category": "contraindication",
-      "fact_text": "NAMZARIC is contraindicated in patients with known hypersensitivity to memantine hydrochloride, donepezil hydrochloride, piperidine derivatives, or to any excipients used in the formulation . NAMZARIC is contraindicated in patients with known hypersensitivity to memantine hydrochloride, donepezil hydrochloride, piperidine derivatives, or to any excipients used in the formulation.",
+      "fact_text": "NAMZARIC is contraindicated in patients with known hypersensitivity to memantine hydrochloride, donepezil hydrochloride, piperidine derivatives, or to any excipients used in the formulation.",
       "sort_order": 2,
       "source_id": "dm-90fedc32"
     },
