@@ -30,7 +30,8 @@ export function PatientShell() {
     ["/patient/settings", "user", "nav.me", false],
   ];
   const { pathname } = useLocation();
-  const activeTab = Math.max(0, tabs.findIndex(([to, , , end]) => (end ? pathname === to : pathname.startsWith(to))));
+  const inMeds = pathname.startsWith("/patient/library") || pathname.startsWith("/patient/interactions");
+  const activeTab = inMeds ? 2 : Math.max(0, tabs.findIndex(([to, , , end]) => (end ? pathname === to : pathname.startsWith(to))));
   return (
     <div className="p-shell">
       {patientProfileId && <Notifier patientIds={[patientProfileId]} mode="patient" />}
@@ -46,8 +47,8 @@ export function PatientShell() {
       </main>
       <nav className="tabbar" aria-label={t("nav.main")}>
         <span className="tab-glider" style={{ "--tab": activeTab } as any} aria-hidden="true" />
-        {tabs.map(([to, icon, label, end]) => (
-          <NavLink key={to} to={to} end={end} className="tab">
+        {tabs.map(([to, icon, label, end], ti) => (
+          <NavLink key={to} to={to} end={end} className={({ isActive }) => "tab" + (!isActive && ti === activeTab ? " active" : "")}>
             <Icon name={icon} size={26} />
             <span>{t(label)}</span>
           </NavLink>
