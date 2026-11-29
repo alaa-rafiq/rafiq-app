@@ -364,7 +364,6 @@ export function CaregiverHome() {
           {t("caregiver.hello")}
           {t("common.comma")} <bdi>{profile?.full_name}</bdi>
         </h1>
-        <p className="lead muted">{t("caregiver.patientsHeading")}</p>
       </div>
       {nowAlerts.length > 0 && (
         <Card tone="bad" className="dose-alert rise" role="alert">
@@ -449,7 +448,7 @@ export function CaregiverHome() {
             <h2>{t("caregiver.selectPatient")}</h2>
           </div>
           )}
-          <div className="pt-cards" hidden={active.length < 2}>
+          <div className="pt-cards" style={active.length < 2 ? { display: "none" } : undefined}>
             {active.map((link: any) => (
               <PatientCard
                 key={link.relationship_id}
@@ -460,7 +459,7 @@ export function CaregiverHome() {
               />
             ))}
           </div>
-          {selected && multi.views[selected.patient_profile_id] && (
+          {selected && multi.views[selected.patient_profile_id] && !(totals.expected === 0 && totals.total === 0) && (
             <div className="gap">
               <PatientDetailPanel key={selected.patient_profile_id} link={selected} view={multi.views[selected.patient_profile_id]} reload={multi.reload} />
             </div>
