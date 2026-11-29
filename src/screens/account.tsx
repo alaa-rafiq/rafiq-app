@@ -4,6 +4,7 @@ import { useLang } from "../i18n";
 import { useAuth } from "../auth";
 import { db } from "../data/db";
 import { useAsync } from "../lib/hooks";
+import { notifyPermission, requestNotify, setNotifyEnabled, notifyEnabled, showNotice } from "../lib/notify";
 import { Avatar, Badge, Btn, Card, Empty, Field, Icon, PageHead } from "../components/ui";
 
 export const ALL_PERMS = ["view_profile", "view_medications", "manage_medications", "log_doses", "manage_profile", "invite_caregivers"];
@@ -273,6 +274,47 @@ export function Profile() {
   );
 }
 
+function NotifyCard() {
+  const { lang } = useLang();
+  const { profile } = useAuth();
+  const a = lang === "ar";
+  const [perm, setPerm] = useState(notifyPermission());
+  const [on, setOn] = useState(notifyEnabled());
+  const [sent, setSent] = useState(false);
+  const isCare = profile?.role === "caregiver";
+  const status =
+    perm === "unsupported" ? (a ? "المتصفح ده مش بيدعم الإشعارات." : "This browser does not support notifications.")
+    : perm === "denied" ? (a ? "الإشعارات محظورة من إعدادات المتصفح. فعّليها من إعدادات الموقع." : "Notifications are blocked in the browser. Allow them in the site settings.")
+    : perm === "granted" ? (on ? (a ? "الإشعارات شغالة على الجهاز ده." : "Notifications are on for this device.") : (a ? "الإشعارات متوقفة." : "Notifications are off."))
+    : (a ? "لسه ما اتفعّلتش. هيطلب المتصفح إذنك." : "Not enabled yet. Your browser will ask for permission.");
+  return (
+    <Card className="rise" style={{ "--i": 1 } as any}>
+      <h2><Icon name="bell" size={22} />{a ? "الإشعارات" : "Notifications"}</h2>
+      <p className="muted" style={{ marginBottom: 10 }}>{status}</p>
+      <div className="actions">
+        {perm !== "granted" && perm !== "unsupported" && perm !== "denied" && (
+          <Btn onClick={async () => { setPerm(await requestNotify()); setOn(notifyEnabled()); }}>{a ? "فعّل الإشعارات" : "Turn on notifications"}</Btn>
+        )}
+        {perm === "granted" && (
+          <>
+            <Btn variant="ghost" onClick={() => { setNotifyEnabled(!on); setOn(!on); }}>{on ? (a ? "إيقاف" : "Turn off") : (a ? "تشغيل" : "Turn on")}</Btn>
+            <Btn variant="ghost" onClick={async () => { setSent(await showNotice(a ? "تجربة إشعار" : "Test notification", a ? "الإشعارات شغالة على الجهاز ده." : "Notifications work on this device.", "test", lang)); }}>{a ? "جرّب إشعار" : "Send a test"}</Btn>
+          </>
+        )}
+      </div>
+      {sent && <p className="muted gap"><Icon name="check" size={16} /> {a ? "اتبعت إشعار تجريبي." : "Test notification sent."}</p>}
+      <p className="muted gap" style={{ fontSize: ".9rem" }}>
+        <Icon name="info" size={16} />{" "}
+        {isCare
+          ? a ? "بتوصلك إشعارات الجرعات الفايتة للمرضى المرتبطين بيك طالما التطبيق مفتوح على الجهاز ده. مفيش إرسال لهاتف تاني ولا تنبيه والتطبيق مقفول، لأن ده محتاج خادم إشعارات لسه مش موجود في النسخة التجريبية."
+            : "Missed-dose alerts for linked people show on this device while the app is open. Nothing is sent to another phone, and nothing arrives when the app is closed. That needs a push server the demo does not have yet."
+          : a ? "التذكير بيظهر على الجهاز ده طالما التطبيق مفتوح (أو في الخلفية). مبيوصلش لمقدم الرعاية، ومش هيوصل والتطبيق مقفول. على الآيفون لازم تضيفي التطبيق للشاشة الرئيسية."
+            : "Reminders appear on this device while the app is open or in the background. They are not sent to a caregiver and do not arrive when the app is closed. On iPhone, add the app to the home screen first."}
+      </p>
+    </Card>
+  );
+}
+
 export function Settings() {
   const { t, lang, setLang } = useLang();
   const { prefs, updatePrefs, signOut, profile } = useAuth();
@@ -306,6 +348,7 @@ export function Settings() {
           </button>
         </div>
       </Card>
+      <NotifyCard />
       <Card className="rise" style={{ "--i": 2 } as any}>
         <h2>
           <Icon name="sun" size={22} />

@@ -8,8 +8,15 @@ import { buildView } from "../lib/schedule";
 import { getPatientData } from "../lib/api";
 import { Avatar, Badge, Btn, Card, Empty, Field, LangSwitch, Logo, PageHead, ProgressRing, Skel, StatusBadge } from "../components/ui";
 import { Icon } from "../components/Icon";
+import { Notifier } from "../components/Notifier";
 import { ALL_PERMS, LinkByCode, LinkCodeCreator, LinksList, useLinks } from "./account";
 import { DoseHistory, Interactions, MedsManager, TodayView } from "./patient";
+
+function CaregiverNotifier() {
+  const links = useLinks();
+  const ids = (links.data ?? []).filter((l: any) => l.status === "active" && l.permissions.view_medications).map((l: any) => l.patient_profile_id);
+  return <Notifier patientIds={ids} mode="caregiver" />;
+}
 
 export function CaregiverShell() {
   const { t } = useLang();
@@ -24,6 +31,7 @@ export function CaregiverShell() {
   ];
   return (
     <div className="c-shell">
+      <CaregiverNotifier />
       <a className="skip" href="#main">
         {t("common.skip")}
       </a>

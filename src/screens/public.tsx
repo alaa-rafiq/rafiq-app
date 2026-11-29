@@ -82,12 +82,7 @@ export function Landing() {
             </div>
           </div>
         </section>
-        <ul className="chips" aria-label={a ? "مميزات" : "Highlights"}>
-          {[a ? "عربي أولًا" : "Arabic first", a ? "أزرار كبيرة وواضحة" : "Large, clear buttons", a ? "تتحكم في من يرى بياناتك" : "You control who sees your data", a ? "مصمم لسوق الدواء المصري" : "Built around the Egyptian drug market"].map((c) => (
-            <li key={c}><Icon name="check" size={18} />{c}</li>
-          ))}
-        </ul>
-        <section className="features" aria-label={t("brand.name")}>
+        <section className="features hero-gap" aria-label={t("brand.name")}>
           {features.map(([icon, key, tone], i) => (
             <Card className="feature rise" style={{ "--i": i + 3 } as any} key={key}>
               <span className={`iconwrap lg ${tone}`}>
@@ -115,13 +110,13 @@ export function Landing() {
             <figure><div className="phone-preview"><img src="/previews/today.webp" width="390" height="775" loading="lazy" alt={a ? "الشاشة الرئيسية الشخصية في رفيق" : "RAFIQ personal home screen"}/></div><figcaption><h3>{a ? "يومك واضح قدامك" : "Your day at a glance"}</h3><p>{a ? "الجرعات والتقدم اليومي في مكان واحد." : "Doses and daily progress in one place."}</p></figcaption></figure>
             <figure><div className="phone-preview"><img src="/previews/care.webp" width="390" height="775" loading="lazy" alt={a ? "لوحة متابعة مقدم الرعاية" : "Caregiver overview"}/></div><figcaption><h3>{a ? "متابعة من غير لخبطة" : "A clearer overview"}</h3><p>{a ? "ملخص لكل شخص، وسجل للجرعات اللي اتسجلت." : "A separate overview and dose history for each person."}</p></figcaption></figure>
           </div>
-          <p className="preview-note">{a ? "دي نسخة تجريبية. التذكير حاليًا داخل التطبيق، ومعلومات الأدوية لسه بانتظار مراجعة الصيدلي. لا تستخدمها لاتخاذ قرار علاجي." : "Demo version. Reminders currently work inside the app. Medicine information awaits pharmacist review and must not guide treatment decisions."}</p>
+          <p className="preview-note">{a ? "دي نسخة تجريبية. الإشعارات حاليًا على نفس الجهاز والتطبيق مفتوح، ومعلومات الأدوية لسه بانتظار مراجعة الصيدلي. لا تستخدمها لاتخاذ قرار علاجي." : "Demo version. Notifications work on the same device while the app is open. Medicine information awaits pharmacist review and must not guide treatment decisions."}</p>
         </section>
         <section className="inside-section" aria-labelledby="inside-title">
           <h2 id="inside-title">{a ? "إيه اللي جوه رفيق" : "What is inside RAFIQ"}</h2>
           <div className="inside-grid">
             {([
-              ["bell", a ? "تذكير بالجرعات" : "Dose reminders", a ? "تنبيه داخل التطبيق بالجرعة الجاية، وتنبيه هادي لو جرعة فاتت." : "In-app prompts for the next dose and a calm alert for a missed one."],
+              ["bell", a ? "تذكير بالجرعات" : "Dose reminders", a ? "إشعار على الجهاز بموعد الجرعة وتنبيه لو فاتت، طالما التطبيق مفتوح. بتحتاجي تسمحي بالإشعارات." : "Device notifications for a dose and a missed-dose alert while the app is open. You need to allow notifications."],
               ["check", a ? "سجل يومي" : "Daily log", a ? "تأكيد بسيط لكل جرعة، وملخص لليوم." : "A simple confirmation for each dose and a summary of the day."],
               ["users", a ? "متابعة مقدم الرعاية" : "Caregiver overview", a ? "صفحة لكل شخص فيها الجرعات والملاحظات والتنبيهات." : "A page per person with doses, notes and flags."],
               ["book", a ? "مكتبة أدوية مصرية" : "Egyptian drug library", a ? "أسماء تجارية متداولة في مصر وصور علب من مواقع الشركات. نسخة أولية." : "Brand names sold in Egypt with pack photos from manufacturer pages. Early draft."],
@@ -154,7 +149,7 @@ export function Landing() {
           <h2 id="faq-title">{a ? "أسئلة شائعة" : "Common questions"}</h2>
           {[
             [a ? "هل رفيق بيدي نصايح علاجية؟" : "Does RAFIQ give medical advice?", a ? "لا. رفيق بينظم المواعيد ويعرض معلومات مسودة، والقرار العلاجي دايمًا للطبيب أو الصيدلي." : "No. RAFIQ organizes routines and shows draft information. Treatment decisions stay with the doctor or pharmacist."],
-            [a ? "هل التذكير بيوصل لمقدم الرعاية؟" : "Are reminders sent to the caregiver?", a ? "لسه. التذكير حاليًا داخل التطبيق فقط، والإرسال لمقدم الرعاية مش متاح في النسخة التجريبية." : "Not yet. Reminders currently work inside the app only. Sending them to a caregiver is not in the demo."],
+            [a ? "هل التذكير بيوصل لمقدم الرعاية؟" : "Are reminders sent to the caregiver?", a ? "لسه. الإشعارات بتظهر على نفس الجهاز طالما التطبيق مفتوح. الإرسال لهاتف مقدم الرعاية والتنبيه والتطبيق مقفول محتاجين خادم إشعارات مش موجود في النسخة التجريبية." : "Not yet. Notifications appear on the same device while the app is open. Sending to a caregiver's phone, or alerting when the app is closed, needs a push server the demo does not have."],
             [a ? "الأدوية دي مصرية؟" : "Are these medicines sold in Egypt?", a ? "المكتبة مبنية على أسماء تجارية متداولة في مصر، ولسه محتاجة مراجعة صيدلي." : "The library is built on brand names sold in Egypt and still needs pharmacist review."],
             [a ? "أقدر أستخدمه بدل ما أسجل؟" : "Can I try it without signing up?", a ? "أيوه. النسخة التجريبية بتفتح من غير تسجيل ببيانات خيالية." : "Yes. The demo opens without sign-up and uses fictional data."]
           ].map(([q, ans]) => (

@@ -2238,3 +2238,4 @@ body,
 .faq p{margin:0 0 14px;line-height:1.8;color:var(--muted,#5b6b6c)}
 .auth-phone{display:grid;place-items:center}
 .auth-phone img{width:200px;height:auto;border:6px solid #0b3436;border-radius:28px;box-shadow:0 20px 40px rgba(0,0,0,.3)}
+.features.hero-gap{margin-top:32px}

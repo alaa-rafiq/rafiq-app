@@ -3,6 +3,7 @@ import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import { useLang } from "../i18n";
 import { useAuth } from "../auth";
 import { db } from "../data/db";
+import { Notifier } from "../components/Notifier";
 import { currentDaypart, useAsync, useFmt, useLogDose, useToday, Time } from "../lib/hooks";
 import { searchDrugs } from "../lib/api";
 import { Avatar, Badge, Btn, Card, Empty, Icon, LangSwitch, Logo, PageHead, ProgressRing, Skel, StatusBadge } from "../components/ui";
@@ -10,6 +11,7 @@ import { DoneArt, MoonArt, SunArt } from "../components/art";
 
 export function PatientShell() {
   const { t } = useLang();
+  const { patientProfileId } = useAuth();
   useEffect(() => {
     const apply = () => {
       document.documentElement.dataset.daypart = currentDaypart();
@@ -31,6 +33,7 @@ export function PatientShell() {
   const activeTab = Math.max(0, tabs.findIndex(([to, , , end]) => (end ? pathname === to : pathname.startsWith(to))));
   return (
     <div className="p-shell">
+      {patientProfileId && <Notifier patientIds={[patientProfileId]} mode="patient" />}
       <a className="skip" href="#main">
         {t("common.skip")}
       </a>
