@@ -129,6 +129,54 @@
         "form": "infusion",
         "photo_url": null
       }
+    },
+    {
+      "id": "oxybutynin",
+      "generic_name": "Oxybutynin",
+      "active_ingredient": "Oxybutynin hydrochloride",
+      "drug_class": "Anticholinergic (urinary antispasmodic)",
+      "review_status": "draft_unreviewed",
+      "pack": {
+        "color": "#7a6a3a",
+        "form": "tablet",
+        "photo_url": null
+      }
+    },
+    {
+      "id": "metoclopramide",
+      "generic_name": "Metoclopramide",
+      "active_ingredient": "Metoclopramide hydrochloride",
+      "drug_class": "Dopamine D2 receptor antagonist (prokinetic, antiemetic)",
+      "review_status": "draft_unreviewed",
+      "pack": {
+        "color": "#4a7a6a",
+        "form": "tablet",
+        "photo_url": null
+      }
+    },
+    {
+      "id": "bisoprolol",
+      "generic_name": "Bisoprolol",
+      "active_ingredient": "Bisoprolol fumarate",
+      "drug_class": "Beta-1 selective adrenergic blocker",
+      "review_status": "draft_unreviewed",
+      "pack": {
+        "color": "#3a6a7a",
+        "form": "tablet",
+        "photo_url": null
+      }
+    },
+    {
+      "id": "amantadine",
+      "generic_name": "Amantadine",
+      "active_ingredient": "Amantadine hydrochloride",
+      "drug_class": "NMDA receptor antagonist (antiparkinsonian, antiviral)",
+      "review_status": "draft_unreviewed",
+      "pack": {
+        "color": "#6a3a5a",
+        "form": "capsule",
+        "photo_url": null
+      }
     }
   ],
   "drug_sources": [
@@ -419,6 +467,15 @@
       "doc_type": "market_listing",
       "label_version": "Live market listing",
       "accessed_on": "2026-11-29"
+    },
+    {
+      "id": "draft-internal",
+      "title": "Internal draft entry - basic class information pending official label sourcing",
+      "publisher": "RAFIQ draft (unreviewed)",
+      "url": null,
+      "doc_type": "internal_draft",
+      "label_version": null,
+      "accessed_on": "2026-11-29"
     }
   ],
   "drug_brand_names": [
@@ -673,6 +730,48 @@
       "brand_name": "الزيكسا (Alzexa)",
       "region": "EG",
       "source_id": "eg-dawaagate"
+    },
+    {
+      "id": "b-eg-26",
+      "drug_id": "oxybutynin",
+      "brand_name": "ديترابان (Ditropan)",
+      "region": "EG",
+      "source_id": "eg-dawaagate"
+    },
+    {
+      "id": "b-eg-27",
+      "drug_id": "metoclopramide",
+      "brand_name": "بريمبيران (Primperan)",
+      "region": "EG",
+      "source_id": "eg-dawaagate"
+    },
+    {
+      "id": "b-eg-28",
+      "drug_id": "bisoprolol",
+      "brand_name": "كونكور (Concor)",
+      "region": "EG",
+      "source_id": "eg-dawaagate"
+    },
+    {
+      "id": "b-eg-29",
+      "drug_id": "amantadine",
+      "brand_name": "امانتادين (Amantadine)",
+      "region": "EG",
+      "source_id": "eg-dawaagate"
+    },
+    {
+      "id": "b-eg-30",
+      "drug_id": "amantadine",
+      "brand_name": "ادامين (Adamine)",
+      "region": "EG",
+      "source_id": "eg-dawaagate"
+    },
+    {
+      "id": "b-eg-31",
+      "drug_id": "amantadine",
+      "brand_name": "امانتين (Amantine)",
+      "region": "EG",
+      "source_id": "eg-dawaagate"
     }
   ],
   "drug_formulations": [
@@ -801,6 +900,42 @@
       "strength": "350 mg/20 mL",
       "strength_note": null,
       "source_id": "lilly-kisunla-news"
+    },
+    {
+      "id": "f-co-1",
+      "drug_id": "oxybutynin",
+      "dosage_form": "Film-coated tablet / syrup",
+      "route": "Oral",
+      "strength": "5 mg",
+      "strength_note": null,
+      "source_id": "draft-internal"
+    },
+    {
+      "id": "f-co-2",
+      "drug_id": "metoclopramide",
+      "dosage_form": "Scored tablet / ampoule",
+      "route": "Oral, IM, IV",
+      "strength": "10 mg",
+      "strength_note": null,
+      "source_id": "draft-internal"
+    },
+    {
+      "id": "f-co-3",
+      "drug_id": "bisoprolol",
+      "dosage_form": "Film-coated tablet",
+      "route": "Oral",
+      "strength": "2.5 mg, 5 mg, 10 mg",
+      "strength_note": null,
+      "source_id": "draft-internal"
+    },
+    {
+      "id": "f-co-4",
+      "drug_id": "amantadine",
+      "dosage_form": "Capsule",
+      "route": "Oral",
+      "strength": "100 mg",
+      "strength_note": null,
+      "source_id": "draft-internal"
     }
   ],
   "drug_facts": [
@@ -1331,6 +1466,70 @@
       "fact_text": "Egyptian market: Donanemab (Kisunla) is not listed in Egyptian drug market aggregators and is not routinely available in Egyptian pharmacies as of 2026-11-29; access, where possible, is through named-patient import channels only. Draft note pending pharmacist review.",
       "sort_order": 90,
       "source_id": "eg-dawaagate"
+    },
+    {
+      "id": "x-co-1",
+      "drug_id": "oxybutynin",
+      "category": "indication",
+      "fact_text": "Treatment of overactive bladder with symptoms of urge urinary incontinence, urgency, and frequency.",
+      "sort_order": 1,
+      "source_id": "draft-internal"
+    },
+    {
+      "id": "x-co-2",
+      "drug_id": "oxybutynin",
+      "category": "mechanism",
+      "fact_text": "Competitive antagonist of muscarinic acetylcholine receptors (anticholinergic), relaxing bladder smooth muscle.",
+      "sort_order": 2,
+      "source_id": "draft-internal"
+    },
+    {
+      "id": "x-co-3",
+      "drug_id": "metoclopramide",
+      "category": "indication",
+      "fact_text": "Relief of nausea and vomiting and short-term treatment of gastroparesis; widely used as an antiemetic.",
+      "sort_order": 3,
+      "source_id": "draft-internal"
+    },
+    {
+      "id": "x-co-4",
+      "drug_id": "metoclopramide",
+      "category": "mechanism",
+      "fact_text": "Dopamine D2 receptor antagonist with prokinetic effect on the upper gastrointestinal tract; can cause extrapyramidal (movement) side effects.",
+      "sort_order": 4,
+      "source_id": "draft-internal"
+    },
+    {
+      "id": "x-co-5",
+      "drug_id": "bisoprolol",
+      "category": "indication",
+      "fact_text": "Treatment of hypertension, chronic stable angina, and chronic heart failure (as directed by the prescriber).",
+      "sort_order": 5,
+      "source_id": "draft-internal"
+    },
+    {
+      "id": "x-co-6",
+      "drug_id": "bisoprolol",
+      "category": "mechanism",
+      "fact_text": "Selective beta-1 adrenergic receptor blocker; lowers heart rate and blood pressure.",
+      "sort_order": 6,
+      "source_id": "draft-internal"
+    },
+    {
+      "id": "x-co-7",
+      "drug_id": "amantadine",
+      "category": "indication",
+      "fact_text": "Treatment of Parkinson's disease and drug-induced extrapyramidal reactions; historically also antiviral use.",
+      "sort_order": 7,
+      "source_id": "draft-internal"
+    },
+    {
+      "id": "x-co-8",
+      "drug_id": "amantadine",
+      "category": "mechanism",
+      "fact_text": "NMDA receptor antagonist with dopaminergic effects.",
+      "sort_order": 8,
+      "source_id": "draft-internal"
     }
   ],
   "drug_interactions": [
@@ -1496,6 +1695,116 @@
       "description": "Both are anti-amyloid monoclonal antibodies. There is no data supporting their combination, and using two agents from this class together would be expected to increase the risk of amyloid-related imaging abnormalities (ARIA).",
       "management": "Do not combine. Treatment uses one anti-amyloid antibody at a time under specialist supervision.",
       "source_id": "ags-beers-2023",
+      "verified_on": "2026-11-29",
+      "review_status": "draft_unreviewed"
+    },
+    {
+      "id": "ix-donepezil-oxybutynin",
+      "drug_a_id": "donepezil",
+      "drug_b_id": "oxybutynin",
+      "severity": "moderate",
+      "description": "Oxybutynin is an anticholinergic medicine. Cholinesterase inhibitors such as donepezil work by increasing cholinergic activity, so an anticholinergic works in the opposite direction and can blunt the benefit. Anticholinergics also add their own cognitive burden in older adults.",
+      "management": "Avoid a routine combination where possible; ask the prescriber to review whether the anticholinergic is still needed.",
+      "source_id": "fda-aricept-2012",
+      "verified_on": "2026-11-29",
+      "review_status": "draft_unreviewed"
+    },
+    {
+      "id": "ix-rivastigmine-oxybutynin",
+      "drug_a_id": "rivastigmine",
+      "drug_b_id": "oxybutynin",
+      "severity": "moderate",
+      "description": "Oxybutynin is an anticholinergic medicine and opposes the cholinergic effect of rivastigmine, potentially reducing its benefit; anticholinergics also add cognitive burden in older adults.",
+      "management": "Avoid a routine combination where possible; ask the prescriber to review whether the anticholinergic is still needed.",
+      "source_id": "fda-exelon-caps-2015",
+      "verified_on": "2026-11-29",
+      "review_status": "draft_unreviewed"
+    },
+    {
+      "id": "ix-galantamine-oxybutynin",
+      "drug_a_id": "galantamine",
+      "drug_b_id": "oxybutynin",
+      "severity": "moderate",
+      "description": "Oxybutynin is an anticholinergic medicine and opposes the cholinergic effect of galantamine, potentially reducing its benefit; anticholinergics also add cognitive burden in older adults.",
+      "management": "Avoid a routine combination where possible; ask the prescriber to review whether the anticholinergic is still needed.",
+      "source_id": "fda-razadyne-2017",
+      "verified_on": "2026-11-29",
+      "review_status": "draft_unreviewed"
+    },
+    {
+      "id": "ix-rivastigmine-metoclopramide",
+      "drug_a_id": "rivastigmine",
+      "drug_b_id": "metoclopramide",
+      "severity": "major",
+      "description": "The rivastigmine label notes that use with metoclopramide can add to extrapyramidal (movement disorder) effects, because metoclopramide blocks dopamine while cholinesterase inhibitors can worsen parkinsonism.",
+      "management": "Concomitant use is not recommended; ask the prescriber for a different antiemetic option.",
+      "source_id": "fda-exelon-caps-2015",
+      "verified_on": "2026-11-29",
+      "review_status": "draft_unreviewed"
+    },
+    {
+      "id": "ix-donepezil-metoclopramide",
+      "drug_a_id": "donepezil",
+      "drug_b_id": "metoclopramide",
+      "severity": "moderate",
+      "description": "Metoclopramide blocks dopamine and can cause movement disorders, and cholinesterase inhibitors may aggravate such symptoms; the combination also appears on lists of medicines to use cautiously in older adults.",
+      "management": "Use together only if the prescriber sees no alternative; monitor for movement symptoms such as stiffness or tremor.",
+      "source_id": "ags-beers-2023",
+      "verified_on": "2026-11-29",
+      "review_status": "draft_unreviewed"
+    },
+    {
+      "id": "ix-galantamine-metoclopramide",
+      "drug_a_id": "galantamine",
+      "drug_b_id": "metoclopramide",
+      "severity": "moderate",
+      "description": "Metoclopramide blocks dopamine and can cause movement disorders, and cholinesterase inhibitors may aggravate such symptoms; the combination also appears on lists of medicines to use cautiously in older adults.",
+      "management": "Use together only if the prescriber sees no alternative; monitor for movement symptoms such as stiffness or tremor.",
+      "source_id": "ags-beers-2023",
+      "verified_on": "2026-11-29",
+      "review_status": "draft_unreviewed"
+    },
+    {
+      "id": "ix-donepezil-bisoprolol",
+      "drug_a_id": "donepezil",
+      "drug_b_id": "bisoprolol",
+      "severity": "moderate",
+      "description": "Cholinesterase inhibitors such as donepezil can slow the heart rate, and beta-blockers such as bisoprolol add to this effect, raising the chance of a very slow pulse or fainting.",
+      "management": "Monitor pulse and watch for dizziness or fainting; the prescriber adjusts therapy if needed.",
+      "source_id": "fda-aricept-2012",
+      "verified_on": "2026-11-29",
+      "review_status": "draft_unreviewed"
+    },
+    {
+      "id": "ix-rivastigmine-bisoprolol",
+      "drug_a_id": "rivastigmine",
+      "drug_b_id": "bisoprolol",
+      "severity": "moderate",
+      "description": "Rivastigmine can slow the heart rate, and beta-blockers such as bisoprolol add to this effect, raising the chance of a very slow pulse or fainting.",
+      "management": "Monitor pulse and watch for dizziness or fainting; the prescriber adjusts therapy if needed.",
+      "source_id": "fda-exelon-caps-2015",
+      "verified_on": "2026-11-29",
+      "review_status": "draft_unreviewed"
+    },
+    {
+      "id": "ix-galantamine-bisoprolol",
+      "drug_a_id": "galantamine",
+      "drug_b_id": "bisoprolol",
+      "severity": "moderate",
+      "description": "Galantamine can slow the heart rate, and beta-blockers such as bisoprolol add to this effect, raising the chance of a very slow pulse or fainting.",
+      "management": "Monitor pulse and watch for dizziness or fainting; the prescriber adjusts therapy if needed.",
+      "source_id": "fda-razadyne-2017",
+      "verified_on": "2026-11-29",
+      "review_status": "draft_unreviewed"
+    },
+    {
+      "id": "ix-memantine-amantadine",
+      "drug_a_id": "memantine",
+      "drug_b_id": "amantadine",
+      "severity": "major",
+      "description": "Both memantine and amantadine block NMDA receptors. The memantine label states that combined use with other NMDA antagonists (amantadine, ketamine, dextromethorphan) has not been systematically evaluated and should be approached with caution, because combined NMDA blockade can increase nervous-system side effects such as confusion or agitation.",
+      "management": "Use together only under specialist supervision; watch for confusion, agitation, or hallucinations.",
+      "source_id": "fda-namenda-2013",
       "verified_on": "2026-11-29",
       "review_status": "draft_unreviewed"
     }
