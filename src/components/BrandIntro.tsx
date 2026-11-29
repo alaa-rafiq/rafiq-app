@@ -10,11 +10,12 @@ export function BrandIntro() {
   }, [visible]);
   if (!visible) return null;
   return <div className="brand-intro" aria-hidden="true">
-    <svg viewBox="0 0 180 180" width="152" height="152">
-      <g className="intro-sun" fill="#FFC400"><circle cx="90" cy="76" r="32"/>
-        {[0,45,90,135,180].map(angle=><rect key={angle} x="86" y="15" width="8" height="17" rx="4" transform={`rotate(${angle-90} 90 76)`}/>)}</g>
-      <path className="intro-embrace" d="M29 87 Q33 141 91 148 Q135 153 154 109 Q126 138 91 116 Q52 96 29 87Z" fill="#F8F7F1"/>
-      <path className="intro-embrace" d="M106 107 Q136 84 153 86 Q155 117 132 124Z" fill="#F8F7F1"/>
+    <svg viewBox="0 0 40 40" width="132" height="132">
+      <g className="intro-sun">
+        <circle cx="20" cy="20" r="19" fill="#e4f1ef"/>
+        <circle cx="20" cy="20" r="13" fill="#ffc400"/>
+        <path d="M20 27.5s-7.5-4.6-7.5-9.7a4.2 4.2 0 0 1 7.5-2.5 4.2 4.2 0 0 1 7.5 2.5c0 5.1-7.5 9.7-7.5 9.7z" fill="#17666a"/>
+      </g>
     </svg><svg viewBox="0 0 260 92" width="216" height="76" aria-hidden="true">
       <text x="130" y="66" textAnchor="middle" className="intro-word">رفيق</text>
     </svg>
