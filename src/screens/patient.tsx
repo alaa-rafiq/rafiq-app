@@ -735,6 +735,24 @@ export function Interactions({ patientId }: { patientId?: string }) {
           {role === "patient" ? t("ix.patientMeds") : t("ix.patientMedsCaregiver")}
         </p>
       )}
+      {patientId && role === "caregiver" && (() => {
+        const chei = selected.filter((x) => ["donepezil", "rivastigmine", "galantamine"].includes(x));
+        const anti = selected.filter((x) => ["oxybutynin"].includes(x));
+        const items: string[] = [];
+        if (chei.length >= 2) items.push(t("ix.flagDup"));
+        if (anti.length && chei.length) items.push(t("ix.flagAnti"));
+        return (
+          <Card className="rise">
+            <h2>{t("ix.flagsTitle")}</h2>
+            <Badge tone="yellow" icon="clock">{t("ix.draftBadge")}</Badge>
+            {items.length ? (
+              <ul>{items.map((x) => <li key={x}>{x}</li>)}</ul>
+            ) : (
+              <p className="muted gap">{t("ix.flagsNone")}</p>
+            )}
+          </Card>
+        );
+      })()}
       <Card>
         <fieldset className="field">
           <legend>
