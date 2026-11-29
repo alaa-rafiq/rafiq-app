@@ -401,6 +401,24 @@
       "doc_type": "manufacturer",
       "label_version": "not stated",
       "accessed_on": "2026-11-28"
+    },
+    {
+      "id": "eg-dawaagate",
+      "title": "DawaGate ingredient market listings (donepezil, rivastigmine, galantamine, memantine) - products and prices listed for Egyptian pharmacies",
+      "publisher": "DawaGate (Egyptian drug market data)",
+      "url": "https://www.dawaagate.com/ingredient/memantine",
+      "doc_type": "market_listing",
+      "label_version": "Live market listing",
+      "accessed_on": "2026-11-29"
+    },
+    {
+      "id": "eg-dwaprices",
+      "title": "DwaPrices Egyptian drug guide - donepezil 5mg alternatives listing (Aricept, Donazil, Ledmetzil, Donhimer, Alzepzil)",
+      "publisher": "DwaPrices (Egyptian drug price guide)",
+      "url": "https://dwaprices.com/similars.php?id=3827",
+      "doc_type": "market_listing",
+      "label_version": "Live market listing",
+      "accessed_on": "2026-11-29"
     }
   ],
   "drug_brand_names": [
@@ -480,6 +498,181 @@
       "brand_name": "Kisunla",
       "region": "US",
       "source_id": "fda-kisunla-pi"
+    },
+    {
+      "id": "b-eg-1",
+      "drug_id": "donepezil",
+      "brand_name": "أريسبت (Aricept)",
+      "region": "EG",
+      "source_id": "eg-dwaprices"
+    },
+    {
+      "id": "b-eg-2",
+      "drug_id": "donepezil",
+      "brand_name": "دونهايمر (Donhimer)",
+      "region": "EG",
+      "source_id": "eg-dwaprices"
+    },
+    {
+      "id": "b-eg-3",
+      "drug_id": "donepezil",
+      "brand_name": "دونازيل (Donazil)",
+      "region": "EG",
+      "source_id": "eg-dwaprices"
+    },
+    {
+      "id": "b-eg-4",
+      "drug_id": "donepezil",
+      "brand_name": "ليدمتزيل (Ledmetzil)",
+      "region": "EG",
+      "source_id": "eg-dwaprices"
+    },
+    {
+      "id": "b-eg-5",
+      "drug_id": "donepezil",
+      "brand_name": "الزيبيزيل (Alzepzil)",
+      "region": "EG",
+      "source_id": "eg-dwaprices"
+    },
+    {
+      "id": "b-eg-6",
+      "drug_id": "donepezil",
+      "brand_name": "نيرهابيزيل (Nerhapezil)",
+      "region": "EG",
+      "source_id": "eg-dawaagate"
+    },
+    {
+      "id": "b-eg-7",
+      "drug_id": "rivastigmine",
+      "brand_name": "اكسيلون (Exelon)",
+      "region": "EG",
+      "source_id": "eg-dawaagate"
+    },
+    {
+      "id": "b-eg-8",
+      "drug_id": "rivastigmine",
+      "brand_name": "ريفاكسيل (Rivaxel)",
+      "region": "EG",
+      "source_id": "eg-dawaagate"
+    },
+    {
+      "id": "b-eg-9",
+      "drug_id": "rivastigmine",
+      "brand_name": "ريفاميب (Rivameb)",
+      "region": "EG",
+      "source_id": "eg-dawaagate"
+    },
+    {
+      "id": "b-eg-10",
+      "drug_id": "rivastigmine",
+      "brand_name": "ريفاماش (Rivamash)",
+      "region": "EG",
+      "source_id": "eg-dawaagate"
+    },
+    {
+      "id": "b-eg-11",
+      "drug_id": "rivastigmine",
+      "brand_name": "يونيريفاستجمين (Uni-Rivastigmine)",
+      "region": "EG",
+      "source_id": "eg-dawaagate"
+    },
+    {
+      "id": "b-eg-12",
+      "drug_id": "galantamine",
+      "brand_name": "ريمينيل (Reminyl)",
+      "region": "EG",
+      "source_id": "eg-dawaagate"
+    },
+    {
+      "id": "b-eg-13",
+      "drug_id": "galantamine",
+      "brand_name": "رازانتامين (Razantine)",
+      "region": "EG",
+      "source_id": "eg-dawaagate"
+    },
+    {
+      "id": "b-eg-14",
+      "drug_id": "galantamine",
+      "brand_name": "فامالزيل (Famalzil)",
+      "region": "EG",
+      "source_id": "eg-dawaagate"
+    },
+    {
+      "id": "b-eg-15",
+      "drug_id": "memantine",
+      "brand_name": "ابيكسا (Ebixa)",
+      "region": "EG",
+      "source_id": "eg-dawaagate"
+    },
+    {
+      "id": "b-eg-16",
+      "drug_id": "memantine",
+      "brand_name": "الزميندا (Alzmenda)",
+      "region": "EG",
+      "source_id": "eg-dawaagate"
+    },
+    {
+      "id": "b-eg-17",
+      "drug_id": "memantine",
+      "brand_name": "ميمكسا (Memexa)",
+      "region": "EG",
+      "source_id": "eg-dawaagate"
+    },
+    {
+      "id": "b-eg-18",
+      "drug_id": "memantine",
+      "brand_name": "ديمنتكسا (Dementexa)",
+      "region": "EG",
+      "source_id": "eg-dawaagate"
+    },
+    {
+      "id": "b-eg-19",
+      "drug_id": "memantine",
+      "brand_name": "ديلميندا (Dilmenda)",
+      "region": "EG",
+      "source_id": "eg-dawaagate"
+    },
+    {
+      "id": "b-eg-20",
+      "drug_id": "memantine",
+      "brand_name": "ميمانتكير (Memantcare)",
+      "region": "EG",
+      "source_id": "eg-dawaagate"
+    },
+    {
+      "id": "b-eg-21",
+      "drug_id": "memantine",
+      "brand_name": "بنتابكسا (Pentabexa)",
+      "region": "EG",
+      "source_id": "eg-dawaagate"
+    },
+    {
+      "id": "b-eg-22",
+      "drug_id": "memantine",
+      "brand_name": "سيرينومانتين (Serinomantine)",
+      "region": "EG",
+      "source_id": "eg-dawaagate"
+    },
+    {
+      "id": "b-eg-23",
+      "drug_id": "memantine",
+      "brand_name": "رافيمانتين (Ravimantine)",
+      "region": "EG",
+      "source_id": "eg-dawaagate"
+    },
+    {
+      "id": "b-eg-24",
+      "drug_id": "memantine",
+      "brand_name": "مانتين (Mantine)",
+      "region": "EG",
+      "source_id": "eg-dawaagate"
+    },
+    {
+      "id": "b-eg-25",
+      "drug_id": "memantine",
+      "brand_name": "الزيكسا (Alzexa)",
+      "region": "EG",
+      "source_id": "eg-dawaagate"
     }
   ],
   "drug_formulations": [
@@ -1122,6 +1315,22 @@
       "fact_text": "ARIA-E can cause focal neurologic deficits that can mimic an ischemic stroke; consider whether symptoms could be due to ARIA-E before giving thrombolytic therapy. Patients are advised to carry information that they are being treated.",
       "sort_order": 11,
       "source_id": "lilly-kisunla-hcp"
+    },
+    {
+      "id": "x-eg-lecanemab",
+      "drug_id": "lecanemab",
+      "category": "precaution",
+      "fact_text": "Egyptian market: Lecanemab (Leqembi) is not listed in Egyptian drug market aggregators and is not routinely available in Egyptian pharmacies as of 2026-11-29; access, where possible, is through named-patient import channels only. Draft note pending pharmacist review.",
+      "sort_order": 90,
+      "source_id": "eg-dawaagate"
+    },
+    {
+      "id": "x-eg-donanemab",
+      "drug_id": "donanemab",
+      "category": "precaution",
+      "fact_text": "Egyptian market: Donanemab (Kisunla) is not listed in Egyptian drug market aggregators and is not routinely available in Egyptian pharmacies as of 2026-11-29; access, where possible, is through named-patient import channels only. Draft note pending pharmacist review.",
+      "sort_order": 90,
+      "source_id": "eg-dawaagate"
     }
   ],
   "drug_interactions": [

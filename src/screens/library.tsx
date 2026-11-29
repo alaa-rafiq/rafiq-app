@@ -69,7 +69,11 @@ export function Library() {
                 {data.brands[drug.id] ? (
                   <>
                     {" "}
-                    · <bdi>{data.brands[drug.id].join(", ")}</bdi>
+                    ·{" "}
+                    <bdi>
+                      {data.brands[drug.id].slice(0, 3).join("، ")}
+                      {data.brands[drug.id].length > 3 ? ` +${data.brands[drug.id].length - 3}` : ""}
+                    </bdi>
                   </>
                 ) : null}
               </p>
@@ -145,7 +149,7 @@ export function DrugDetail() {
           </p>
           <p>
             <strong>{t("library.brands")}:</strong>{" "}
-            {brands.map((b: any, i: number) => (
+            {[...brands].sort((a: any, b: any) => (a.region === "EG" ? -1 : 0) - (b.region === "EG" ? -1 : 0)).map((b: any, i: number) => (
               <span key={b.brand_name}>
                 {i ? ", " : ""}
                 <bdi>

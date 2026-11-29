@@ -10,11 +10,12 @@ export async function searchDrugs(q: string) {
   const drugs = res.data ?? [];
   const brandRes = await db
     .from("drug_brand_names")
-    .select("drug_id, brand_name")
+    .select("drug_id, brand_name, region")
     .in("drug_id", drugs.map((d: any) => d.id));
   if (brandRes.error) throw brandRes.error;
   const brands: Record<string, string[]> = {};
-  for (const b of brandRes.data ?? []) (brands[b.drug_id] ??= []).push(b.brand_name);
+  const egFirst = (a: any, b: any) => (a.region === "EG" ? -1 : 0) - (b.region === "EG" ? -1 : 0);
+  for (const b of (brandRes.data ?? []).sort(egFirst)) (brands[b.drug_id] ??= []).push(b.brand_name);
   return { drugs, brands };
 }
 
