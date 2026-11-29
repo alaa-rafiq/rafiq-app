@@ -59,11 +59,8 @@ export function Landing() {
       <main className="container">
         <section className="hero hero-wow">
           <div className="rise">
-            <span className="eyebrow">
-              <Icon name="heart" size={16} /> {t("landing.title")}
-            </span>
             <h1>
-              {a ? <>أدويتك في <span className="hl">مواعيدها</span>،<br />ومرافقك على علم</> : <>Every dose on <span className="hl">time</span>.<br />Every caregiver in the loop.</>}
+              {a ? <>رفيقك في <span className="hl">كل خطوة</span></> : <>Your companion at <span className="hl">every step</span></>}
             </h1>
             <p className="lead">{t("landing.sub")}</p>
             <div className="actions">
