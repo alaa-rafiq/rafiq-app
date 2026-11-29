@@ -159,7 +159,7 @@ export const en: typeof import("./ar").ar = {
     "patientName": "Patient name",
     "create": "Create profile",
     "created": "Profile created.",
-    "loadError": "Could not load the list. Check your Supabase connection.",
+    "loadError": "Could not load the list. Check your connection and try again.",
     "navPatients": "Patients",
     "library": "Drug library",
     "ix": "Interaction checker",
@@ -208,7 +208,7 @@ export const en: typeof import("./ar").ar = {
     "contrastHint": "Stronger text colors.",
     "on": "On",
     "off": "Off",
-    "privacy": "Your preferences are saved to your account once the project is connected to Supabase.",
+    "privacy": "Your preferences are saved to your account.",
     "profileLink": "Profile",
     "account": "Account",
     "appearance": "Appearance"
@@ -247,7 +247,7 @@ export const en: typeof import("./ar").ar = {
     "imageProto": "Pack image from the manufacturer's official page, for internal preview only. Rights to be cleared before any public launch.",
     "draft": "Draft: not yet reviewed by a pharmacist",
     "disclaimer": "Reference information taken from the official labels and sources listed below. It has not yet been reviewed by a pharmacist, is in English only, and does not replace advice from a doctor or pharmacist.",
-    "error": "Could not load the library. Check your Supabase connection and that the seed file was run.",
+    "error": "Could not load the library. Check your connection and try again.",
     "count": "{n} drugs"
   },
   "meds": {

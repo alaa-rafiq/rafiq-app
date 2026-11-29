@@ -2268,3 +2268,4 @@ body,
 
 .btn-danger{background:#b3261e;color:#fff;border-color:#b3261e}
 .btn-danger:hover{background:#8f1d17}
+.card.rise + .card, .btn + .card{margin-top:16px}

@@ -390,7 +390,7 @@ export function Settings() {
         <Icon name="logout" size={22} />
         {t("common.signOut")}
       </Btn>
-      <Card className="rise">
+      <Card className="rise" style={{ marginTop: 20 }}>
         <h2>{t("auth.deleteTitle")}</h2>
         <p className="muted">{t("auth.deleteDesc")}</p>
         {delErr && <p className="error" role="alert">{t("common.error")}</p>}
