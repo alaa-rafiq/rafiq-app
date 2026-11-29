@@ -177,6 +177,201 @@
         "form": "capsule",
         "photo_url": null
       }
+    },
+    {
+      "id": "tolterodine",
+      "generic_name": "Tolterodine",
+      "active_ingredient": "Tolterodine tartrate",
+      "drug_class": "Antimuscarinic (overactive bladder)",
+      "review_status": "draft_unreviewed",
+      "group": "avoid_with_dementia_drugs",
+      "pack": {
+        "color": "#8a5a7a",
+        "form": "tablet",
+        "photo_url": null
+      }
+    },
+    {
+      "id": "bethanechol",
+      "generic_name": "Bethanechol",
+      "active_ingredient": "Bethanechol chloride",
+      "drug_class": "Cholinergic agent",
+      "review_status": "draft_unreviewed",
+      "group": "avoid_with_dementia_drugs",
+      "pack": {
+        "color": "#5a7a8a",
+        "form": "tablet",
+        "photo_url": null
+      }
+    },
+    {
+      "id": "succinylcholine",
+      "generic_name": "Succinylcholine",
+      "active_ingredient": "Succinylcholine chloride",
+      "drug_class": "Depolarizing neuromuscular blocker (injection)",
+      "review_status": "draft_unreviewed",
+      "group": "avoid_with_dementia_drugs",
+      "pack": {
+        "color": "#7a7a5a",
+        "form": "infusion",
+        "photo_url": null
+      }
+    },
+    {
+      "id": "atenolol",
+      "generic_name": "Atenolol",
+      "active_ingredient": "Atenolol",
+      "drug_class": "Beta-adrenergic blocker",
+      "review_status": "draft_unreviewed",
+      "group": "avoid_with_dementia_drugs",
+      "pack": {
+        "color": "#5a6a8a",
+        "form": "tablet",
+        "photo_url": null
+      }
+    },
+    {
+      "id": "ketoconazole",
+      "generic_name": "Ketoconazole",
+      "active_ingredient": "Ketoconazole",
+      "drug_class": "Azole antifungal (oral)",
+      "review_status": "draft_unreviewed",
+      "group": "avoid_with_dementia_drugs",
+      "pack": {
+        "color": "#8a6a5a",
+        "form": "tablet",
+        "photo_url": null
+      }
+    },
+    {
+      "id": "quinidine",
+      "generic_name": "Quinidine",
+      "active_ingredient": "Quinidine",
+      "drug_class": "Antiarrhythmic",
+      "review_status": "draft_unreviewed",
+      "group": "avoid_with_dementia_drugs",
+      "pack": {
+        "color": "#6a8a7a",
+        "form": "tablet",
+        "photo_url": null
+      }
+    },
+    {
+      "id": "phenytoin",
+      "generic_name": "Phenytoin",
+      "active_ingredient": "Phenytoin sodium",
+      "drug_class": "Antiepileptic",
+      "review_status": "draft_unreviewed",
+      "group": "avoid_with_dementia_drugs",
+      "pack": {
+        "color": "#7a5a6a",
+        "form": "capsule",
+        "photo_url": null
+      }
+    },
+    {
+      "id": "carbamazepine",
+      "generic_name": "Carbamazepine",
+      "active_ingredient": "Carbamazepine",
+      "drug_class": "Antiepileptic",
+      "review_status": "draft_unreviewed",
+      "group": "avoid_with_dementia_drugs",
+      "pack": {
+        "color": "#6a7a8a",
+        "form": "tablet",
+        "photo_url": null
+      }
+    },
+    {
+      "id": "rifampin",
+      "generic_name": "Rifampin",
+      "active_ingredient": "Rifampin",
+      "drug_class": "Rifamycin antibacterial",
+      "review_status": "draft_unreviewed",
+      "group": "avoid_with_dementia_drugs",
+      "pack": {
+        "color": "#8a5a5a",
+        "form": "capsule",
+        "photo_url": null
+      }
+    },
+    {
+      "id": "dexamethasone",
+      "generic_name": "Dexamethasone",
+      "active_ingredient": "Dexamethasone",
+      "drug_class": "Corticosteroid",
+      "review_status": "draft_unreviewed",
+      "group": "avoid_with_dementia_drugs",
+      "pack": {
+        "color": "#5a8a8a",
+        "form": "tablet",
+        "photo_url": null
+      }
+    },
+    {
+      "id": "phenobarbital",
+      "generic_name": "Phenobarbital",
+      "active_ingredient": "Phenobarbital",
+      "drug_class": "Barbiturate",
+      "review_status": "draft_unreviewed",
+      "group": "avoid_with_dementia_drugs",
+      "pack": {
+        "color": "#7a6a8a",
+        "form": "tablet",
+        "photo_url": null
+      }
+    },
+    {
+      "id": "ibuprofen",
+      "generic_name": "Ibuprofen",
+      "active_ingredient": "Ibuprofen",
+      "drug_class": "Nonsteroidal anti-inflammatory drug (NSAID)",
+      "review_status": "draft_unreviewed",
+      "group": "avoid_with_dementia_drugs",
+      "pack": {
+        "color": "#8a7a4a",
+        "form": "tablet",
+        "photo_url": null
+      }
+    },
+    {
+      "id": "diclofenac",
+      "generic_name": "Diclofenac",
+      "active_ingredient": "Diclofenac sodium",
+      "drug_class": "Nonsteroidal anti-inflammatory drug (NSAID)",
+      "review_status": "draft_unreviewed",
+      "group": "avoid_with_dementia_drugs",
+      "pack": {
+        "color": "#4a7a8a",
+        "form": "tablet",
+        "photo_url": null
+      }
+    },
+    {
+      "id": "ketamine",
+      "generic_name": "Ketamine",
+      "active_ingredient": "Ketamine hydrochloride",
+      "drug_class": "NMDA receptor antagonist (anesthetic, injection)",
+      "review_status": "draft_unreviewed",
+      "group": "avoid_with_dementia_drugs",
+      "pack": {
+        "color": "#8a4a7a",
+        "form": "infusion",
+        "photo_url": null
+      }
+    },
+    {
+      "id": "acetazolamide",
+      "generic_name": "Acetazolamide",
+      "active_ingredient": "Acetazolamide",
+      "drug_class": "Carbonic anhydrase inhibitor",
+      "review_status": "draft_unreviewed",
+      "group": "avoid_with_dementia_drugs",
+      "pack": {
+        "color": "#4a8a6a",
+        "form": "tablet",
+        "photo_url": null
+      }
     }
   ],
   "drug_sources": [
@@ -476,6 +671,177 @@
       "doc_type": "internal_draft",
       "label_version": null,
       "accessed_on": "2026-11-29"
+    },
+    {
+      "id": "dm-8cd23ff7",
+      "title": "TOLTERODINE TARTRATE (TOLTERODINE) CAPSULE, EXTENDED RELEASE (prescribing information)",
+      "publisher": "DailyMed (U.S. National Library of Medicine)",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=8cd23ff7-71ba-4391-95bd-a3a7f347713d",
+      "doc_type": "regulator_label",
+      "label_version": "Label published Sep 29, 2026 on DailyMed",
+      "accessed_on": "2026-11-30"
+    },
+    {
+      "id": "dm-80393410",
+      "title": "BETHANECHOL CHLORIDE TABLET (prescribing information)",
+      "publisher": "DailyMed (U.S. National Library of Medicine)",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=80393410-dd51-4cac-b27c-50ece00cca37",
+      "doc_type": "regulator_label",
+      "label_version": "Label published Sep 25, 2026 on DailyMed",
+      "accessed_on": "2026-11-30"
+    },
+    {
+      "id": "dm-7d0f0431",
+      "title": "SUCCINYLCHOLINE CHLORIDE INJECTION, SOLUTION (prescribing information)",
+      "publisher": "DailyMed (U.S. National Library of Medicine)",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=7d0f0431-e616-49c2-80d8-0752a45428db",
+      "doc_type": "regulator_label",
+      "label_version": "Label published Nov 16, 2026 on DailyMed",
+      "accessed_on": "2026-11-30"
+    },
+    {
+      "id": "dm-f682a775",
+      "title": "ATENOLOL TABLET (prescribing information)",
+      "publisher": "DailyMed (U.S. National Library of Medicine)",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=f682a775-2255-05e2-e053-2a95a90ac3f3",
+      "doc_type": "regulator_label",
+      "label_version": "Label published Nov 27, 2026 on DailyMed",
+      "accessed_on": "2026-11-30"
+    },
+    {
+      "id": "dm-1d598696",
+      "title": "KETOCONAZOLE TABLET (prescribing information)",
+      "publisher": "DailyMed (U.S. National Library of Medicine)",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=1d598696-c6f3-4b7c-ad73-949d2089df35",
+      "doc_type": "regulator_label",
+      "label_version": "Label published Aug 17, 2026 on DailyMed",
+      "accessed_on": "2026-11-30"
+    },
+    {
+      "id": "dm-ad2ad985",
+      "title": "QUINIDINE GLUCONATE TABLET, EXTENDED RELEASE (prescribing information)",
+      "publisher": "DailyMed (U.S. National Library of Medicine)",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=ad2ad985-cca2-25b5-e053-2995a90a402f",
+      "doc_type": "regulator_label",
+      "label_version": "Label published Aug 29, 2024 on DailyMed",
+      "accessed_on": "2026-11-30"
+    },
+    {
+      "id": "dm-46d5c0d1",
+      "title": "PHENYTOIN SODIUM CAPSULE, EXTENDED RELEASE (prescribing information)",
+      "publisher": "DailyMed (U.S. National Library of Medicine)",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=46d5c0d1-a97b-46d9-8cf4-994780673337",
+      "doc_type": "regulator_label",
+      "label_version": "Label published Sep 02, 2026 on DailyMed",
+      "accessed_on": "2026-11-30"
+    },
+    {
+      "id": "dm-48080efd",
+      "title": "CARBAMAZEPINE TABLET, EXTENDED RELEASE (prescribing information)",
+      "publisher": "DailyMed (U.S. National Library of Medicine)",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=48080efd-1781-4585-83f8-c43957ac63b3",
+      "doc_type": "regulator_label",
+      "label_version": "Label published Nov 27, 2026 on DailyMed",
+      "accessed_on": "2026-11-30"
+    },
+    {
+      "id": "dm-50f706f9",
+      "title": "RIFAMPIN CAPSULE (prescribing information)",
+      "publisher": "DailyMed (U.S. National Library of Medicine)",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=50f706f9-5003-4e15-bece-85b6213b1f5c",
+      "doc_type": "regulator_label",
+      "label_version": "Label published Sep 25, 2026 on DailyMed",
+      "accessed_on": "2026-11-30"
+    },
+    {
+      "id": "dm-2ceb3a01",
+      "title": "DEXAMETHASONE TABLET (prescribing information)",
+      "publisher": "DailyMed (U.S. National Library of Medicine)",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=2ceb3a01-f5bb-4538-b5c1-cea400901d02",
+      "doc_type": "regulator_label",
+      "label_version": "Label published Nov 23, 2026 on DailyMed",
+      "accessed_on": "2026-11-30"
+    },
+    {
+      "id": "dm-ad81fdec",
+      "title": "PHENOBARBITAL TABLET (prescribing information)",
+      "publisher": "DailyMed (U.S. National Library of Medicine)",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=ad81fdec-af95-4188-8c7e-cd24d598a05e",
+      "doc_type": "regulator_label",
+      "label_version": "Label published Nov 27, 2026 on DailyMed",
+      "accessed_on": "2026-11-30"
+    },
+    {
+      "id": "dm-032decc5",
+      "title": "IBUPROFEN TABLET, FILM COATED (prescribing information)",
+      "publisher": "DailyMed (U.S. National Library of Medicine)",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=032decc5-9f7a-4f12-8ca4-a95a79a426c6",
+      "doc_type": "regulator_label",
+      "label_version": "Label published Nov 27, 2026 on DailyMed",
+      "accessed_on": "2026-11-30"
+    },
+    {
+      "id": "dm-0ecccd98",
+      "title": "DICLOFENAC SODIUM TABLET, DELAYED RELEASE (prescribing information)",
+      "publisher": "DailyMed (U.S. National Library of Medicine)",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=0ecccd98-4a18-4d03-8c3e-20bf1759e58c",
+      "doc_type": "regulator_label",
+      "label_version": "Label published Nov 26, 2026 on DailyMed",
+      "accessed_on": "2026-11-30"
+    },
+    {
+      "id": "dm-64a483f2",
+      "title": "KETAMINE HYDROCHLORIDE INJECTION (prescribing information)",
+      "publisher": "DailyMed (U.S. National Library of Medicine)",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=64a483f2-eb08-4993-84ce-9d8ddc757f2c",
+      "doc_type": "regulator_label",
+      "label_version": "Label published Nov 17, 2026 on DailyMed",
+      "accessed_on": "2026-11-30"
+    },
+    {
+      "id": "dm-268db224",
+      "title": "ACETAZOLAMIDE TABLET (prescribing information)",
+      "publisher": "DailyMed (U.S. National Library of Medicine)",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=268db224-d5db-457c-86bc-972c9fe07917",
+      "doc_type": "regulator_label",
+      "label_version": "Label published Nov 27, 2026 on DailyMed",
+      "accessed_on": "2026-11-30"
+    },
+    {
+      "id": "dm-90fedc32",
+      "title": "NAMZARIC (memantine hydrochloride and donepezil hydrochloride) capsule (prescribing information)",
+      "publisher": "DailyMed (U.S. National Library of Medicine)",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=90fedc32-19e5-480c-afc6-f35a5cf4b9aa",
+      "doc_type": "regulator_label",
+      "label_version": "Label published May 06, 2026 on DailyMed",
+      "accessed_on": "2026-11-30"
+    },
+    {
+      "id": "dm-07c12e14",
+      "title": "EXELON (rivastigmine) extended-release patch (prescribing information)",
+      "publisher": "DailyMed (U.S. National Library of Medicine)",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=07c12e14-bbd5-4ec8-84e4-fbe7b5ba10e0",
+      "doc_type": "regulator_label",
+      "label_version": "Label published Oct 06, 2025 on DailyMed",
+      "accessed_on": "2026-11-30"
+    },
+    {
+      "id": "dm-10497273",
+      "title": "Galantamine tablets, film coated (Upsher-Smith) (prescribing information)",
+      "publisher": "DailyMed (U.S. National Library of Medicine)",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=10497273-d907-0514-e063-6294a90a1362",
+      "doc_type": "regulator_label",
+      "label_version": "Label published Jun 03, 2026 on DailyMed",
+      "accessed_on": "2026-11-30"
+    },
+    {
+      "id": "dm-0e6977ef",
+      "title": "Memantine hydrochloride tablets (RemedyRepack) (prescribing information)",
+      "publisher": "DailyMed (U.S. National Library of Medicine)",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=0e6977ef-6a0a-4bd9-b500-6ceb15abbd5e",
+      "doc_type": "regulator_label",
+      "label_version": "Label published Nov 25, 2026 on DailyMed",
+      "accessed_on": "2026-11-30"
     }
   ],
   "drug_brand_names": [
@@ -1530,6 +1896,310 @@
       "fact_text": "NMDA receptor antagonist with dopaminergic effects.",
       "sort_order": 8,
       "source_id": "draft-internal"
+    },
+    {
+      "id": "g3-1",
+      "drug_id": "tolterodine",
+      "category": "indication",
+      "fact_text": "Tolterodine tartrate extended-release capsules are indicated for the treatment of overactive bladder with symptoms of urge urinary incontinence, urgency, and frequency [see CLINICAL STUDIES (14) ].",
+      "sort_order": 1,
+      "source_id": "dm-8cd23ff7"
+    },
+    {
+      "id": "g3-2",
+      "drug_id": "tolterodine",
+      "category": "contraindication",
+      "fact_text": "Tolterodine tartrate extended-release capsules are contraindicated in patients with urinary retention, gastric retention, or uncontrolled narrow-angle glaucoma. Tolterodine tartrate extended-release capsules are also contraindicated in patients with known hypersensitivity to the drug or its ingredients, or to fesoterodine fumarate extended-release tablets which, like tolterodine tartrate extended-release capsules, are metabolized to 5-hydroxymethyl tolterodine [see WARNINGS AND PRECAUTIONS (5.2) , (5.3) , (5.4) ].",
+      "sort_order": 2,
+      "source_id": "dm-8cd23ff7"
+    },
+    {
+      "id": "g3-3",
+      "drug_id": "tolterodine",
+      "category": "side_effect",
+      "fact_text": "The most common adverse reactions (incidence ≥4% and >placebo) were dry mouth, headache, constipation, and abdominal pain.",
+      "sort_order": 3,
+      "source_id": "dm-8cd23ff7"
+    },
+    {
+      "id": "g3-4",
+      "drug_id": "bethanechol",
+      "category": "indication",
+      "fact_text": "Bethanechol chloride tablets are indicated for the treatment of acute postoperative and postpartum nonobstructive (functional) urinary retention and for neurogenic atony of the urinary bladder with retention.",
+      "sort_order": 4,
+      "source_id": "dm-80393410"
+    },
+    {
+      "id": "g3-5",
+      "drug_id": "bethanechol",
+      "category": "contraindication",
+      "fact_text": "Hypersensitivity to bethanechol chloride tablets, hyperthyroidism, peptic ulcer, latent or active bronchial asthma, pronounced bradycardia or hypotension, vasomotor instability, coronary artery disease, epilepsy and parkinsonism.",
+      "sort_order": 5,
+      "source_id": "dm-80393410"
+    },
+    {
+      "id": "g3-6",
+      "drug_id": "succinylcholine",
+      "category": "indication",
+      "fact_text": "Succinylcholine chloride injection is indicated in adults and pediatric patients: • as an adjunct to general anesthesia • to facilitate tracheal intubation • to provide skeletal muscle relaxation during surgery or mechanical ventilation.",
+      "sort_order": 6,
+      "source_id": "dm-7d0f0431"
+    },
+    {
+      "id": "g3-7",
+      "drug_id": "succinylcholine",
+      "category": "contraindication",
+      "fact_text": "Succinylcholine chloride is contraindicated: • in patients with skeletal muscle myopathies [see Warnings and Precautions ( 5.1)] • in patients with known hypersensitivity to succinylcholine.",
+      "sort_order": 7,
+      "source_id": "dm-7d0f0431"
+    },
+    {
+      "id": "g3-8",
+      "drug_id": "succinylcholine",
+      "category": "boxed_warning",
+      "fact_text": "WARNING: VENTRICULAR DYSRHYTHMIAS, CARDIAC ARREST, AND DEATH FROM HYPERKALEMIC RHABDOMYOLYSIS IN PEDIATRIC PATIENTS • Acute rhabdomyolysis with hyperkalemia followed by ventricular dysrhythmias, cardiac arrest, and death has occurred after the administration of succinylcholine to apparently healthy pediatric patients who were subsequently found to have undiagnosed skeletal muscle myopathy, most frequently Duchenne muscular dystrophy [see Warnings and Precautions ( 5.1)].",
+      "sort_order": 8,
+      "source_id": "dm-7d0f0431"
+    },
+    {
+      "id": "g3-9",
+      "drug_id": "atenolol",
+      "category": "indication",
+      "fact_text": "Hypertension Atenolol tablets are indicated for the treatment of hypertension, to lower blood pressure. Angina Pectoris Due to Coronary Atherosclerosis Atenolol tablets are indicated for the long-term management of patients with angina pectoris. Acute Myocardial Infarction Atenolol tablets are indicated in the management of hemodynamically stable patients with definite or suspected acute myocardial infarction to reduce cardiovascular mortality.",
+      "sort_order": 9,
+      "source_id": "dm-f682a775"
+    },
+    {
+      "id": "g3-10",
+      "drug_id": "atenolol",
+      "category": "contraindication",
+      "fact_text": "Atenolol tablets are contraindicated in sinus bradycardia, heart block greater than first degree, cardiogenic shock, and overt cardiac failure. (See WARNINGS .) Atenolol tablets are contraindicated in those patients with a history of hypersensitivity to the atenolol or any of the drug product’s components.",
+      "sort_order": 10,
+      "source_id": "dm-f682a775"
+    },
+    {
+      "id": "g3-11",
+      "drug_id": "ketoconazole",
+      "category": "indication",
+      "fact_text": "Ketoconazole tablets are indicated for the treatment of the following systemic fungal infections in patients who have failed or who are intolerant to other therapies: blastomycosis, coccidioidomycosis, histoplasmosis, chromomycosis, and paracoccidioidomycosis.",
+      "sort_order": 11,
+      "source_id": "dm-1d598696"
+    },
+    {
+      "id": "g3-12",
+      "drug_id": "ketoconazole",
+      "category": "contraindication",
+      "fact_text": "Coadministration of a number of CYP3A4 substrates such as dofetilide, quinidine cisapride and pimozide is contraindicated with ketoconazole tablets. Coadministration with ketoconazole can cause elevated plasma concentrations of these drugs and may increase or prolong both therapeutic and adverse effects to such an extent that a potentially serious adverse reaction may occur.",
+      "sort_order": 12,
+      "source_id": "dm-1d598696"
+    },
+    {
+      "id": "g3-13",
+      "drug_id": "ketoconazole",
+      "category": "boxed_warning",
+      "fact_text": "Because ketoconazole tablets have been associated with serious adverse reactions (see WARNINGS section), ketoconazole tablets are not indicated for treatment of onychomycosis, cutaneous dermatophyte infections, or Candida infections. Ketoconazole tablets should be used only when other effective antifungal therapy is not available or tolerated and the potential benefits are considered to outweigh the potential risks.",
+      "sort_order": 13,
+      "source_id": "dm-1d598696"
+    },
+    {
+      "id": "g3-14",
+      "drug_id": "quinidine",
+      "category": "indication",
+      "fact_text": "Conversion of atrial fibrillation/flutter In patients with symptomatic atrial fibrillation/flutter whose symptoms are not adequately controlled by measures that reduce the rate of ventricular response, quinidine gluconate is indicated as a means of restoring normal sinus rhythm.",
+      "sort_order": 14,
+      "source_id": "dm-ad2ad985"
+    },
+    {
+      "id": "g3-15",
+      "drug_id": "quinidine",
+      "category": "contraindication",
+      "fact_text": "Quinidine is contraindicated in patients who are known to be allergic to it, or who have a history of immune thrombocytopenia or have developed thrombocytopenic purpura during prior therapy with quinidine or quinine (see WARNINGS ). In the absence of a functioning artificial pacemaker, quinidine is also contraindicated in any patient whose cardiac rhythm is dependent upon a junctional or idioventricular pacemaker, including patients in complete atrioventricular block.",
+      "sort_order": 15,
+      "source_id": "dm-ad2ad985"
+    },
+    {
+      "id": "g3-16",
+      "drug_id": "quinidine",
+      "category": "boxed_warning",
+      "fact_text": "In many trials of antiarrhythmic therapy for non-life-threatening arrhythmias, active antiarrhythmic therapy has resulted in increased mortality; the risk of active therapy is probably greatest in patients with structural heart disease. In the case of quinidine used to prevent or defer recurrence of atrial flutter/fibrillation, the best available data come from a meta-analysis described under CLINICAL PHARMACOLOGY/Clinical Effects above.",
+      "sort_order": 16,
+      "source_id": "dm-ad2ad985"
+    },
+    {
+      "id": "g3-17",
+      "drug_id": "quinidine",
+      "category": "side_effect",
+      "fact_text": "The adverse reactions most frequently reported have consistently been gastrointestinal, including diarrhea, nausea, vomiting, and heartburn/esophagitis.",
+      "sort_order": 17,
+      "source_id": "dm-ad2ad985"
+    },
+    {
+      "id": "g3-18",
+      "drug_id": "phenytoin",
+      "category": "indication",
+      "fact_text": "Extended phenytoin sodium capsules are indicated for the treatment of tonic-clonic (grand mal) and psychomotor (temporal lobe) seizures and prevention and treatment of seizures occurring during or following neurosurgery. Extended phenytoin sodium capsules are indicated for the treatment of tonic-clonic (grand mal) and psychomotor (temporal lobe) seizures and prevention and treatment of seizures occurring during or following neurosurgery.",
+      "sort_order": 18,
+      "source_id": "dm-46d5c0d1"
+    },
+    {
+      "id": "g3-19",
+      "drug_id": "phenytoin",
+      "category": "contraindication",
+      "fact_text": "Extended phenytoin sodium capsules are contraindicated in patients with: • A history of hypersensitivity to phenytoin, its inactive ingredients, or other hydantoins [see Warnings and Precautions (5.5) ] . Reactions have included angioedema. • A history of prior acute hepatotoxicity attributable to phenytoin [see Warnings and Precautions (5.8) ]. • Coadministration with delavirdine because of the potential for loss of virologic response and possible resistance to delavirdine or to the class of non-nucleoside reverse transcriptase inhibitors.",
+      "sort_order": 19,
+      "source_id": "dm-46d5c0d1"
+    },
+    {
+      "id": "g3-20",
+      "drug_id": "carbamazepine",
+      "category": "indication",
+      "fact_text": "Epilepsy Carbamazepine is indicated for use as an anticonvulsant drug. Trigeminal Neuralgia Carbamazepine is indicated in the treatment of the pain associated with true trigeminal neuralgia.",
+      "sort_order": 20,
+      "source_id": "dm-48080efd"
+    },
+    {
+      "id": "g3-21",
+      "drug_id": "carbamazepine",
+      "category": "contraindication",
+      "fact_text": "Carbamazepine should not be used in patients with a history of previous bone marrow depression, hypersensitivity to the drug, or known sensitivity to any of the tricyclic compounds, such as amitriptyline, desipramine, imipramine, protriptyline, nortriptyline, etc. Likewise, on theoretical grounds its use with monoamine oxidase (MAO) inhibitors is not recommended.",
+      "sort_order": 21,
+      "source_id": "dm-48080efd"
+    },
+    {
+      "id": "g3-22",
+      "drug_id": "carbamazepine",
+      "category": "boxed_warning",
+      "fact_text": "SERIOUS DERMATOLOGIC REACTIONS AND HLA-B*1502 ALLELE SERIOUS AND SOMETIMES FATAL DERMATOLOGIC REACTIONS, INCLUDING TOXIC EPIDERMAL NECROLYSIS (TEN) AND STEVENS-JOHNSON SYNDROME (SJS), HAVE BEEN REPORTED DURING TREATMENT WITH CARBAMAZEPINE. THESE REACTIONS ARE ESTIMATED TO OCCUR IN 1 TO 6 PER 10,000 NEW USERS IN COUNTRIES WITH MAINLY CAUCASIAN POPULATIONS, BUT THE RISK IN SOME ASIAN COUNTRIES IS ESTIMATED TO BE ABOUT 10 TIMES HIGHER.",
+      "sort_order": 22,
+      "source_id": "dm-48080efd"
+    },
+    {
+      "id": "g3-23",
+      "drug_id": "carbamazepine",
+      "category": "mechanism",
+      "fact_text": "Carbamazepine has demonstrated anticonvulsant properties in rats and mice with electrically and chemically induced seizures. It appears to act by reducing polysynaptic responses and blocking the post-tetanic potentiation. Carbamazepine greatly reduces or abolishes pain induced by stimulation of the infraorbital nerve in cats and rats.",
+      "sort_order": 23,
+      "source_id": "dm-48080efd"
+    },
+    {
+      "id": "g3-24",
+      "drug_id": "rifampin",
+      "category": "indication",
+      "fact_text": "Tuberculosis Rifampin is indicated in the treatment of all forms of tuberculosis. Rifampin IV is indicated for the initial treatment and retreatment of tuberculosis when the drug cannot be taken by mouth. Meningococcal Carriers Rifampin is indicated for the treatment of asymptomatic carriers of Neisseria meningitidis to eliminate meningococci from the nasopharynx.",
+      "sort_order": 24,
+      "source_id": "dm-50f706f9"
+    },
+    {
+      "id": "g3-25",
+      "drug_id": "rifampin",
+      "category": "contraindication",
+      "fact_text": "Rifampin capsules are contraindicated in patients with a history of hypersensitivity to rifampin or any of the components, or to any of the rifamycins. (See WARNINGS ). Rifampin is contraindicated in patients who are also receiving ritonavir-boosted saquinavir due to an increased risk of severe hepatocellular toxicity. (See PRECAUTIONS, Drug Interactions ).",
+      "sort_order": 25,
+      "source_id": "dm-50f706f9"
+    },
+    {
+      "id": "g3-26",
+      "drug_id": "dexamethasone",
+      "category": "indication",
+      "fact_text": "Allergic States Control of severe or incapacitating allergic conditions intractable to adequate trials of conventional treatment in asthma, atopic dermatitis, contact dermatitis, drug hypersensitivity reactions, perennial or seasonal allergic rhinitis, and serum sickness. For the treatment of dermatomyositis, polymyositis, and systemic lupus erythematosus.",
+      "sort_order": 26,
+      "source_id": "dm-2ceb3a01"
+    },
+    {
+      "id": "g3-27",
+      "drug_id": "dexamethasone",
+      "category": "contraindication",
+      "fact_text": "Systemic fungal infections (see WARNINGS: Fungal Infections ) and in patients who are hypersensitive to any components of these products.",
+      "sort_order": 27,
+      "source_id": "dm-2ceb3a01"
+    },
+    {
+      "id": "g3-28",
+      "drug_id": "phenobarbital",
+      "category": "indication",
+      "fact_text": "Anticonvulsant - For the treatment of generalized and partial seizures.",
+      "sort_order": 28,
+      "source_id": "dm-ad81fdec"
+    },
+    {
+      "id": "g3-29",
+      "drug_id": "phenobarbital",
+      "category": "contraindication",
+      "fact_text": "Phenobarbital is contraindicated in patients who are hypersensitive to barbiturates, in patients with a history of manifest or latent porphyria, and in patients with marked impairment of liver function or respiratory disease in which dyspnea or obstruction is evident.",
+      "sort_order": 29,
+      "source_id": "dm-ad81fdec"
+    },
+    {
+      "id": "g3-30",
+      "drug_id": "ibuprofen",
+      "category": "indication",
+      "fact_text": "• temporarily relieves minor aches and pains due to: • headache • muscular aches • minor pain of arthritis • toothache • backache • the common cold • menstrual cramps • temporarily reduces fever",
+      "sort_order": 30,
+      "source_id": "dm-032decc5"
+    },
+    {
+      "id": "g3-31",
+      "drug_id": "diclofenac",
+      "category": "indication",
+      "fact_text": "Diclofenac sodium delayed-release tablets are indicated: For relief of the signs and symptoms of osteoarthritis For relief of the signs and symptoms of rheumatoid arthritis for acute or long-term use in the relief of signs and symptoms of ankylosing spondylitis",
+      "sort_order": 31,
+      "source_id": "dm-0ecccd98"
+    },
+    {
+      "id": "g3-32",
+      "drug_id": "diclofenac",
+      "category": "contraindication",
+      "fact_text": "Diclofenac sodium delayed-release tablets are contraindicated in the following patients: Known hypersensitivity (e.g., anaphylactic reactions and serious skin reactions) to diclofenac or any components of the drug product (see WARNINGS; Anaphylactic Reactions, Serious Skin Reactions ). History of asthma, urticaria, or allergic-type reactions after taking aspirin or other NSAIDs.",
+      "sort_order": 32,
+      "source_id": "dm-0ecccd98"
+    },
+    {
+      "id": "g3-33",
+      "drug_id": "diclofenac",
+      "category": "boxed_warning",
+      "fact_text": "RISK OF SERIOUS CARDIOVASCULAR AND GASTROINTESTINAL EVENTS Cardiovascular Thrombotic Events Nonsteroidal anti-inflammatory drugs (NSAIDs) cause an increased risk of serious cardiovascular thrombotic events, including myocardial infarction and stroke, which can be fatal. This risk may occur early in treatment and may increase with duration of use. (see WARNINGS ).",
+      "sort_order": 33,
+      "source_id": "dm-0ecccd98"
+    },
+    {
+      "id": "g3-34",
+      "drug_id": "ketamine",
+      "category": "indication",
+      "fact_text": "Ketamine hydrochloride injection is indicated: as the sole anesthetic agent for diagnostic and surgical procedures that do not require skeletal muscle relaxation. for the induction of anesthesia prior to the administration of other general anesthetic agents. as a supplement to other anesthetic agents.",
+      "sort_order": 34,
+      "source_id": "dm-64a483f2"
+    },
+    {
+      "id": "g3-35",
+      "drug_id": "ketamine",
+      "category": "contraindication",
+      "fact_text": "Ketamine hydrochloride injection is contraindicated in patients for whom a significant elevation of blood pressure would constitute a serious hazard [see Warnings and Precautions (5.1) ] . Ketamine hydrochloride injection is contraindicated in patients with known hypersensitivity to ketamine or to any excipient [see Adverse Reactions (6) ] . In patients for whom a significant elevation of blood pressure would be a serious hazard.",
+      "sort_order": 35,
+      "source_id": "dm-64a483f2"
+    },
+    {
+      "id": "g3-36",
+      "drug_id": "ketamine",
+      "category": "mechanism",
+      "fact_text": "Ketamine hydrochloride injection, a racemic mixture of ketamine, is a non-selective, non-competitive antagonist of the N-methyl-D-aspartate (NMDA) receptor, an ionotropic glutamate receptor. The major circulating metabolite of ketamine (norketamine) demonstrated activity at the same receptor with less affinity.",
+      "sort_order": 36,
+      "source_id": "dm-64a483f2"
+    },
+    {
+      "id": "g3-37",
+      "drug_id": "acetazolamide",
+      "category": "indication",
+      "fact_text": "For adjunctive treatment of: edema due to congestive heart failure; drug-induced edema; centrencephalic epilepsies (petit mal, unlocalized seizures); chronic simple (open-angle) glaucoma, secondary glaucoma, and preoperatively in acute angle-closure glaucoma where delay of surgery is desired in order to lower intraocular pressure.",
+      "sort_order": 37,
+      "source_id": "dm-268db224"
+    },
+    {
+      "id": "g3-38",
+      "drug_id": "acetazolamide",
+      "category": "contraindication",
+      "fact_text": "Hypersensitivity to acetazolamide or any excipients in the formulation. Since acetazolamide is a sulfonamide derivative, cross sensitivity between acetazolamide, sulfonamides and other sulfonamide derivatives is possible. Acetazolamide therapy is contraindicated in situations in which sodium and/or potassium blood serum levels are depressed, in cases of marked kidney and liver disease or dysfunction, in suprarenal gland failure, and in hyperchloremic acidosis.",
+      "sort_order": 38,
+      "source_id": "dm-268db224"
     }
   ],
   "drug_interactions": [
@@ -1807,6 +2477,270 @@
       "source_id": "fda-namenda-2013",
       "verified_on": "2026-11-29",
       "review_status": "draft_unreviewed"
+    },
+    {
+      "id": "ix3-donepezil-tolterodine",
+      "drug_a_id": "donepezil",
+      "drug_b_id": "tolterodine",
+      "severity": "label",
+      "description": "Donepezil label statement: “Abdominal pain, agitation, aggression, cholecystitis, confusion, convulsions, hallucinations, heart block (all types), hemolytic anemia, hepatitis, hyponatremia, neuroleptic malignant syndrome, pancreatitis, rash, rhabdomyolysis, QTc prolongation, and torsade de pointes. 7 DRUG INTERACTIONS Cholinesterase inhibitors have the potential to interfere with the activity of anticholinergic medications ( 7.1 ) A synergistic effect may be expected with concomitant administration of succinylcholine, similar neuromuscular blocking agents, or cholinergic agonists ( 7.2 ) 7.1 Use with Anticholinergics Because of their mechanism of action, cholinesterase inhibitors have the potential to interfere with the activity of anticholinergic medications. 7.2 Use with Cholinomimetics and Other Cholinesterase Inhibitors A synergistic effect may be expected when cholinesterase inhibitors are given concurrently with succinylcholine, similar neuromuscular blocking agents, or cholinergic agonists such as bethanechol. 12.1 Mechanism of Action Current theories on the pathogenesis of the cognitive signs and symptoms of Alzheimer’s disease attribute some of them to a deficiency of cholinergic neurotransmission.” The rivastigmine (Exelon) label names tolterodine as an example of such a medicine. Tolterodine's own label describes it as an antimuscarinic.",
+      "management": "Statement taken from the prescribing information. Ask the prescriber or pharmacist to review this combination; do not change any medicine on your own.",
+      "source_id": "dm-90fedc32",
+      "verified_on": "2026-11-30",
+      "review_status": "draft_unreviewed"
+    },
+    {
+      "id": "ix3-donepezil-ketoconazole",
+      "drug_a_id": "donepezil",
+      "drug_b_id": "ketoconazole",
+      "severity": "label",
+      "description": "Donepezil label statement: “Hence, memantine should be used with caution under these conditions. 7.2 Use of Memantine with Other N-methyl-D-aspartate (NMDA) Antagonists The combined use of memantine hydrochloride with other NMDA antagonists (amantadine, ketamine, and dextromethorphan) has not been systematically evaluated and such use should be approached with caution. 7.3 Effect of Other Drugs on the Metabolism of Donepezil Inhibitors of CYP3A4 (e.g., ketoconazole) and CYP2D6 (e.g., quinidine), inhibit donepezil metabolism in vitro .”",
+      "management": "Statement taken from the prescribing information. Ask the prescriber or pharmacist to review this combination; do not change any medicine on your own.",
+      "source_id": "dm-90fedc32",
+      "verified_on": "2026-11-30",
+      "review_status": "draft_unreviewed"
+    },
+    {
+      "id": "ix3-donepezil-quinidine",
+      "drug_a_id": "donepezil",
+      "drug_b_id": "quinidine",
+      "severity": "label",
+      "description": "Donepezil label statement: “Hence, memantine should be used with caution under these conditions. 7.2 Use of Memantine with Other N-methyl-D-aspartate (NMDA) Antagonists The combined use of memantine hydrochloride with other NMDA antagonists (amantadine, ketamine, and dextromethorphan) has not been systematically evaluated and such use should be approached with caution. 7.3 Effect of Other Drugs on the Metabolism of Donepezil Inhibitors of CYP3A4 (e.g., ketoconazole) and CYP2D6 (e.g., quinidine), inhibit donepezil metabolism in vitro .”",
+      "management": "Statement taken from the prescribing information. Ask the prescriber or pharmacist to review this combination; do not change any medicine on your own.",
+      "source_id": "dm-90fedc32",
+      "verified_on": "2026-11-30",
+      "review_status": "draft_unreviewed"
+    },
+    {
+      "id": "ix3-donepezil-phenytoin",
+      "drug_a_id": "donepezil",
+      "drug_b_id": "phenytoin",
+      "severity": "label",
+      "description": "Donepezil label statement: “Inducers of CYP3A4 (e.g., phenytoin, carbamazepine, dexamethasone, rifampin, and phenobarbital) could increase the rate of elimination of donepezil. 7.4 Use of Donepezil with Anticholinergics Because of their mechanism of action, cholinesterase inhibitors, including donepezil hydrochloride, have the potential to interfere with the activity of anticholinergic medications. 7.5 Use of Donepezil with Cholinomimetics and Other Cholinesterase Inhibitors A synergistic effect may be expected when cholinesterase inhibitors, including donepezil hydrochloride, are given concurrently with succinylcholine, similar neuromuscular blocking agents, or cholinergic agonists such as bethanechol. 3 DOSAGE FORMS AND STRENGTHS Extended-Release Capsules: 7 mg memantine hydrochloride and 10 mg donepezil hydrochloride: light green opaque body and an orange opaque cap with a black “FL 7/10” radial imprint 14 mg memantine hydrochloride and 10 mg donepezil hydrochloride: light green opaque capsules with a black “FL 14/10” radial imprint 21 mg memantine hydrochloride and 10 mg donepezil hydrochloride: white opaque body and an orange opaque cap with a black “FL 21/10” radial imprint 28 mg memantine hydrochloride and 10 mg donepezil hydrochloride: blue opaque capsules with a black “FL 28/10” radial imprint Extended-Release Capsules: 7 mg memantine hydrochloride and 10 mg donepezil hydrochloride ( 3 ) 14 mg memantine hydrochloride and 10 mg donepezil hydrochloride ( 3 ) 21 mg memantine hydrochloride and 10 mg donepezil hydrochloride ( 3 ) 28 mg memantine hydrochloride and 10 mg donepezil hydrochloride ( 3 ) 11 DESCRIPTION NAMZARIC contains memantine, an orally active NMDA receptor antagonist, as the hydrochloride salt and donepezil, a reversible inhibitor of the enzyme acetylcholinesterase, as the hydrochloride salt.”",
+      "management": "Statement taken from the prescribing information. Ask the prescriber or pharmacist to review this combination; do not change any medicine on your own.",
+      "source_id": "dm-90fedc32",
+      "verified_on": "2026-11-30",
+      "review_status": "draft_unreviewed"
+    },
+    {
+      "id": "ix3-donepezil-carbamazepine",
+      "drug_a_id": "donepezil",
+      "drug_b_id": "carbamazepine",
+      "severity": "label",
+      "description": "Donepezil label statement: “Inducers of CYP3A4 (e.g., phenytoin, carbamazepine, dexamethasone, rifampin, and phenobarbital) could increase the rate of elimination of donepezil. 7.4 Use of Donepezil with Anticholinergics Because of their mechanism of action, cholinesterase inhibitors, including donepezil hydrochloride, have the potential to interfere with the activity of anticholinergic medications. 7.5 Use of Donepezil with Cholinomimetics and Other Cholinesterase Inhibitors A synergistic effect may be expected when cholinesterase inhibitors, including donepezil hydrochloride, are given concurrently with succinylcholine, similar neuromuscular blocking agents, or cholinergic agonists such as bethanechol. 3 DOSAGE FORMS AND STRENGTHS Extended-Release Capsules: 7 mg memantine hydrochloride and 10 mg donepezil hydrochloride: light green opaque body and an orange opaque cap with a black “FL 7/10” radial imprint 14 mg memantine hydrochloride and 10 mg donepezil hydrochloride: light green opaque capsules with a black “FL 14/10” radial imprint 21 mg memantine hydrochloride and 10 mg donepezil hydrochloride: white opaque body and an orange opaque cap with a black “FL 21/10” radial imprint 28 mg memantine hydrochloride and 10 mg donepezil hydrochloride: blue opaque capsules with a black “FL 28/10” radial imprint Extended-Release Capsules: 7 mg memantine hydrochloride and 10 mg donepezil hydrochloride ( 3 ) 14 mg memantine hydrochloride and 10 mg donepezil hydrochloride ( 3 ) 21 mg memantine hydrochloride and 10 mg donepezil hydrochloride ( 3 ) 28 mg memantine hydrochloride and 10 mg donepezil hydrochloride ( 3 ) 11 DESCRIPTION NAMZARIC contains memantine, an orally active NMDA receptor antagonist, as the hydrochloride salt and donepezil, a reversible inhibitor of the enzyme acetylcholinesterase, as the hydrochloride salt.”",
+      "management": "Statement taken from the prescribing information. Ask the prescriber or pharmacist to review this combination; do not change any medicine on your own.",
+      "source_id": "dm-90fedc32",
+      "verified_on": "2026-11-30",
+      "review_status": "draft_unreviewed"
+    },
+    {
+      "id": "ix3-donepezil-dexamethasone",
+      "drug_a_id": "donepezil",
+      "drug_b_id": "dexamethasone",
+      "severity": "label",
+      "description": "Donepezil label statement: “Inducers of CYP3A4 (e.g., phenytoin, carbamazepine, dexamethasone, rifampin, and phenobarbital) could increase the rate of elimination of donepezil. 7.4 Use of Donepezil with Anticholinergics Because of their mechanism of action, cholinesterase inhibitors, including donepezil hydrochloride, have the potential to interfere with the activity of anticholinergic medications. 7.5 Use of Donepezil with Cholinomimetics and Other Cholinesterase Inhibitors A synergistic effect may be expected when cholinesterase inhibitors, including donepezil hydrochloride, are given concurrently with succinylcholine, similar neuromuscular blocking agents, or cholinergic agonists such as bethanechol. 3 DOSAGE FORMS AND STRENGTHS Extended-Release Capsules: 7 mg memantine hydrochloride and 10 mg donepezil hydrochloride: light green opaque body and an orange opaque cap with a black “FL 7/10” radial imprint 14 mg memantine hydrochloride and 10 mg donepezil hydrochloride: light green opaque capsules with a black “FL 14/10” radial imprint 21 mg memantine hydrochloride and 10 mg donepezil hydrochloride: white opaque body and an orange opaque cap with a black “FL 21/10” radial imprint 28 mg memantine hydrochloride and 10 mg donepezil hydrochloride: blue opaque capsules with a black “FL 28/10” radial imprint Extended-Release Capsules: 7 mg memantine hydrochloride and 10 mg donepezil hydrochloride ( 3 ) 14 mg memantine hydrochloride and 10 mg donepezil hydrochloride ( 3 ) 21 mg memantine hydrochloride and 10 mg donepezil hydrochloride ( 3 ) 28 mg memantine hydrochloride and 10 mg donepezil hydrochloride ( 3 ) 11 DESCRIPTION NAMZARIC contains memantine, an orally active NMDA receptor antagonist, as the hydrochloride salt and donepezil, a reversible inhibitor of the enzyme acetylcholinesterase, as the hydrochloride salt.”",
+      "management": "Statement taken from the prescribing information. Ask the prescriber or pharmacist to review this combination; do not change any medicine on your own.",
+      "source_id": "dm-90fedc32",
+      "verified_on": "2026-11-30",
+      "review_status": "draft_unreviewed"
+    },
+    {
+      "id": "ix3-donepezil-rifampin",
+      "drug_a_id": "donepezil",
+      "drug_b_id": "rifampin",
+      "severity": "label",
+      "description": "Donepezil label statement: “Inducers of CYP3A4 (e.g., phenytoin, carbamazepine, dexamethasone, rifampin, and phenobarbital) could increase the rate of elimination of donepezil. 7.4 Use of Donepezil with Anticholinergics Because of their mechanism of action, cholinesterase inhibitors, including donepezil hydrochloride, have the potential to interfere with the activity of anticholinergic medications. 7.5 Use of Donepezil with Cholinomimetics and Other Cholinesterase Inhibitors A synergistic effect may be expected when cholinesterase inhibitors, including donepezil hydrochloride, are given concurrently with succinylcholine, similar neuromuscular blocking agents, or cholinergic agonists such as bethanechol. 3 DOSAGE FORMS AND STRENGTHS Extended-Release Capsules: 7 mg memantine hydrochloride and 10 mg donepezil hydrochloride: light green opaque body and an orange opaque cap with a black “FL 7/10” radial imprint 14 mg memantine hydrochloride and 10 mg donepezil hydrochloride: light green opaque capsules with a black “FL 14/10” radial imprint 21 mg memantine hydrochloride and 10 mg donepezil hydrochloride: white opaque body and an orange opaque cap with a black “FL 21/10” radial imprint 28 mg memantine hydrochloride and 10 mg donepezil hydrochloride: blue opaque capsules with a black “FL 28/10” radial imprint Extended-Release Capsules: 7 mg memantine hydrochloride and 10 mg donepezil hydrochloride ( 3 ) 14 mg memantine hydrochloride and 10 mg donepezil hydrochloride ( 3 ) 21 mg memantine hydrochloride and 10 mg donepezil hydrochloride ( 3 ) 28 mg memantine hydrochloride and 10 mg donepezil hydrochloride ( 3 ) 11 DESCRIPTION NAMZARIC contains memantine, an orally active NMDA receptor antagonist, as the hydrochloride salt and donepezil, a reversible inhibitor of the enzyme acetylcholinesterase, as the hydrochloride salt.”",
+      "management": "Statement taken from the prescribing information. Ask the prescriber or pharmacist to review this combination; do not change any medicine on your own.",
+      "source_id": "dm-90fedc32",
+      "verified_on": "2026-11-30",
+      "review_status": "draft_unreviewed"
+    },
+    {
+      "id": "ix3-donepezil-phenobarbital",
+      "drug_a_id": "donepezil",
+      "drug_b_id": "phenobarbital",
+      "severity": "label",
+      "description": "Donepezil label statement: “Inducers of CYP3A4 (e.g., phenytoin, carbamazepine, dexamethasone, rifampin, and phenobarbital) could increase the rate of elimination of donepezil. 7.4 Use of Donepezil with Anticholinergics Because of their mechanism of action, cholinesterase inhibitors, including donepezil hydrochloride, have the potential to interfere with the activity of anticholinergic medications. 7.5 Use of Donepezil with Cholinomimetics and Other Cholinesterase Inhibitors A synergistic effect may be expected when cholinesterase inhibitors, including donepezil hydrochloride, are given concurrently with succinylcholine, similar neuromuscular blocking agents, or cholinergic agonists such as bethanechol. 3 DOSAGE FORMS AND STRENGTHS Extended-Release Capsules: 7 mg memantine hydrochloride and 10 mg donepezil hydrochloride: light green opaque body and an orange opaque cap with a black “FL 7/10” radial imprint 14 mg memantine hydrochloride and 10 mg donepezil hydrochloride: light green opaque capsules with a black “FL 14/10” radial imprint 21 mg memantine hydrochloride and 10 mg donepezil hydrochloride: white opaque body and an orange opaque cap with a black “FL 21/10” radial imprint 28 mg memantine hydrochloride and 10 mg donepezil hydrochloride: blue opaque capsules with a black “FL 28/10” radial imprint Extended-Release Capsules: 7 mg memantine hydrochloride and 10 mg donepezil hydrochloride ( 3 ) 14 mg memantine hydrochloride and 10 mg donepezil hydrochloride ( 3 ) 21 mg memantine hydrochloride and 10 mg donepezil hydrochloride ( 3 ) 28 mg memantine hydrochloride and 10 mg donepezil hydrochloride ( 3 ) 11 DESCRIPTION NAMZARIC contains memantine, an orally active NMDA receptor antagonist, as the hydrochloride salt and donepezil, a reversible inhibitor of the enzyme acetylcholinesterase, as the hydrochloride salt.”",
+      "management": "Statement taken from the prescribing information. Ask the prescriber or pharmacist to review this combination; do not change any medicine on your own.",
+      "source_id": "dm-90fedc32",
+      "verified_on": "2026-11-30",
+      "review_status": "draft_unreviewed"
+    },
+    {
+      "id": "ix3-donepezil-succinylcholine",
+      "drug_a_id": "donepezil",
+      "drug_b_id": "succinylcholine",
+      "severity": "label",
+      "description": "Donepezil label statement: “( 7.4 ) Concomitant administration of succinylcholine, similar neuromuscular blocking agents, or cholinergic agonists may lead to synergistic effect.”",
+      "management": "Statement taken from the prescribing information. Ask the prescriber or pharmacist to review this combination; do not change any medicine on your own.",
+      "source_id": "dm-90fedc32",
+      "verified_on": "2026-11-30",
+      "review_status": "draft_unreviewed"
+    },
+    {
+      "id": "ix3-donepezil-bethanechol",
+      "drug_a_id": "donepezil",
+      "drug_b_id": "bethanechol",
+      "severity": "label",
+      "description": "Donepezil label statement: “Inducers of CYP3A4 (e.g., phenytoin, carbamazepine, dexamethasone, rifampin, and phenobarbital) could increase the rate of elimination of donepezil. 7.4 Use of Donepezil with Anticholinergics Because of their mechanism of action, cholinesterase inhibitors, including donepezil hydrochloride, have the potential to interfere with the activity of anticholinergic medications. 7.5 Use of Donepezil with Cholinomimetics and Other Cholinesterase Inhibitors A synergistic effect may be expected when cholinesterase inhibitors, including donepezil hydrochloride, are given concurrently with succinylcholine, similar neuromuscular blocking agents, or cholinergic agonists such as bethanechol.”",
+      "management": "Statement taken from the prescribing information. Ask the prescriber or pharmacist to review this combination; do not change any medicine on your own.",
+      "source_id": "dm-90fedc32",
+      "verified_on": "2026-11-30",
+      "review_status": "draft_unreviewed"
+    },
+    {
+      "id": "ix3-donepezil-ibuprofen",
+      "drug_a_id": "donepezil",
+      "drug_b_id": "ibuprofen",
+      "severity": "label",
+      "description": "Donepezil label statement about gastrointestinal bleeding: “Patients treated with NAMZARIC should be monitored closely for symptoms of active or occult gastrointestinal bleeding, especially those at increased risk for developing ulcers, e.g., those with a history of ulcer disease or those receiving concurrent nonsteroidal anti-inflammatory drugs (NSAIDs). 5.4 Nausea and Vomiting Donepezil hydrochloride, an active ingredient in NAMZARIC, when initiated, as a predictable consequence of its pharmacological properties, has been shown to produce diarrhea, nausea, and vomiting.” Ibuprofen is an NSAID.",
+      "management": "Statement taken from the prescribing information. Ask the prescriber or pharmacist to review this combination; do not change any medicine on your own.",
+      "source_id": "dm-90fedc32",
+      "verified_on": "2026-11-30",
+      "review_status": "draft_unreviewed"
+    },
+    {
+      "id": "ix3-donepezil-diclofenac",
+      "drug_a_id": "donepezil",
+      "drug_b_id": "diclofenac",
+      "severity": "label",
+      "description": "Donepezil label statement about gastrointestinal bleeding: “Patients treated with NAMZARIC should be monitored closely for symptoms of active or occult gastrointestinal bleeding, especially those at increased risk for developing ulcers, e.g., those with a history of ulcer disease or those receiving concurrent nonsteroidal anti-inflammatory drugs (NSAIDs). 5.4 Nausea and Vomiting Donepezil hydrochloride, an active ingredient in NAMZARIC, when initiated, as a predictable consequence of its pharmacological properties, has been shown to produce diarrhea, nausea, and vomiting.” Diclofenac is an NSAID.",
+      "management": "Statement taken from the prescribing information. Ask the prescriber or pharmacist to review this combination; do not change any medicine on your own.",
+      "source_id": "dm-90fedc32",
+      "verified_on": "2026-11-30",
+      "review_status": "draft_unreviewed"
+    },
+    {
+      "id": "ix3-rivastigmine-tolterodine",
+      "drug_a_id": "rivastigmine",
+      "drug_b_id": "tolterodine",
+      "severity": "label",
+      "description": "Rivastigmine label statement: “( 7.1 , 7.2 , 7.3 ) 7.1 Metoclopramide Due to the risk of additive extra-pyramidal adverse reactions, the concomitant use of metoclopramide and EXELON PATCH is not recommended. 7.2 Cholinomimetic and Anticholinergic Medications EXELON PATCH may increase the cholinergic effects of other cholinomimetic medications and may also interfere with the activity of anticholinergic medications (e.g., oxybutynin, tolterodine).”",
+      "management": "Statement taken from the prescribing information. Ask the prescriber or pharmacist to review this combination; do not change any medicine on your own.",
+      "source_id": "dm-07c12e14",
+      "verified_on": "2026-11-30",
+      "review_status": "draft_unreviewed"
+    },
+    {
+      "id": "ix3-rivastigmine-atenolol",
+      "drug_a_id": "rivastigmine",
+      "drug_b_id": "atenolol",
+      "severity": "label",
+      "description": "Rivastigmine label statement: “Concomitant use of EXELON PATCH with medications having these pharmacologic effects is not recommended unless deemed clinically necessary [see Warnings and Precautions ( 5.5 )] . 7.3 Beta-Blockers Additive bradycardic effects resulting in syncope may occur when EXELON is used concomitantly with beta-blockers, especially cardioselective beta-blockers (including atenolol).”",
+      "management": "Statement taken from the prescribing information. Ask the prescriber or pharmacist to review this combination; do not change any medicine on your own.",
+      "source_id": "dm-07c12e14",
+      "verified_on": "2026-11-30",
+      "review_status": "draft_unreviewed"
+    },
+    {
+      "id": "ix3-rivastigmine-succinylcholine",
+      "drug_a_id": "rivastigmine",
+      "drug_b_id": "succinylcholine",
+      "severity": "label",
+      "description": "Rivastigmine label statement: “Use with Anesthesia Rivastigmine, as a cholinesterase inhibitor, is likely to exaggerate succinylcholine-type muscle relaxation during anesthesia.”",
+      "management": "Statement taken from the prescribing information. Ask the prescriber or pharmacist to review this combination; do not change any medicine on your own.",
+      "source_id": "dm-07c12e14",
+      "verified_on": "2026-11-30",
+      "review_status": "draft_unreviewed"
+    },
+    {
+      "id": "ix3-rivastigmine-ibuprofen",
+      "drug_a_id": "rivastigmine",
+      "drug_b_id": "ibuprofen",
+      "severity": "label",
+      "description": "Rivastigmine label statement about gastrointestinal bleeding: “Monitor patients using EXELON PATCH for symptoms of active or occult gastrointestinal bleeding, especially those at increased risk for developing ulcers, e.g., those with a history of ulcer disease or those receiving concurrent nonsteroidal anti-inflammatory drugs (NSAIDs).” Ibuprofen is an NSAID.",
+      "management": "Statement taken from the prescribing information. Ask the prescriber or pharmacist to review this combination; do not change any medicine on your own.",
+      "source_id": "dm-07c12e14",
+      "verified_on": "2026-11-30",
+      "review_status": "draft_unreviewed"
+    },
+    {
+      "id": "ix3-rivastigmine-diclofenac",
+      "drug_a_id": "rivastigmine",
+      "drug_b_id": "diclofenac",
+      "severity": "label",
+      "description": "Rivastigmine label statement about gastrointestinal bleeding: “Monitor patients using EXELON PATCH for symptoms of active or occult gastrointestinal bleeding, especially those at increased risk for developing ulcers, e.g., those with a history of ulcer disease or those receiving concurrent nonsteroidal anti-inflammatory drugs (NSAIDs).” Diclofenac is an NSAID.",
+      "management": "Statement taken from the prescribing information. Ask the prescriber or pharmacist to review this combination; do not change any medicine on your own.",
+      "source_id": "dm-07c12e14",
+      "verified_on": "2026-11-30",
+      "review_status": "draft_unreviewed"
+    },
+    {
+      "id": "ix3-galantamine-tolterodine",
+      "drug_a_id": "galantamine",
+      "drug_b_id": "tolterodine",
+      "severity": "label",
+      "description": "Galantamine label statement: “Because these reactions are reported voluntarily from a population of uncertain size, it is not always possible to reliably estimate their frequency or establish a causal relationship to drug exposure: Immune System Disorders: Hypersensitivity Psychiatric Disorders: Hallucinations Nervous System Disorders: Seizures, extrapyramidal disorder [see Warnings and Precautions (5.6)] Ear and Labyrinth Disorders: Tinnitus Cardiac Disorders: Complete atrioventricular block Vascular Disorders: Hypertension Hepatobiliary Disorders: Hepatitis, increased hepatic enzyme Skin and Subcutaneous Tissue Disorders: Stevens-Johnson syndrome, Acute generalized exanthematous pustulosis, Erythema multiforme 7 DRUG INTERACTIONS Potential to interfere with the activity of anticholinergic medications ( 7.1 ) Synergistic effect expected when given concurrently with succinylcholine, other cholinesterase inhibitors, similar neuromuscular blocking agents, or cholinergic agonists ( 7.2 ) 7.1 Use with Anticholinergics Galantamine has the potential to interfere with the activity of anticholinergic medications [see Clinical Pharmacology (12.3) ] . 7.2 Use With Cholinomimetics and Other Cholinesterase Inhibitors A synergistic effect is expected when cholinesterase inhibitors are given concurrently with succinylcholine, other cholinesterase inhibitors, similar neuromuscular blocking agents or cholinergic agonists such as bethanechol [see Clinical Pharmacology (12.3) ] . 12.1 Mechanism of Action Although the etiology of cognitive impairment in Alzheimer's disease (AD) is not fully understood, it has been reported that acetylcholine-producing neurons degenerate in the brains of patients with Alzheimer's disease.” The rivastigmine (Exelon) label names tolterodine as an example of such a medicine. Tolterodine's own label describes it as an antimuscarinic.",
+      "management": "Statement taken from the prescribing information. Ask the prescriber or pharmacist to review this combination; do not change any medicine on your own.",
+      "source_id": "dm-10497273",
+      "verified_on": "2026-11-30",
+      "review_status": "draft_unreviewed"
+    },
+    {
+      "id": "ix3-galantamine-succinylcholine",
+      "drug_a_id": "galantamine",
+      "drug_b_id": "succinylcholine",
+      "severity": "label",
+      "description": "Galantamine label statement: “If signs or symptoms suggest a serious skin reaction, use of this drug should not be resumed and alternative therapy should be considered. 5.2 Anesthesia Galantamine, as a cholinesterase inhibitor, is likely to exaggerate the neuromuscular blocking effects of succinylcholine-type and similar neuromuscular blocking agents during anesthesia. 5.3 Cardiovascular Conditions Because of their pharmacological action, cholinesterase inhibitors have vagotonic effects on the sinoatrial and atrioventricular nodes, leading to bradycardia and AV block.”",
+      "management": "Statement taken from the prescribing information. Ask the prescriber or pharmacist to review this combination; do not change any medicine on your own.",
+      "source_id": "dm-10497273",
+      "verified_on": "2026-11-30",
+      "review_status": "draft_unreviewed"
+    },
+    {
+      "id": "ix3-galantamine-bethanechol",
+      "drug_a_id": "galantamine",
+      "drug_b_id": "bethanechol",
+      "severity": "label",
+      "description": "Galantamine label statement: “If signs or symptoms suggest a serious skin reaction, use of this drug should not be resumed and alternative therapy should be considered. 5.2 Anesthesia Galantamine, as a cholinesterase inhibitor, is likely to exaggerate the neuromuscular blocking effects of succinylcholine-type and similar neuromuscular blocking agents during anesthesia. 5.3 Cardiovascular Conditions Because of their pharmacological action, cholinesterase inhibitors have vagotonic effects on the sinoatrial and atrioventricular nodes, leading to bradycardia and AV block.”",
+      "management": "Statement taken from the prescribing information. Ask the prescriber or pharmacist to review this combination; do not change any medicine on your own.",
+      "source_id": "dm-10497273",
+      "verified_on": "2026-11-30",
+      "review_status": "draft_unreviewed"
+    },
+    {
+      "id": "ix3-galantamine-ibuprofen",
+      "drug_a_id": "galantamine",
+      "drug_b_id": "ibuprofen",
+      "severity": "label",
+      "description": "Galantamine label statement about gastrointestinal bleeding: “Therefore, patients should be monitored closely for symptoms of active or occult gastrointestinal bleeding, especially those with an increased risk for developing ulcers, e.g., those with a history of ulcer disease or patients using concurrent nonsteroidal anti-inflammatory drugs (NSAIDS).” Ibuprofen is an NSAID.",
+      "management": "Statement taken from the prescribing information. Ask the prescriber or pharmacist to review this combination; do not change any medicine on your own.",
+      "source_id": "dm-10497273",
+      "verified_on": "2026-11-30",
+      "review_status": "draft_unreviewed"
+    },
+    {
+      "id": "ix3-galantamine-diclofenac",
+      "drug_a_id": "galantamine",
+      "drug_b_id": "diclofenac",
+      "severity": "label",
+      "description": "Galantamine label statement about gastrointestinal bleeding: “Therefore, patients should be monitored closely for symptoms of active or occult gastrointestinal bleeding, especially those with an increased risk for developing ulcers, e.g., those with a history of ulcer disease or patients using concurrent nonsteroidal anti-inflammatory drugs (NSAIDS).” Diclofenac is an NSAID.",
+      "management": "Statement taken from the prescribing information. Ask the prescriber or pharmacist to review this combination; do not change any medicine on your own.",
+      "source_id": "dm-10497273",
+      "verified_on": "2026-11-30",
+      "review_status": "draft_unreviewed"
+    },
+    {
+      "id": "ix3-memantine-acetazolamide",
+      "drug_a_id": "memantine",
+      "drug_b_id": "acetazolamide",
+      "severity": "label",
+      "description": "Memantine label statement: “Urine pH is altered by diet, drugs (e.g. carbonic anhydrase inhibitors, sodium bicarbonate) and clinical state of the patient (e.g. renal tubular acidosis or severe infections of the urinary tract).” Acetazolamide is a carbonic anhydrase inhibitor.",
+      "management": "Statement taken from the prescribing information. Ask the prescriber or pharmacist to review this combination; do not change any medicine on your own.",
+      "source_id": "dm-0e6977ef",
+      "verified_on": "2026-11-30",
+      "review_status": "draft_unreviewed"
+    },
+    {
+      "id": "ix3-memantine-ketamine",
+      "drug_a_id": "memantine",
+      "drug_b_id": "ketamine",
+      "severity": "label",
+      "description": "Memantine label statement: “Hence, memantine should be used with caution under these conditions. 7.2 Use with Other N-methyl-D-aspartate (NMDA) Antagonists The combined use of memantine hydrochloride with other NMDA antagonists (amantadine, ketamine, and dextromethorphan) has not been systematically evaluated and such use should be approached with caution. 12.1 Mechanism of Action Persistent activation of central nervous system N-methyl-D-aspartate (NMDA) receptors by the excitatory amino acid glutamate has been hypothesized to contribute to the symptomatology of Alzheimer’s disease.”",
+      "management": "Statement taken from the prescribing information. Ask the prescriber or pharmacist to review this combination; do not change any medicine on your own.",
+      "source_id": "dm-0e6977ef",
+      "verified_on": "2026-11-30",
+      "review_status": "draft_unreviewed"
     }
   ],
   "interaction_sources": [
@@ -1858,6 +2792,34 @@
       "publisher": "American Geriatrics Society",
       "url": "https://doi.org/10.1111/jgs.18372",
       "dataset_version": "2023"
+    },
+    {
+      "id": "dm-90fedc32",
+      "name": "NAMZARIC (memantine hydrochloride and donepezil hydrochloride) capsule prescribing information",
+      "publisher": "DailyMed (U.S. National Library of Medicine)",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=90fedc32-19e5-480c-afc6-f35a5cf4b9aa",
+      "dataset_version": "Label published May 06, 2026"
+    },
+    {
+      "id": "dm-07c12e14",
+      "name": "EXELON (rivastigmine) extended-release patch prescribing information",
+      "publisher": "DailyMed (U.S. National Library of Medicine)",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=07c12e14-bbd5-4ec8-84e4-fbe7b5ba10e0",
+      "dataset_version": "Label published Oct 06, 2025"
+    },
+    {
+      "id": "dm-10497273",
+      "name": "Galantamine tablets, film coated (Upsher-Smith) prescribing information",
+      "publisher": "DailyMed (U.S. National Library of Medicine)",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=10497273-d907-0514-e063-6294a90a1362",
+      "dataset_version": "Label published Jun 03, 2026"
+    },
+    {
+      "id": "dm-0e6977ef",
+      "name": "Memantine hydrochloride tablets (RemedyRepack) prescribing information",
+      "publisher": "DailyMed (U.S. National Library of Medicine)",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=0e6977ef-6a0a-4bd9-b500-6ceb15abbd5e",
+      "dataset_version": "Label published Nov 25, 2026"
     }
   ],
   "patient_medications": [],

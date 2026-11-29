@@ -343,6 +343,7 @@ export const en: typeof import("./ar").ar = {
     "moderate": "Moderate",
     "minor": "Minor",
     "none": "No known interaction",
+    "label": "Noted in the drug label (severity not graded)",
     "error": "The check could not be completed.",
     "selected": "{n} selected"
   },
