@@ -71,7 +71,6 @@ export function Landing() {
                 {t("landing.login")}
               </BtnLink>
             </div>
-            <p className="hero-note"><span className="dot" />{a ? "نسخة تجريبية ببيانات خيالية" : "Demo version with fictional data"}</p>
           </div>
           <div className="hero-art rise" style={{ "--i": 2 } as any}>
             <div className="phones" aria-hidden="true">
