@@ -104,7 +104,7 @@ export const en: typeof import("./ar").ar = {
     "fConfirm": "Confirm password",
     "fName": "Name",
     "codeTitle": "Enter the confirmation code",
-    "codeSent": "We sent a 6-digit code to your email. Enter it here to activate your account. Check spam if it does not arrive.",
+    "codeSent": "We sent an 8-digit code to your email. Enter it here to activate your account. Check spam if it does not arrive.",
     "fCode": "Confirmation code",
     "verify": "Confirm and open account",
     "resend": "Resend code",

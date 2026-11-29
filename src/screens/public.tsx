@@ -345,7 +345,7 @@ export function Register() {
     e.preventDefault();
     setErr("");
     setInfo("");
-    if (code.trim().length < 6) return setErr("auth.errCode");
+    if (code.trim().length < 8) return setErr("auth.errCode");
     setBusy(true);
     const res = await verifyCode(email, code);
     setBusy(false);
