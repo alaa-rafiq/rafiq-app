@@ -2,7 +2,7 @@ import { BrandIntro } from "./components/BrandIntro";
 import { HashRouter, Navigate, Route, Routes } from "react-router-dom";
 import { LangProvider } from "./i18n";
 import { AuthProvider, RequireRole } from "./auth";
-import { Landing, Login, Register, Role } from "./screens/public";
+import { Forgot, Landing, Login, Register, Role } from "./screens/public";
 import { Interactions, PatientHome, PatientInteractions, PatientMeds, PatientShell, PatientToday } from "./screens/patient";
 import { Profile, PatientCare, Settings } from "./screens/account";
 import { DrugDetail, Library } from "./screens/library";
@@ -27,6 +27,7 @@ export default function App() {
             <Route path="/role" element={<Role />} />
             <Route path="/login/:role" element={<Login />} />
             <Route path="/register/:role" element={<Register />} />
+            <Route path="/forgot/:role" element={<Forgot />} />
             <Route
               path="/patient"
               element={

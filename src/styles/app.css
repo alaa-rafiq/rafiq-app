@@ -2265,3 +2265,6 @@ body,
 
 .linklike { background: none; border: 0; padding: 6px 0; color: var(--primary); font: inherit; font-weight: 700; cursor: pointer; text-decoration: underline; }
 .auth-layout form .error, .auth-layout form .notice { margin-bottom: 14px; }
+
+.btn-danger{background:#b3261e;color:#fff;border-color:#b3261e}
+.btn-danger:hover{background:#8f1d17}

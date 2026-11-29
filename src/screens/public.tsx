@@ -102,12 +102,12 @@ export function Landing() {
         </section>
         <section className="preview-section" aria-labelledby="preview-title">
           <h2 id="preview-title">{a ? "جولة جوه رفيق" : "A look inside RAFIQ"}</h2>
-          <p className="muted">{a ? "صور فعلية من النسخة التجريبية، ببيانات خيالية." : "Screens from the demo, using fictional data."}</p>
+          <p className="muted">{a ? "صور من داخل التطبيق." : "Screens from inside the app."}</p>
           <div className="preview-grid">
             <figure><div className="phone-preview"><img src="/previews/today.webp" width="390" height="775" loading="lazy" alt={a ? "الشاشة الرئيسية الشخصية في رفيق" : "RAFIQ personal home screen"}/></div><figcaption><h3>{a ? "يومك واضح قدامك" : "Your day at a glance"}</h3><p>{a ? "الجرعات والتقدم اليومي في مكان واحد." : "Doses and daily progress in one place."}</p></figcaption></figure>
             <figure><div className="phone-preview"><img src="/previews/care.webp" width="390" height="775" loading="lazy" alt={a ? "لوحة متابعة مقدم الرعاية" : "Caregiver overview"}/></div><figcaption><h3>{a ? "متابعة من غير لخبطة" : "A clearer overview"}</h3><p>{a ? "ملخص لكل شخص، وسجل للجرعات اللي اتسجلت." : "A separate overview and dose history for each person."}</p></figcaption></figure>
           </div>
-          <p className="preview-note">{a ? "دي نسخة تجريبية. الإشعارات حاليًا على نفس الجهاز والتطبيق مفتوح، ومعلومات الأدوية لسه بانتظار مراجعة الصيدلي. لا تستخدمها لاتخاذ قرار علاجي." : "Demo version. Notifications work on the same device while the app is open. Medicine information awaits pharmacist review and must not guide treatment decisions."}</p>
+          <p className="preview-note">{a ? "الإشعارات حاليًا على نفس الجهاز طالما التطبيق مفتوح، ومعلومات الأدوية لسه بانتظار مراجعة الصيدلي. لا تستخدمها لاتخاذ قرار علاجي." : "Notifications work on the same device while the app is open. Medicine information awaits pharmacist review and must not guide treatment decisions."}</p>
         </section>
         <section className="inside-section" aria-labelledby="inside-title">
           <h2 id="inside-title">{a ? "إيه اللي جوه رفيق" : "What is inside RAFIQ"}</h2>
@@ -134,10 +134,10 @@ export function Landing() {
             <h2 id="trust-title">{a ? "الأمان والخصوصية" : "Safety and privacy"}</h2>
             <ul className="ticks-dark">
               {[
-                a ? "النسخة الحالية تجريبية وببيانات خيالية. لا تدخل بيانات مريض حقيقي." : "This is a demo with fictional data. Do not enter real patient data.",
+                a ? "كل حساب منفصل، وبياناتك بتتحفظ في حسابك بس. تقدر تمسح حسابك وبياناتك في أي وقت من الإعدادات." : "Every account is separate and your data is saved in your own account only. You can delete your account and data any time in Settings.",
                 a ? "معلومات الأدوية والتداخلات مسودة بانتظار مراجعة صيدلي أو طبيب، ومش بديل عن رأيهم." : "Medicine and interaction information is a draft awaiting pharmacist or doctor review. It does not replace their advice.",
                 a ? "أي حاجة مش مغطاة بتظهر \"غير مقيّمة\"، مش \"آمنة\"." : "Anything we do not cover is shown as \"unassessed\", never as safe.",
-                a ? "أنت اللي تحدد مين يشوف بياناتك." : "You decide who can see your data."
+                a ? "الحساب بيتفعّل بكود بيوصل لبريدك، ومحدش يقدر يفتح حسابك من غيره." : "Your account is activated with a code sent to your email, so nobody can open one in your name without it."
               ].map((x) => <li key={x}><Icon name="check" size={18} />{x}</li>)}
             </ul>
           </div>
@@ -146,16 +146,16 @@ export function Landing() {
           <h2 id="faq-title">{a ? "أسئلة شائعة" : "Common questions"}</h2>
           {[
             [a ? "هل رفيق بيدي نصايح علاجية؟" : "Does RAFIQ give medical advice?", a ? "لا. رفيق بينظم المواعيد ويعرض معلومات مسودة، والقرار العلاجي دايمًا للطبيب أو الصيدلي." : "No. RAFIQ organizes routines and shows draft information. Treatment decisions stay with the doctor or pharmacist."],
-            [a ? "هل التذكير بيوصل لمقدم الرعاية؟" : "Are reminders sent to the caregiver?", a ? "لسه. الإشعارات بتظهر على نفس الجهاز طالما التطبيق مفتوح. الإرسال لهاتف مقدم الرعاية والتنبيه والتطبيق مقفول محتاجين خادم إشعارات مش موجود في النسخة التجريبية." : "Not yet. Notifications appear on the same device while the app is open. Sending to a caregiver's phone, or alerting when the app is closed, needs a push server the demo does not have."],
+            [a ? "هل التذكير بيوصل لمقدم الرعاية؟" : "Are reminders sent to the caregiver?", a ? "لسه. الإشعارات بتظهر على نفس الجهاز طالما التطبيق مفتوح. الإرسال لهاتف مقدم الرعاية والتنبيه والتطبيق مقفول محتاجين خادم إشعارات لسه مش موجود." : "Not yet. Notifications appear on the same device while the app is open. Sending to a caregiver's phone, or alerting when the app is closed, needs a push server that is not built yet."],
             [a ? "الأدوية دي مصرية؟" : "Are these medicines sold in Egypt?", a ? "المكتبة مبنية على أسماء تجارية متداولة في مصر، ولسه محتاجة مراجعة صيدلي." : "The library is built on brand names sold in Egypt and still needs pharmacist review."],
-            [a ? "أقدر أستخدمه بدل ما أسجل؟" : "Can I try it without signing up?", a ? "أيوه. النسخة التجريبية بتفتح من غير تسجيل ببيانات خيالية." : "Yes. The demo opens without sign-up and uses fictional data."]
+            [a ? "محتاج حساب؟" : "Do I need an account?", a ? "أيوه. بتسجل ببريدك وبتختار إنك لنفسك أو مقدم رعاية، وبيوصلك كود تفعيل. كل حساب بيحفظ بياناته لوحده." : "Yes. You sign up with your email, choose for yourself or caregiver, and get an activation code. Each account keeps its own data."]
           ].map(([q, ans]) => (
             <details className="faq" key={q}><summary>{q}</summary><p>{ans}</p></details>
           ))}
         </section>
         <section className="cta-band">
           <h2>{a ? "ابدأ يوم أهدى النهاردة" : "Start a calmer day today"}</h2>
-          <p>{a ? "جرّب النسخة التجريبية ببيانات خيالية، من غير تسجيل." : "Try the demo with fictional data. No sign-up."}</p>
+          <p>{a ? "اعمل حسابك في دقيقة. هيوصلك كود تفعيل على بريدك." : "Create your account in a minute. An activation code will reach your email."}</p>
           <BtnLink to="/role" size="lg">{t("landing.start")} <Icon name="arrow" size={22} /></BtnLink>
         </section>
       </main>
@@ -192,7 +192,8 @@ export function Role() {
                 <p>{t(`role.${role}Desc`)}</p>
               </div>
               <div className="actions">
-                <BtnLink to={`/login/${role}`}>{t("auth.enterDemo")}</BtnLink>
+                <BtnLink to={`/register/${role}`}>{t("auth.submitRegister")}</BtnLink>
+                <BtnLink to={`/login/${role}`} variant="ghost">{t("auth.submitLogin")}</BtnLink>
               </div>
             </Card>
           ))}
@@ -299,8 +300,84 @@ export function Login() {
         </Btn>
       </form>
       <div className="auth-links">
+        <Link to={`/forgot/${role}`}>{t("auth.forgot")}</Link>
         <Link to={`/register/${role}`}>{t("auth.noAccount")}</Link>
         <Link to="/role">{t("auth.switchRole")}</Link>
+      </div>
+    </AuthLayout>
+  );
+}
+
+export function Forgot() {
+  const role = validRole(useParams().role);
+  const { t } = useLang();
+  const { sendReset, resetPassword, userId, role: actual, ready } = useAuth();
+  const nav = useNavigate();
+  const [busy, setBusy] = useState(false);
+  const [email, setEmail] = useState("");
+  const [code, setCode] = useState("");
+  const [password, setPassword] = useState("");
+  const [step, setStep] = useState<"email" | "code">("email");
+  const [err, setErr] = useState("");
+
+  useEffect(() => {
+    if (ready && userId && actual) nav(`/${actual}`, { replace: true });
+  }, [userId, actual, ready, nav]);
+
+  if (!role) return <Navigate to="/role" replace />;
+
+  const send = async (e: FormEvent) => {
+    e.preventDefault();
+    setErr("");
+    if (!EMAIL_RE.test(email.trim())) return setErr("auth.errEmail");
+    setBusy(true);
+    const res = await sendReset(email);
+    setBusy(false);
+    if (res.error) return setErr(errKey(res.error));
+    setStep("code");
+  };
+
+  const save = async (e: FormEvent) => {
+    e.preventDefault();
+    setErr("");
+    if (code.trim().length < 8) return setErr("auth.errCode");
+    if (password.length < 8) return setErr("auth.errPasswordShort");
+    setBusy(true);
+    const res = await resetPassword(email, code, password);
+    setBusy(false);
+    if (res.error) setErr(res.error.toLowerCase().includes("password") ? "auth.errPasswordShort" : "auth.errCode");
+  };
+
+  if (step === "code")
+    return (
+      <AuthLayout role={role} title={t("auth.resetTitle")} sub={t("auth.resetSub")}>
+        <form onSubmit={save} noValidate>
+          {err && <p className="error" role="alert">{t(err as any)}</p>}
+          <Field id="code" type="text" label={t("auth.fCode")} icon="lock" inputMode="numeric" autoComplete="one-time-code" maxLength={8} value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))} />
+          <Field id="password" type="password" label={t("auth.fNewPassword")} hint={t("auth.passwordHint")} icon="lock" autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} />
+          <Btn size="lg" block disabled={busy} type="submit">
+            <Icon name="arrow" size={22} />
+            {t("auth.saveReset")}
+          </Btn>
+        </form>
+        <div className="auth-links">
+          <Link to={`/login/${role}`}>{t("auth.backToLogin")}</Link>
+        </div>
+      </AuthLayout>
+    );
+
+  return (
+    <AuthLayout role={role} title={t("auth.forgotTitle")} sub={t("auth.forgotSub")}>
+      <form onSubmit={send} noValidate>
+        {err && <p className="error" role="alert">{t(err as any)}</p>}
+        <Field id="email" type="email" label={t("auth.fEmail")} icon="mail" autoComplete="email" inputMode="email" value={email} onChange={(e) => setEmail(e.target.value)} />
+        <Btn size="lg" block disabled={busy} type="submit">
+          <Icon name="arrow" size={22} />
+          {t("auth.sendReset")}
+        </Btn>
+      </form>
+      <div className="auth-links">
+        <Link to={`/login/${role}`}>{t("auth.backToLogin")}</Link>
       </div>
     </AuthLayout>
   );

@@ -22,6 +22,9 @@ interface AuthCtx {
   signUp: (role: Role, email: string, password: string, name: string) => Promise<{ error: string | null; needsCode: boolean }>;
   verifyCode: (email: string, code: string) => Promise<{ error: string | null }>;
   resendCode: (email: string) => Promise<{ error: string | null }>;
+  sendReset: (email: string) => Promise<{ error: string | null }>;
+  resetPassword: (email: string, code: string, password: string) => Promise<{ error: string | null }>;
+  deleteAccount: () => Promise<{ error: string | null }>;
   signOut: () => Promise<void>;
   updatePrefs: (p: Partial<Prefs>) => Promise<void>;
   refreshProfile: () => Promise<void>;
@@ -110,6 +113,22 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       resendCode: async (email) => {
         const { error } = await db.auth.resend({ type: "signup", email: email.trim() });
         return { error: error ? error.message : null };
+      },
+      sendReset: async (email) => {
+        const { error } = await db.auth.resetPasswordForEmail(email.trim());
+        return { error: error ? error.message : null };
+      },
+      resetPassword: async (email, code, password) => {
+        const v = await db.auth.verifyOtp({ email: email.trim(), token: code.trim(), type: "recovery" });
+        if (v.error) return { error: v.error.message };
+        const u = await db.auth.updateUser({ password });
+        return { error: u.error ? u.error.message : null };
+      },
+      deleteAccount: async () => {
+        const { error } = await db.rpc("delete_my_account");
+        if (error) return { error: error.message };
+        await db.auth.signOut();
+        return { error: null };
       },
       signOut: async () => {
         await db.auth.signOut();

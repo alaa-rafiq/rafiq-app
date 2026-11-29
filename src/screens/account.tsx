@@ -317,8 +317,11 @@ function NotifyCard() {
 
 export function Settings() {
   const { t, lang, setLang } = useLang();
-  const { prefs, updatePrefs, signOut, profile } = useAuth();
+  const { prefs, updatePrefs, signOut, profile, deleteAccount } = useAuth();
   const nav = useNavigate();
+  const [askDelete, setAskDelete] = useState(false);
+  const [delBusy, setDelBusy] = useState(false);
+  const [delErr, setDelErr] = useState(false);
   const seg = (on: boolean) => `seg-btn ${on ? "on" : ""}`;
 
   return (
@@ -387,6 +390,28 @@ export function Settings() {
         <Icon name="logout" size={22} />
         {t("common.signOut")}
       </Btn>
+      <Card className="rise">
+        <h2>{t("auth.deleteTitle")}</h2>
+        <p className="muted">{t("auth.deleteDesc")}</p>
+        {delErr && <p className="error" role="alert">{t("common.error")}</p>}
+        {!askDelete ? (
+          <Btn variant="ghost" onClick={() => setAskDelete(true)}>{t("auth.deleteBtn")}</Btn>
+        ) : (
+          <>
+            <p><strong>{t("auth.deleteConfirm")}</strong></p>
+            <div className="seg">
+              <Btn variant="danger" disabled={delBusy} onClick={async () => {
+                setDelBusy(true);
+                const r = await deleteAccount();
+                setDelBusy(false);
+                if (r.error) setDelErr(true);
+                else nav("/");
+              }}>{t("auth.deleteYes")}</Btn>
+              <Btn variant="ghost" onClick={() => setAskDelete(false)}>{t("auth.deleteNo")}</Btn>
+            </div>
+          </>
+        )}
+      </Card>
     </>
   );
 }
