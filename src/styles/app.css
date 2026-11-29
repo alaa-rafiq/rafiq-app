@@ -2180,3 +2180,13 @@ body,
 .pkg-placeholder .pack-art {
   margin-bottom: 10px;
 }
+.pkg-placeholder.has-photo {
+  border: none;
+  background: #fff;
+  min-height: 0;
+}
+.pkg-placeholder.has-photo .pack-art {
+  width: min(100%, 280px);
+  height: auto;
+  border-radius: var(--radius-lg);
+}
