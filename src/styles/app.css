@@ -58,7 +58,7 @@
   --space-3: 24px;
   --space-4: 40px;
   --space-5: 64px;
-  --font-size-base: 1.25rem;
+  --font-size-base: 1.0625rem;
   --tap-min: 56px;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --dur: 0.28s;
@@ -80,7 +80,7 @@ html[lang="en"] {
   font-family: var(--font-en);
 }
 html[data-text="xl"] {
-  --font-size-base: 1.5rem;
+  --font-size-base: 1.25rem;
 }
 html[data-contrast="high"] {
   --ink: #000;
@@ -134,10 +134,10 @@ h3 {
   color: var(--teal-dark);
 }
 h1 {
-  font-size: clamp(1.9rem, 4.6vw, 2.6rem);
+  font-size: clamp(1.6rem, 4.2vw, 2.2rem);
 }
 h2 {
-  font-size: 1.3rem;
+  font-size: 1.15rem;
   display: flex;
   align-items: center;
   gap: 10px;
