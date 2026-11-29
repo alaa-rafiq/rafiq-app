@@ -146,10 +146,7 @@ export function Role() {
                 <p>{t(`role.${role}Desc`)}</p>
               </div>
               <div className="actions">
-                <BtnLink to={`/login/${role}`}>{t("auth.submitLogin")}</BtnLink>
-                <BtnLink to={`/register/${role}`} variant="ghost">
-                  {t("auth.submitRegister")}
-                </BtnLink>
+                <BtnLink to={`/login/${role}`}>{t("auth.enterDemo")}</BtnLink>
               </div>
             </Card>
           ))}
@@ -209,9 +206,6 @@ export function Login() {
   const { t } = useLang();
   const { signIn, userId } = useAuth();
   const nav = useNavigate();
-  const [email, setEmail] = useState("");
-  const [pw, setPw] = useState("");
-  const [err, setErr] = useState("");
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
@@ -220,32 +214,26 @@ export function Login() {
 
   if (!role) return <Navigate to="/role" replace />;
 
-  const submit = async (e: FormEvent) => {
-    e.preventDefault();
-    setErr("");
-    if (!email || !pw) return setErr("auth.errRequired");
+  const enter = async () => {
     setBusy(true);
-    await signIn(email.trim(), pw, role);
+    // Demo build: synthetic accounts only. No credentials are collected,
+    // stored, or sent anywhere; signIn selects a fictional demo profile.
+    await signIn("demo@rafiq.app", "demo", role);
     setBusy(false);
     nav(`/${role}`);
   };
 
   return (
     <AuthLayout role={role} title={t(role === "patient" ? "auth.loginPatient" : "auth.loginCaregiver")} sub={t("auth.loginSub")}>
-      <form onSubmit={submit} noValidate>
-        <Field id="email" type="email" icon="mail" autoComplete="email" label={t("common.email")} value={email} onChange={(e) => setEmail(e.target.value)} dir="ltr" />
-        <Field id="pw" type="password" icon="lock" autoComplete="current-password" label={t("common.password")} value={pw} onChange={(e) => setPw(e.target.value)} dir="ltr" />
-        {err && (
-          <p className="error" role="alert">
-            {t(err)}
-          </p>
-        )}
-        <Btn type="submit" size="lg" block disabled={busy}>
-          {t("auth.submitLogin")}
-        </Btn>
-      </form>
+      <p className="notice">
+        <Icon name="info" size={20} />
+        {t("auth.demoNotice")}
+      </p>
+      <Btn size="lg" block disabled={busy} onClick={enter}>
+        <Icon name="arrow" size={22} />
+        {t("auth.enterDemo")}
+      </Btn>
       <div className="auth-links">
-        <Link to={`/register/${role}`}>{t("auth.noAccount")}</Link>
         <Link to="/role">{t("auth.switchRole")}</Link>
       </div>
     </AuthLayout>
@@ -257,20 +245,14 @@ export function Register() {
   const { t } = useLang();
   const { signUp } = useAuth();
   const nav = useNavigate();
-  const [form, setForm] = useState({ name: "", email: "", pw: "", pw2: "" });
-  const [err, setErr] = useState("");
   const [busy, setBusy] = useState(false);
 
   if (!role) return <Navigate to="/role" replace />;
-  const set = (k: keyof typeof form) => (e: any) => setForm({ ...form, [k]: e.target.value });
 
-  const submit = async (e: FormEvent) => {
-    e.preventDefault();
-    setErr("");
-    if (!form.name.trim() || !form.email) return setErr("auth.errRequired");
-    if (form.pw.length < 8) return setErr("auth.errPasswordShort");
-    if (form.pw !== form.pw2) return setErr("auth.errMismatch");
+  const enter = async () => {
     setBusy(true);
+    // Demo build: synthetic accounts only. No personal data is collected
+    // or stored; signUp selects a fictional demo profile for the role.
     await signUp(role);
     setBusy(false);
     nav(`/${role}`);
@@ -278,22 +260,15 @@ export function Register() {
 
   return (
     <AuthLayout role={role} title={t(role === "patient" ? "auth.registerPatient" : "auth.registerCaregiver")} sub={t("auth.registerSub")}>
-      <form onSubmit={submit} noValidate>
-        <Field id="name" icon="user" autoComplete="name" label={t("common.fullName")} value={form.name} onChange={set("name")} />
-        <Field id="email" type="email" icon="mail" autoComplete="email" label={t("common.email")} value={form.email} onChange={set("email")} dir="ltr" />
-        <Field id="pw" type="password" icon="lock" autoComplete="new-password" label={t("common.password")} hint={t("auth.passwordHint")} value={form.pw} onChange={set("pw")} dir="ltr" />
-        <Field id="pw2" type="password" icon="lock" autoComplete="new-password" label={t("common.confirmPassword")} value={form.pw2} onChange={set("pw2")} dir="ltr" />
-        {err && (
-          <p className="error" role="alert">
-            {t(err)}
-          </p>
-        )}
-        <Btn type="submit" size="lg" block disabled={busy}>
-          {t("auth.submitRegister")}
-        </Btn>
-      </form>
+      <p className="notice">
+        <Icon name="info" size={20} />
+        {t("auth.demoNotice")}
+      </p>
+      <Btn size="lg" block disabled={busy} onClick={enter}>
+        <Icon name="arrow" size={22} />
+        {t("auth.enterDemo")}
+      </Btn>
       <div className="auth-links">
-        <Link to={`/login/${role}`}>{t("auth.hasAccount")}</Link>
         <Link to="/role">{t("auth.switchRole")}</Link>
       </div>
     </AuthLayout>

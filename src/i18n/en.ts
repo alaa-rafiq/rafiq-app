@@ -96,7 +96,9 @@ export const en: typeof import("./ar").ar = {
     "p3": "Arabic and English, switch instantly",
     "forPatient": "Personal account",
     "forCaregiver": "Caregiver account",
-    "passwordHint": "at least 8 characters"
+    "passwordHint": "at least 8 characters",
+    "demoNotice": "Preview demo only: all data shown is fictional, and no real accounts are created or personal data stored.",
+    "enterDemo": "Enter the demo"
   },
   "patient": {
     "hello": "Hello",
@@ -272,9 +274,14 @@ export const en: typeof import("./ar").ar = {
     "intro": "Choose two or more medications to see any interaction information from a verified source.",
     "pickTwo": "Choose at least two medications.",
     "check": "Check",
-    "verified": "Verified information",
+    "verified": "Information from an official source",
     "unavailable": "No verified information available",
     "unavailableNote": "Missing information does NOT mean the combination is safe. Ask a pharmacist or doctor.",
+    "unassessed": "Unassessed",
+    "unassessedNote": "This combination has not been assessed in our dataset yet. Missing information does NOT mean the combination is safe, ask a pharmacist or doctor.",
+    "draftBanner": "Reference draft: this information has not been reviewed by a pharmacist yet and must not guide any treatment decision.",
+    "draftBadge": "Draft pending pharmacist review",
+    "managementHidden": "Treatment recommendations will appear here only after pharmacist sign-off. Ask a pharmacist or doctor.",
     "noDb": "No approved interaction database is connected yet, so no pair has verified results.",
     "severity": "Severity",
     "management": "Recommendation",

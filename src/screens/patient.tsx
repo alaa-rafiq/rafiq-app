@@ -725,6 +725,10 @@ export function Interactions({ patientId }: { patientId?: string }) {
   return (
     <>
       <PageHead title={t("ix.title")} sub={t("ix.intro")} icon="activity" />
+      <p className="notice">
+        <Icon name="info" size={20} />
+        {t("ix.draftBanner")}
+      </p>
       {patientId && (
         <p className="notice">
           <Icon name="info" size={20} />
@@ -781,24 +785,32 @@ export function Interactions({ patientId }: { patientId?: string }) {
               <bdi>{nameOf(pair.a)}</bdi> <Icon name="plus" size={18} /> <bdi>{nameOf(pair.b)}</bdi>
             </h2>
             <Badge tone={pair.status === "verified" ? "ok" : "info"} icon={pair.status === "verified" ? "check" : "info"}>
-              {t(pair.status === "verified" ? "ix.verified" : "ix.unavailable")}
+              {t(pair.status === "verified" ? "ix.verified" : "ix.unassessed")}
             </Badge>
             {pair.status === "unavailable" ? (
-              <p className="muted gap">{t("ix.unavailableNote")}</p>
+              <p className="muted gap">{t("ix.unassessedNote")}</p>
             ) : (
               pair.rows.map((row: any) => (
                 <div className="gap" key={row.source_id}>
                   <p>
-                    <strong>{t("ix.severity")}:</strong> {t(`ix.${row.severity}`)}
+                    <strong>{t("ix.severity")}:</strong> {t(`ix.${row.severity}`)}{" "}
+                    <Badge tone="yellow" icon="clock">
+                      {t("ix.draftBadge")}
+                    </Badge>
                   </p>
                   <p>
                     <bdi>{row.description}</bdi>
                   </p>
-                  {row.management && (
-                    <p>
-                      <strong>{t("ix.management")}:</strong> <bdi>{row.management}</bdi>
-                    </p>
-                  )}
+                  {row.management &&
+                    (role === "caregiver" ? (
+                      <p>
+                        <strong>{t("ix.management")}:</strong> <bdi>{row.management}</bdi>
+                      </p>
+                    ) : (
+                      <p className="muted">
+                        <Icon name="info" size={18} /> {t("ix.managementHidden")}
+                      </p>
+                    ))}
                   <p className="muted">
                     {t("ix.source")}: <bdi>{sourceOf(row.source_id)?.name ?? row.source_id}</bdi>
                     {sourceOf(row.source_id)?.dataset_version ? ` (${sourceOf(row.source_id)?.dataset_version})` : ""} · {t("ix.verifiedOn")}{" "}
