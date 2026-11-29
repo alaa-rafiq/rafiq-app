@@ -289,13 +289,6 @@ function PatientDetailPanel({ link, view, reload }: { link: any; view: any; relo
                 </>
               )}
             </Card>
-            <Card>
-              <h2>
-                <Icon name="shield" size={22} />
-                {t("caregiver.yourPerms")}
-              </h2>
-              <PermBadges permissions={link.permissions} />
-            </Card>
           </div>
         </div>
       ) : (
@@ -399,11 +392,44 @@ export function CaregiverHome() {
       {links.loading && !links.data ? (
         <Skel h={220} />
       ) : active.length === 0 ? (
-        <Card className="rise">
-          <Empty icon="users" title={t("caregiver.patientsEmpty")} text={t("caregiver.addD")} />
+        <Card className="rise guide">
+          <h2>
+            <Icon name="users" size={24} />
+            {t("caregiver.guideTitle")}
+          </h2>
+          <ol className="guide-steps">
+            <li className="on">{t("caregiver.guideStep1")}</li>
+            <li>{t("caregiver.guideStep2")}</li>
+          </ol>
+          <form onSubmit={createPatient}>
+            <Field id="gname" icon="user" label={t("caregiver.patientName")} value={name} onChange={(e) => setName(e.target.value)} />
+            {msg && (
+              <p className={msg === "common.error" ? "error" : "notice"} role="status">
+                {t(msg)}
+              </p>
+            )}
+            <Btn type="submit" size="lg" block disabled={busy || !name.trim()}>
+              <Icon name="plus" size={22} />
+              {t("caregiver.guideAdd")}
+            </Btn>
+          </form>
         </Card>
       ) : (
         <>
+          {totals.expected === 0 && totals.total === 0 && selected && (
+            <Card className="rise guide">
+              <h2>
+                <Icon name="pill" size={24} />
+                {t("caregiver.guideMedsTitle")}
+              </h2>
+              <p className="muted">{t("caregiver.guideMedsText")}</p>
+              <Link className="btn btn-primary btn-lg btn-block" to={`/caregiver/patients/${selected.patient_profile_id}/meds`}>
+                <Icon name="plus" size={22} />
+                {t("caregiver.guideMedsBtn")}
+              </Link>
+            </Card>
+          )}
+          {(totals.expected > 0 || totals.total > 0) && (
           <div className="stats">
             {stats.map(([icon, num, label, tone], i) => (
               <Card className="stat rise" style={{ "--i": i } as any} key={label}>
@@ -417,10 +443,13 @@ export function CaregiverHome() {
               </Card>
             ))}
           </div>
+          )}
+          {active.length > 1 && (
           <div className="section-title">
             <h2>{t("caregiver.selectPatient")}</h2>
           </div>
-          <div className="pt-cards">
+          )}
+          <div className="pt-cards" hidden={active.length < 2}>
             {active.map((link: any) => (
               <PatientCard
                 key={link.relationship_id}
@@ -438,9 +467,9 @@ export function CaregiverHome() {
           )}
         </>
       )}
-      <div className="section-title">
-        <h2>{t("caregiver.addSection")}</h2>
-      </div>
+      {active.length > 0 && (
+      <details className="more gap">
+        <summary>{t("caregiver.addAnother")}</summary>
       <div className="detail">
         <Card className="rise">
           <h2>
@@ -463,6 +492,8 @@ export function CaregiverHome() {
           </form>
         </Card>
       </div>
+      </details>
+      )}
     </>
   );
 }

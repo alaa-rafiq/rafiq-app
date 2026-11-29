@@ -192,9 +192,11 @@ export function Role() {
                 <p>{t(`role.${role}Desc`)}</p>
               </div>
               <div className="actions">
-                <BtnLink to={`/register/${role}`}>{t("auth.submitRegister")}</BtnLink>
-                <BtnLink to={`/login/${role}`} variant="ghost">{t("auth.submitLogin")}</BtnLink>
+                <BtnLink to={`/register/${role}`} size="lg" block>{t("role.start")}</BtnLink>
               </div>
+              <p className="role-login">
+                {t("role.haveAccount")} <Link to={`/login/${role}`}>{t("auth.submitLogin")}</Link>
+              </p>
             </Card>
           ))}
         </div>
@@ -392,7 +394,6 @@ export function Register() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [confirm, setConfirm] = useState("");
   const [code, setCode] = useState("");
   const [step, setStep] = useState<"form" | "code">("form");
   const [err, setErr] = useState("");
@@ -410,7 +411,6 @@ export function Register() {
     if (!name.trim()) return setErr("auth.errName");
     if (!EMAIL_RE.test(email.trim())) return setErr("auth.errEmail");
     if (password.length < 8) return setErr("auth.errPasswordShort");
-    if (password !== confirm) return setErr("auth.errMismatch");
     setBusy(true);
     const res = await signUp(role, email, password, name);
     setBusy(false);
@@ -439,7 +439,7 @@ export function Register() {
 
   if (step === "code")
     return (
-      <AuthLayout role={role} title={t("auth.codeTitle")} sub={t("auth.codeSent")}>
+      <AuthLayout role={role} title={t("auth.codeTitle")} sub={t("auth.codeSentTo", { email: "\u2066" + email.trim() + "\u2069" })}>
         <form onSubmit={verify} noValidate>
           {err && <p className="error" role="alert">{t(err as any)}</p>}
           {info && <p className="notice">{t(info as any)}</p>}
@@ -451,6 +451,7 @@ export function Register() {
         </form>
         <div className="auth-links">
           <button type="button" className="linklike" onClick={resend}>{t("auth.resend")}</button>
+          <button type="button" className="linklike" onClick={() => { setStep("form"); setCode(""); setErr(""); setInfo(""); }}>{t("auth.wrongEmail")}</button>
         </div>
       </AuthLayout>
     );
@@ -462,7 +463,6 @@ export function Register() {
         <Field id="name" type="text" label={t("auth.fName")} icon="user" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} />
         <Field id="email" type="email" label={t("auth.fEmail")} icon="mail" autoComplete="email" inputMode="email" value={email} onChange={(e) => setEmail(e.target.value)} />
         <Field id="password" type="password" label={t("auth.fPassword")} hint={t("auth.passwordHint")} icon="lock" autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} />
-        <Field id="confirm" type="password" label={t("auth.fConfirm")} icon="lock" autoComplete="new-password" value={confirm} onChange={(e) => setConfirm(e.target.value)} />
         <Btn size="lg" block disabled={busy} type="submit">
           <Icon name="arrow" size={22} />
           {t("auth.submitRegister")}

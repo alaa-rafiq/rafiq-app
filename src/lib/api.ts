@@ -35,6 +35,8 @@ export async function getDrug(id: string) {
   return { drug: drug.data, brands: brands.data, forms: forms.data, facts: facts.data, sources: sources.data };
 }
 
+const plainName = (id: string) => (String(id).startsWith("custom:") ? String(id).slice(7) : id);
+
 async function drugNames(ids: string[]) {
   const uniq = Array.from(new Set(ids.filter(Boolean)));
   if (!uniq.length) return {} as Record<string, string>;
@@ -59,7 +61,7 @@ export async function getPatientMeds(patientId: string, includeInactive = false)
   const forms = fIds.length ? (await db.from("drug_formulations").select("id, dosage_form, strength").in("id", fIds)).data ?? [] : [];
   return rows.map((m) => ({
     ...m,
-    drugs: { generic_name: names[m.drug_id] ?? m.drug_id },
+    drugs: { generic_name: names[m.drug_id] ?? plainName(m.drug_id) },
     drug_formulations: forms.find((f: any) => f.id === m.formulation_id) ?? null,
     medication_schedules: [...(m.medication_schedules ?? [])].sort((x: any, y: any) => String(x.time_of_day).localeCompare(String(y.time_of_day))),
   }));
@@ -86,7 +88,7 @@ async function withDrugNames(rows: any[]) {
   const medIds = Array.from(new Set(rows.map((l) => l.patient_medication_id)));
   const medRows = medIds.length ? (await db.from("patient_medications").select("id, drug_id").in("id", medIds)).data ?? [] : [];
   const names = await drugNames(medRows.map((m: any) => m.drug_id));
-  const nameOfMed: Record<string, string> = Object.fromEntries(medRows.map((m: any) => [m.id, names[m.drug_id] ?? m.drug_id]));
+  const nameOfMed: Record<string, string> = Object.fromEntries(medRows.map((m: any) => [m.id, names[m.drug_id] ?? plainName(m.drug_id)]));
   return rows.map((l) => ({ ...l, patient_medications: { drugs: { generic_name: nameOfMed[l.patient_medication_id] ?? "" } } }));
 }
 

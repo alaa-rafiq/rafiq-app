@@ -351,11 +351,15 @@ export function PatientMeds() {
 }
 
 const ALL_DAYS = [0, 1, 2, 3, 4, 5, 6];
+const CUSTOM = "custom:";
+const medLabel = (m: any) => (m.drugs?.generic_name as string) ?? (String(m.drug_id).startsWith(CUSTOM) ? String(m.drug_id).slice(CUSTOM.length) : m.drug_id);
+const isCustom = (id: string) => String(id).startsWith(CUSTOM);
 
 function MedForm({ patientId, med, onDone }: { patientId: string; med?: any; onDone: () => void }) {
   const { t } = useLang();
   const library = useAsync(() => searchDrugs(""), []);
   const [drugId, setDrugId] = useState(med?.drug_id ?? "");
+  const [typed, setTyped] = useState<string>(med ? medLabel(med) : "");
   const [formulationId, setFormulationId] = useState(med?.formulation_id ?? "");
   const [forms, setForms] = useState<any[]>([]);
   const [dose, setDose] = useState(med?.prescribed_dose ?? "");
@@ -363,7 +367,7 @@ function MedForm({ patientId, med, onDone }: { patientId: string; med?: any; onD
   const [prescriber, setPrescriber] = useState(med?.prescriber ?? "");
   const [startDate, setStartDate] = useState(med?.start_date ?? "");
   const [endDate, setEndDate] = useState(med?.end_date ?? "");
-  const [times, setTimes] = useState<string[]>((med?.medication_schedules ?? []).map((s: any) => s.time_of_day.slice(0, 5)));
+  const [times, setTimes] = useState<string[]>(med ? (med.medication_schedules ?? []).map((s: any) => s.time_of_day.slice(0, 5)) : ["08:00"]);
   const [days, setDays] = useState<number[]>(med?.medication_schedules?.[0]?.days_of_week ?? ALL_DAYS);
   const [supply, setSupply] = useState<string>(med?.supply_count != null ? String(med.supply_count) : "");
   const [unitsPerDose, setUnitsPerDose] = useState<string>(String(med?.units_per_dose ?? 1));
@@ -375,6 +379,25 @@ function MedForm({ patientId, med, onDone }: { patientId: string; med?: any; onD
       db.from("drug_formulations").select("id, dosage_form, strength").eq("drug_id", drugId).then(({ data }: any) => setForms(data ?? []));
   });
 
+  const matchLib = (txt: string) => {
+    const q = txt.trim().toLowerCase();
+    if (!q || !library.data) return null;
+    const d = library.data.drugs.find(
+      (x: any) => x.generic_name.toLowerCase() === q || (library.data.brands[x.id] ?? []).some((b: string) => b.toLowerCase() === q),
+    );
+    return d ?? null;
+  };
+  const onType = (txt: string) => {
+    setTyped(txt);
+    const d = matchLib(txt);
+    if (d) {
+      if (d.id !== drugId) pickDrug(d.id);
+    } else {
+      setDrugId("");
+      setFormulationId("");
+      setForms([]);
+    }
+  };
   const pickDrug = (id: string) => {
     setDrugId(id);
     setFormulationId("");
@@ -386,7 +409,7 @@ function MedForm({ patientId, med, onDone }: { patientId: string; med?: any; onD
     e.preventDefault();
     setErr("");
     const uniqueTimes = Array.from(new Set(times.filter(Boolean)));
-    if (!drugId || !dose.trim()) return setErr("auth.errRequired");
+    if ((!drugId && !typed.trim()) || !dose.trim()) return setErr("meds.needName");
     if (uniqueTimes.length === 0) return setErr("meds.needTime");
     setBusy(true);
     try {
@@ -407,7 +430,7 @@ function MedForm({ patientId, med, onDone }: { patientId: string; med?: any; onD
         const res = await db.from("patient_medications").update(payload).eq("id", med.id);
         if (res.error) throw res.error;
       } else {
-        const res = await db.from("patient_medications").insert({ ...payload, drug_id: drugId, patient_profile_id: patientId }).select("id").single();
+        const res = await db.from("patient_medications").insert({ ...payload, drug_id: drugId || CUSTOM + typed.trim().slice(0, 80), patient_profile_id: patientId }).select("id").single();
         if (res.error) throw res.error;
         medId = res.data.id;
       }
@@ -445,16 +468,43 @@ function MedForm({ patientId, med, onDone }: { patientId: string; med?: any; onD
       </p>
       <form onSubmit={submit} noValidate>
         <div className="field">
-          <label htmlFor="drug">{t("meds.drug")}</label>
-          <select id="drug" value={drugId} onChange={(e) => pickDrug(e.target.value)} dir="ltr" disabled={!!med}>
-            <option value="">{t("meds.choose")}</option>
-            {library.data?.drugs.map((d: any) => (
-              <option key={d.id} value={d.id}>
-                {d.generic_name}
-              </option>
+          <label htmlFor="drug">
+            {t("meds.nameLabel")} <span className="hint">({t("meds.nameHint")})</span>
+          </label>
+          <input id="drug" list="drug-list" value={typed} onChange={(e) => onType(e.target.value)} disabled={!!med} autoComplete="off" />
+          <datalist id="drug-list">
+            {library.data?.drugs.flatMap((d: any) => [d.generic_name, ...(library.data.brands[d.id] ?? [])]).map((n: string, i: number) => (
+              <option key={i} value={n} />
             ))}
-          </select>
+          </datalist>
+          {typed.trim() && !med && (
+            <p className="hint" style={{ margin: "6px 0 0" }}>
+              {drugId ? t("meds.matched", { name: library.data?.drugs.find((x: any) => x.id === drugId)?.generic_name ?? "" }) : t("meds.custom")}
+            </p>
+          )}
         </div>
+        <div className="field">
+          <label htmlFor="dose">
+            {t("meds.prescribedDose")} <span className="hint">({t("meds.doseHint")})</span>
+          </label>
+          <input id="dose" value={dose} onChange={(e) => setDose(e.target.value)} />
+        </div>
+        <fieldset className="field">
+          <legend>{t("meds.times")}</legend>
+          {times.map((time, i) => (
+            <div className="row" key={i}>
+              <input type="time" aria-label={t("meds.times")} value={time} onChange={(e) => setTimes(times.map((x, j) => (j === i ? e.target.value : x)))} dir="ltr" />
+              <Btn type="button" variant="ghost" size="sm" aria-label={t("meds.remove")} onClick={() => setTimes(times.filter((_, j) => j !== i))}>
+                <Icon name="x" size={20} />
+              </Btn>
+            </div>
+          ))}
+          <Btn type="button" variant="ghost" size="sm" onClick={() => setTimes([...times, "08:00"])}>
+            <Icon name="plus" size={20} /> {t("meds.addTime")}
+          </Btn>
+        </fieldset>
+        <details className="more">
+          <summary>{t("meds.more")}</summary>
         <div className="field">
           <label htmlFor="form">
             {t("meds.form")} <span className="hint">({t("common.optional")})</span>
@@ -468,12 +518,6 @@ function MedForm({ patientId, med, onDone }: { patientId: string; med?: any; onD
               </option>
             ))}
           </select>
-        </div>
-        <div className="field">
-          <label htmlFor="dose">
-            {t("meds.prescribedDose")} <span className="hint">({t("meds.doseHint")})</span>
-          </label>
-          <input id="dose" value={dose} onChange={(e) => setDose(e.target.value)} />
         </div>
         <div className="field">
           <label htmlFor="instr">
@@ -510,20 +554,6 @@ function MedForm({ patientId, med, onDone }: { patientId: string; med?: any; onD
           <input id="upd" type="number" inputMode="numeric" min="1" value={unitsPerDose} onChange={(e) => setUnitsPerDose(e.target.value)} dir="ltr" />
         </div>
         <fieldset className="field">
-          <legend>{t("meds.times")}</legend>
-          {times.map((time, i) => (
-            <div className="row" key={i}>
-              <input type="time" aria-label={t("meds.times")} value={time} onChange={(e) => setTimes(times.map((x, j) => (j === i ? e.target.value : x)))} dir="ltr" />
-              <Btn type="button" variant="ghost" size="sm" aria-label={t("meds.remove")} onClick={() => setTimes(times.filter((_, j) => j !== i))}>
-                <Icon name="x" size={20} />
-              </Btn>
-            </div>
-          ))}
-          <Btn type="button" variant="ghost" size="sm" onClick={() => setTimes([...times, "08:00"])}>
-            <Icon name="plus" size={20} /> {t("meds.addTime")}
-          </Btn>
-        </fieldset>
-        <fieldset className="field">
           <legend>{t("meds.days")}</legend>
           <div className="seg">
             {ALL_DAYS.map((d) => (
@@ -533,6 +563,7 @@ function MedForm({ patientId, med, onDone }: { patientId: string; med?: any; onD
             ))}
           </div>
         </fieldset>
+        </details>
         {err && (
           <p className="error" role="alert">
             {t(err)}
@@ -730,11 +761,11 @@ export function MedsManager({ patientId, canManage }: { patientId: string; canMa
                   );
                 })()}
                 {med.instructions && <p style={{ margin: 0 }}>{med.instructions}</p>}
-                <Link className="inline-link" to={`/${role}/library/${med.drug_id}`}>
+                {!isCustom(med.drug_id) && (<Link className="inline-link" to={`/${role}/library/${med.drug_id}`}>
                   <Icon name="book" size={18} />
                   {t("meds.about")}
                   <Icon name="chevron" size={16} />
-                </Link>
+                </Link>)}
                 {canManage && (
                   <div className="actions">
                     <Btn size="sm" variant="secondary" onClick={() => setEditing(med)}>
@@ -779,7 +810,7 @@ export function Interactions({ patientId }: { patientId?: string }) {
     if (patientId)
       import("../lib/api").then(({ getPatientMeds }) =>
         getPatientMeds(patientId)
-          .then((meds) => setSelected(Array.from(new Set(meds.map((m: any) => m.drug_id)))))
+          .then((meds) => setSelected(Array.from(new Set(meds.map((m: any) => m.drug_id).filter((x: string) => !isCustom(x))))))
           .catch(() => {}),
       );
   });

@@ -63,6 +63,8 @@ export const en: typeof import("./ar").ar = {
     "footerRights": "© 2026 RAFIQ. Early preview."
   },
   "role": {
+    "start": "Start",
+    "haveAccount": "Already have an account?",
     "title": "Who are you?",
     "sub": "Choose your account type to continue.",
     "patient": "For myself",
@@ -71,6 +73,8 @@ export const en: typeof import("./ar").ar = {
     "caregiverDesc": "I care for someone and want to support them."
   },
   "auth": {
+    "codeSentTo": "We sent an 8-digit code to {email}. Enter it here. If you cannot find it, check your spam folder.",
+    "wrongEmail": "Wrong email? Go back and fix it",
     "loginPatient": "Sign in",
     "loginCaregiver": "Caregiver sign in",
     "registerPatient": "New account",
@@ -150,6 +154,14 @@ export const en: typeof import("./ar").ar = {
     "libD": "Source-referenced reference information."
   },
   "caregiver": {
+    "guideTitle": "Just two steps to start",
+    "guideStep1": "1. Type the name of the person you care for",
+    "guideStep2": "2. Add their medicine and times",
+    "guideAdd": "Add this person",
+    "guideMedsTitle": "Next: add the first medicine",
+    "guideMedsText": "Type the medicine name, the dose and the times, and we will remind you.",
+    "guideMedsBtn": "Add a medicine",
+    "addAnother": "Add another person",
     "hello": "Hello",
     "overview": "Overview",
     "patientsT": "Patients",
@@ -251,6 +263,12 @@ export const en: typeof import("./ar").ar = {
     "count": "{n} drugs"
   },
   "meds": {
+    "nameLabel": "Medicine name",
+    "nameHint": "type it as it appears on the box",
+    "matched": "Found in the Rafiq library: {name}",
+    "custom": "Not in the library. It will be saved under the name you typed, with interactions unassessed.",
+    "more": "More details (optional)",
+    "needName": "Enter the medicine name and the dose.",
     "supplyCount": "Supply on hand now (optional)",
     "supplyHint": "the number of tablets or units you actually have",
     "unitsPerDose": "Units per dose",

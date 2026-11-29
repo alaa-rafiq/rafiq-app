@@ -2269,3 +2269,11 @@ body,
 .btn-danger{background:#b3261e;color:#fff;border-color:#b3261e}
 .btn-danger:hover{background:#8f1d17}
 .card.rise + .card, .btn + .card{margin-top:16px}
+.more{margin:12px 0}.more>summary{cursor:pointer;font-weight:700;padding:10px 0;color:var(--teal,#14666a)}
+
+.role-grid{align-items:stretch}
+.role-card{align-content:space-between}
+.role-login{margin:0;text-align:center;font-size:.95rem}
+.guide-steps{list-style:none;padding:0;margin:8px 0 16px;display:grid;gap:6px;color:var(--taupe-text)}
+.guide-steps li.on{font-weight:700;color:inherit}
+details.more>summary{list-style:none}
