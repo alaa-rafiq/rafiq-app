@@ -4,7 +4,7 @@
     {
       "drug_id": "memantine",
       "brand": "Mantine 10 mg film-coated tablets (ADWIA, Egypt)",
-      "file": "/packs/memantine-mantine-10mg-adwia.webp",
+      "file": "/packs/memantine-mantine-10mg-adwia-v2.webp",
       "source_url": "https://adwia.com/en/mantine-10-mg",
       "source_image_url": "https://adwia.com//upfiles/thumbs/000/0004299_Man.png",
       "fetched_on": "2026-11-29",
@@ -13,7 +13,7 @@
     {
       "drug_id": "rivastigmine",
       "brand": "Rivamash 3 mg hard gelatin capsules (Mash Premiere, Egypt)",
-      "file": "/packs/rivastigmine-rivamash-3mg-mashpremiere.webp",
+      "file": "/packs/rivastigmine-rivamash-3mg-mashpremiere-v2.webp",
       "source_url": "https://mashpremiere.net/product/rivamash-3mg-caps/",
       "source_image_url": "https://mashpremiere.net/wp-content/uploads/2021/06/Rivamash-3.png",
       "fetched_on": "2026-11-29",
