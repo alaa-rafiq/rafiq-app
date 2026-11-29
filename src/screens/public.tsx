@@ -60,10 +60,10 @@ export function Landing() {
         <section className="hero hero-wow">
           <div className="rise">
             <span className="eyebrow">
-              <Icon name="heart" size={18} /> {t("brand.name")}
+              <Icon name="heart" size={16} /> {t("landing.title")}
             </span>
             <h1>
-              <span className="hl">{t("landing.title")}</span>
+              {a ? <>أدويتك في <span className="hl">مواعيدها</span>،<br />ومرافقك على علم</> : <>Every dose on <span className="hl">time</span>.<br />Every caregiver in the loop.</>}
             </h1>
             <p className="lead">{t("landing.sub")}</p>
             <div className="actions">
@@ -74,6 +74,7 @@ export function Landing() {
                 {t("landing.login")}
               </BtnLink>
             </div>
+            <p className="hero-note"><span className="dot" />{a ? "نسخة تجريبية ببيانات خيالية" : "Demo version with fictional data"}</p>
           </div>
           <div className="hero-art rise" style={{ "--i": 2 } as any}>
             <div className="phones" aria-hidden="true">

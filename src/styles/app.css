@@ -2239,3 +2239,26 @@ body,
 .auth-phone{display:grid;place-items:center}
 .auth-phone img{width:200px;height:auto;border:6px solid #0b3436;border-radius:28px;box-shadow:0 20px 40px rgba(0,0,0,.3)}
 .features.hero-gap{margin-top:32px}
+
+/* Premium first impression */
+.brand-intro{gap:6px;background:radial-gradient(60% 50% at 50% 38%,#1f7b80 0%,#17666a 45%,#0e4448 100%);animation:intro-away .5s 1.7s cubic-bezier(.4,0,.2,1) forwards}
+.intro-mark{position:relative;display:grid;place-items:center;margin-bottom:10px}
+.intro-halo{position:absolute;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle,rgba(255,196,0,.35),transparent 68%);animation:intro-halo 1.8s ease-out both}
+.intro-sun{animation:intro-pop .9s cubic-bezier(.2,.8,.2,1) both}
+.intro-name{font:800 2.6rem/1.2 'Cairo',sans-serif;color:#fff;animation:intro-fade .8s .35s cubic-bezier(.2,.8,.2,1) both}
+.intro-tag{font:700 .8rem/1 'Cairo',sans-serif;letter-spacing:.42em;color:#ffd24a;padding-inline-start:.42em;animation:intro-fade .8s .6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes intro-pop{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:scale(1)}}
+@keyframes intro-halo{from{opacity:0;transform:scale(.6)}60%{opacity:1}to{opacity:.55;transform:scale(1.12)}}
+@keyframes intro-fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.hero-wow{padding:44px 24px 36px;border-radius:36px;box-shadow:0 30px 60px -28px rgba(15,75,78,.55)}
+.hero-wow::before{content:"";position:absolute;inset:0;background:radial-gradient(420px 260px at 100% 0%,rgba(255,255,255,.1),transparent 60%);pointer-events:none}
+.hero-wow>*{position:relative}
+.hero-wow h1{font-size:clamp(1.9rem,5.6vw,3.1rem);line-height:1.28;letter-spacing:-.01em;margin:16px 0 14px;text-wrap:balance}
+.hero-wow .lead{font-size:1.05rem;line-height:1.85;max-width:38ch;color:#d3e8e5;margin-bottom:24px}
+.hero-wow .eyebrow{font-size:.85rem;font-weight:700;letter-spacing:.01em;padding:7px 14px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.1);backdrop-filter:blur(6px)}
+.hero-note{display:flex;align-items:center;gap:8px;margin:18px 0 0;font-size:.85rem;color:#b9d6d3}
+.hero-note .dot{width:7px;height:7px;border-radius:50%;background:#ffd24a;box-shadow:0 0 0 4px rgba(255,210,74,.2)}
+.hero-wow .rise{animation-duration:.9s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+.phone{box-shadow:0 40px 70px -20px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.08)}
+@media(min-width:860px){.hero-wow{padding:72px 56px;border-radius:40px}.hero-wow h1{font-size:3.1rem}}
+@media(prefers-reduced-motion:reduce){.brand-intro *{animation:none!important}}
