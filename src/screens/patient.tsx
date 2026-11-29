@@ -721,10 +721,11 @@ export function MedsManager({ patientId, canManage }: { patientId: string; canMa
                   const low = sp.out || sp.days <= 7;
                   return (
                     <p className={low ? "notice" : "muted"} role="note" style={{ margin: 0 }}>
-                      <Icon name={low ? "info" : "clock"} size={18} />{" "}
-                      {sp.out ? t("meds.supplyOut") : t(low ? "meds.supplyLow" : "meds.supplyLeft", { n: sp.days })}
-                      <br />
-                      <small>{t("meds.supplyNote")}</small>
+                      <Icon name={low ? "info" : "clock"} size={18} />
+                      <span style={{ display: "block" }}>
+                        {sp.out ? t("meds.supplyOut") : t(low ? "meds.supplyLow" : "meds.supplyLeft", { n: sp.days })}
+                        <small style={{ display: "block" }}>{t("meds.supplyNote")}</small>
+                      </span>
                     </p>
                   );
                 })()}
