@@ -290,7 +290,7 @@ function NotifyCard() {
   const needsHome = isIos() && !isStandalone();
   const status =
     perm === "unsupported" ? (a ? "المتصفح ده مش بيدعم الإشعارات." : "This browser does not support notifications.")
-    : perm === "denied" ? (a ? "الإشعارات محظورة من إعدادات المتصفح. فعّليها من إعدادات الموقع." : "Notifications are blocked in the browser. Allow them in the site settings.")
+    : perm === "denied" ? (a ? "الإشعارات محظورة من إعدادات المتصفح. اسمح بها من إعدادات الموقع." : "Notifications are blocked in the browser. Allow them in the site settings.")
     : perm === "granted" ? (on ? (a ? "الإشعارات شغالة على الجهاز ده." : "Notifications are on for this device.") : (a ? "الإشعارات متوقفة." : "Notifications are off."))
     : (a ? "لسه ما اتفعّلتش. هيطلب المتصفح إذنك." : "Not enabled yet. Your browser will ask for permission.");
   return (
