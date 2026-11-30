@@ -69,7 +69,7 @@ function Chart({ rows, a }: { rows: { checkin_date: string; answers: Record<stri
   const last = rows.slice(-8);
   const W = 560;
   const H = 200;
-  const pad = { l: 34, r: 14, t: 14, b: 30 };
+  const pad = { l: 40, r: 36, t: 14, b: 30 };
   const iw = W - pad.l - pad.r;
   const ih = H - pad.t - pad.b;
   const colors = ["#17666a", "#d9a400", "#81796b"];
@@ -275,7 +275,7 @@ export function CheckinPanel({ patientId }: { patientId: string }) {
                   <div style={{ marginTop: 12 }}>
                     <ul className="list">
                       {SECTIONS.map((s) => (
-                        <li key={s.id}>
+                        <li key={s.id} style={{ display: "flex", justifyContent: "space-between", gap: 16 }}>
                           <strong>{a ? s.ar : s.en}</strong>
                           <span>
                             {sectionScore(s, r.answers)} {a ? "من" : "of"} {sectionMax(s)}
