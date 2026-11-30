@@ -65,56 +65,181 @@ async function loadCheckins(pid: string) {
   return (r.data ?? []) as { id: string; checkin_date: string; answers: Record<string, number>; notes: string | null }[];
 }
 
-function Chart({ rows, a }: { rows: { checkin_date: string; answers: Record<string, number> }[]; a: boolean }) {
-  const last = rows.slice(-8);
+async function loadScores(pid: string) {
+  const r = await db.from("clinic_scores").select("id, test_date, score, note").eq("patient_profile_id", pid).order("test_date", { ascending: true });
+  if (r.error) throw r.error;
+  return (r.data ?? []) as { id: string; test_date: string; score: number; note: string | null }[];
+}
+
+type ScoreRow = { id: string; test_date: string; score: number; note: string | null };
+
+function Chart({ rows, scores, a }: { rows: { checkin_date: string; answers: Record<string, number> }[]; scores: ScoreRow[]; a: boolean }) {
   const W = 560;
-  const H = 200;
-  const pad = { l: 40, r: 36, t: 14, b: 30 };
+  const H = 210;
+  const pad = { l: 40, r: 44, t: 14, b: 30 };
   const iw = W - pad.l - pad.r;
   const ih = H - pad.t - pad.b;
   const colors = ["#17666a", "#d9a400", "#81796b"];
-  const x = (i: number) => pad.l + (last.length === 1 ? iw / 2 : (iw * i) / (last.length - 1));
-  const fmt = (d: string) => new Intl.DateTimeFormat(a ? "ar-EG" : "en-GB", { month: "short", day: "numeric" }).format(new Date(d));
+  const tm = (d: string) => new Date(d).getTime();
+  const all = [...rows.map((r) => tm(r.checkin_date)), ...scores.map((r) => tm(r.test_date))];
+  const lo = Math.min(...all);
+  const hi = Math.max(...all);
+  const x = (d: string) => pad.l + (hi === lo ? iw / 2 : (iw * (tm(d) - lo)) / (hi - lo));
+  const fmt = (d: number) => new Intl.DateTimeFormat(a ? "ar-EG" : "en-GB", { month: "short", day: "numeric" }).format(new Date(d));
+  const ticks = Array.from(new Set(all)).sort((p, q) => p - q);
+  const ys = (v: number) => pad.t + ih - (ih * v) / 30;
   return (
     <div>
-      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={a ? "رسم يوضح نتيجة كل قسم عبر الشهور" : "Chart of each section's total over the months"} style={{ width: "100%", height: "auto", direction: "ltr" }}>
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={a ? "رسم يوضح نتائج المتابعة ونتائج اختبار الدكتور عبر الشهور" : "Chart of the check-in totals and the doctor's test results over the months"} style={{ width: "100%", height: "auto", direction: "ltr" }}>
         {[0, 50, 100].map((p) => {
           const y = pad.t + ih - (ih * p) / 100;
           return (
             <g key={p}>
               <line x1={pad.l} x2={W - pad.r} y1={y} y2={y} stroke="#e6e0d3" />
-              <text x={pad.l - 6} y={y + 4} fontSize="11" textAnchor="end" fill="#645e52">
-                {p}%
-              </text>
+              {rows.length > 0 && (
+                <text x={pad.l - 6} y={y + 4} fontSize="11" textAnchor="end" fill="#645e52">
+                  {p}%
+                </text>
+              )}
+              {scores.length > 0 && (
+                <text x={W - pad.r + 6} y={y + 4} fontSize="11" textAnchor="start" fill="#8a1c1c">
+                  {Math.round((p * 30) / 100)}
+                </text>
+              )}
             </g>
           );
         })}
-        {SECTIONS.map((s, si) => {
-          const pts = last.map((r, i) => [x(i), pad.t + ih - (ih * sectionScore(s, r.answers)) / sectionMax(s)] as const);
-          return (
-            <g key={s.id}>
-              <polyline fill="none" stroke={colors[si]} strokeWidth="3" strokeLinejoin="round" points={pts.map((p) => p.join(",")).join(" ")} />
-              {pts.map((p, i) => (
-                <circle key={i} cx={p[0]} cy={p[1]} r="4.5" fill={colors[si]} />
-              ))}
-            </g>
-          );
-        })}
-        {last.map((r, i) => (
-          <text key={r.checkin_date + i} x={x(i)} y={H - 8} fontSize="11" textAnchor="middle" fill="#645e52">
-            {fmt(r.checkin_date)}
+        {rows.length > 0 &&
+          SECTIONS.map((s, si) => {
+            const pts = rows.map((r) => [x(r.checkin_date), pad.t + ih - (ih * sectionScore(s, r.answers)) / sectionMax(s)] as const);
+            return (
+              <g key={s.id}>
+                <polyline fill="none" stroke={colors[si]} strokeWidth="3" strokeLinejoin="round" points={pts.map((p) => p.join(",")).join(" ")} />
+                {pts.map((p, i) => (
+                  <circle key={i} cx={p[0]} cy={p[1]} r="4.5" fill={colors[si]} />
+                ))}
+              </g>
+            );
+          })}
+        {scores.length > 0 && (
+          <g>
+            <polyline fill="none" stroke="#8a1c1c" strokeWidth="2.5" strokeDasharray="6 5" points={scores.map((r) => `${x(r.test_date)},${ys(r.score)}`).join(" ")} />
+            {scores.map((r) => (
+              <rect key={r.id} x={x(r.test_date) - 6} y={ys(r.score) - 6} width="12" height="12" transform={`rotate(45 ${x(r.test_date)} ${ys(r.score)})`} fill="#8a1c1c" />
+            ))}
+          </g>
+        )}
+        {ticks.map((d) => (
+          <text key={d} x={Math.min(Math.max(x(new Date(d).toISOString().slice(0, 10)), pad.l), W - pad.r)} y={H - 8} fontSize="11" textAnchor="middle" fill="#645e52">
+            {fmt(d)}
           </text>
         ))}
       </svg>
       <ul className="legend" style={{ display: "flex", gap: 16, flexWrap: "wrap", listStyle: "none", padding: 0, margin: "8px 0 0" }}>
-        {SECTIONS.map((s, si) => (
-          <li key={s.id} style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
-            <span style={{ width: 14, height: 14, borderRadius: 7, background: colors[si], display: "inline-block" }} />
-            {a ? s.ar : s.en}
+        {rows.length > 0 &&
+          SECTIONS.map((s, si) => (
+            <li key={s.id} style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+              <span style={{ width: 14, height: 14, borderRadius: 7, background: colors[si], display: "inline-block" }} />
+              {a ? s.ar : s.en}
+            </li>
+          ))}
+        {scores.length > 0 && (
+          <li style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+            <span style={{ width: 12, height: 12, background: "#8a1c1c", display: "inline-block", transform: "rotate(45deg)" }} />
+            {a ? "نتيجة سجّلها الدكتور (من 30، المحور على اليمين)" : "Result recorded from the doctor (out of 30, right axis)"}
           </li>
-        ))}
+        )}
       </ul>
     </div>
+  );
+}
+
+function ScorePanel({ patientId, scores, reload }: { patientId: string; scores: ScoreRow[]; reload: () => void }) {
+  const { lang } = useLang();
+  const a = lang === "ar";
+  const today = new Date().toISOString().slice(0, 10);
+  const [open, setOpen] = useState(false);
+  const [date, setDate] = useState(today);
+  const [val, setVal] = useState("");
+  const [note, setNote] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState(false);
+  const n = Number(val);
+  const valid = val.trim() !== "" && Number.isInteger(n) && n >= 0 && n <= 30 && !!date && date <= today;
+  const fmtLong = (d: string) => new Intl.DateTimeFormat(a ? "ar-EG" : "en-GB", { dateStyle: "long" }).format(new Date(d));
+  async function save() {
+    setBusy(true);
+    setErr(false);
+    const res = await db.from("clinic_scores").insert({ patient_profile_id: patientId, test_date: date, score: n, note: note.trim() || null });
+    setBusy(false);
+    if (res.error) return setErr(true);
+    setOpen(false);
+    setVal("");
+    setNote("");
+    reload();
+  }
+  return (
+    <Card className="gap">
+      <h2>
+        <Icon name="book" size={22} />
+        {a ? "نتيجة اختبار عند الدكتور" : "Result from a doctor's test"}
+      </h2>
+      <p className="muted">
+        {a
+          ? "لو الدكتور أو أخصائي عمل اختبار ذاكرة (MMSE) وإدّاك الدرجة، سجّلها هنا. الموقع ما بيسأل أسئلة الاختبار وما بيحسب ولا بيفسّر أي حاجة. ده تسجيل بس."
+          : "If a doctor or specialist did a memory test (MMSE) and gave you the score, record it here. This site does not ask the test questions and does not calculate or interpret anything. It only records."}
+      </p>
+      {scores.length > 0 && (
+        <ul className="list">
+          {[...scores].reverse().map((r) => (
+            <li key={r.id} style={{ display: "block" }}>
+              <div style={{ display: "flex", justifyContent: "space-between", gap: 16 }}>
+                <strong>{fmtLong(r.test_date)}</strong>
+                <span>
+                  {r.score} {a ? "من 30" : "of 30"}
+                </span>
+              </div>
+              {r.note && <p style={{ whiteSpace: "pre-wrap", margin: "6px 0 0" }}>{r.note}</p>}
+            </li>
+          ))}
+        </ul>
+      )}
+      {!open && (
+        <Btn variant="ghost" onClick={() => setOpen(true)}>
+          <Icon name="plus" size={20} />
+          {a ? "سجّل نتيجة" : "Record a result"}
+        </Btn>
+      )}
+      {open && (
+        <div>
+          <div className="field">
+            <label htmlFor="sc-date">{a ? "تاريخ الاختبار" : "Test date"}</label>
+            <input id="sc-date" type="date" value={date} max={today} onChange={(e) => setDate(e.target.value)} />
+          </div>
+          <div className="field">
+            <label htmlFor="sc-val">{a ? "الدرجة (من 0 لـ 30)" : "Score (0 to 30)"}</label>
+            <input id="sc-val" type="number" inputMode="numeric" min={0} max={30} step={1} value={val} onChange={(e) => setVal(e.target.value)} />
+          </div>
+          <div className="field">
+            <label htmlFor="sc-note">{a ? "ملاحظة (اختياري، مثلًا اسم الدكتور)" : "Note (optional, e.g. the doctor's name)"}</label>
+            <textarea id="sc-note" rows={2} maxLength={500} value={note} onChange={(e) => setNote(e.target.value)} style={{ width: "100%", font: "inherit", padding: 14, border: "2px solid var(--taupe)", borderRadius: 18 }} />
+          </div>
+          {err && (
+            <p className="error" role="alert">
+              {a ? "ما اتحفظش. حاول تاني." : "Could not save. Please try again."}
+            </p>
+          )}
+          <div className="row" style={{ gap: 12, flexWrap: "wrap" }}>
+            <Btn disabled={busy || !valid} onClick={save}>
+              {busy ? (a ? "جارٍ الحفظ…" : "Saving…") : a ? "احفظ النتيجة" : "Save result"}
+            </Btn>
+            <Btn variant="ghost" onClick={() => setOpen(false)}>
+              {a ? "إلغاء" : "Cancel"}
+            </Btn>
+          </div>
+        </div>
+      )}
+    </Card>
   );
 }
 
@@ -122,6 +247,8 @@ export function CheckinPanel({ patientId }: { patientId: string }) {
   const { lang } = useLang();
   const a = lang === "ar";
   const { data, loading, error, reload } = useAsync(() => loadCheckins(patientId), [patientId]);
+  const sc = useAsync(() => loadScores(patientId), [patientId]);
+  const scores = sc.data ?? [];
   const [open, setOpen] = useState(false);
   const [answers, setAnswers] = useState<Record<string, number>>({});
   const [notes, setNotes] = useState("");
@@ -246,7 +373,9 @@ export function CheckinPanel({ patientId }: { patientId: string }) {
         </Card>
       )}
 
-      {rows.length > 0 && (
+      <ScorePanel patientId={patientId} scores={scores} reload={sc.reload} />
+
+      {rows.length + scores.length > 0 && (
         <Card className="gap">
           <h2>
             <Icon name="activity" size={22} />
@@ -254,10 +383,10 @@ export function CheckinPanel({ patientId }: { patientId: string }) {
           </h2>
           <p className="muted">
             {a
-              ? "الخط الأعلى معناه صعوبات أكتر في القسم ده في الشهر ده. الأرقام بتوصف اللي لاحظته بس، وما بتقولش حاجة عن التشخيص."
-              : "A higher point means more difficulty in that section that month. The numbers only describe what you observed. They say nothing about a diagnosis."}
+              ? "الخطوط الملونة (المحور على الشمال): الخط الأعلى معناه صعوبات أكتر في القسم ده في الشهر ده. الشكل الأحمر هو درجة سجّلها الدكتور (من 30، المحور على اليمين). الأرقام بتوصف بس، وما بتقولش حاجة عن التشخيص."
+              : "Coloured lines (left axis): a higher point means more difficulty in that section that month. The red diamonds are scores recorded from a doctor (out of 30, right axis). The numbers only describe. They say nothing about a diagnosis."}
           </p>
-          {rows.length > 1 ? <Chart rows={rows} a={a} /> : <p className="muted">{a ? "الرسم هيظهر بعد ثاني متابعة." : "The chart appears after the second check-in."}</p>}
+          {rows.length + scores.length > 1 ? <Chart rows={rows} scores={scores} a={a} /> : <p className="muted">{a ? "الرسم هيظهر بعد ثاني متابعة." : "The chart appears after the second check-in."}</p>}
         </Card>
       )}
 
