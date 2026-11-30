@@ -6,7 +6,8 @@ import { db } from "../data/db";
 import { Notifier } from "../components/Notifier";
 import { currentDaypart, useAsync, useFmt, useLogDose, useToday, Time } from "../lib/hooks";
 import { getDoseHistory, searchDrugs } from "../lib/api";
-import { Avatar, Badge, Btn, Card, Empty, Icon, LangSwitch, Logo, PageHead, ProgressRing, Skel, StatusBadge } from "../components/ui";
+import { drugNameCandidates, matchesAllergy } from "../lib/safety";
+import { Avatar, Badge, Btn, BtnLink, Card, Empty, Icon, LangSwitch, Logo, PageHead, ProgressRing, Skel, StatusBadge } from "../components/ui";
 import { DoneArt, MoonArt, SunArt } from "../components/art";
 
 export function PatientShell() {
@@ -149,7 +150,12 @@ export function PatientHome() {
         </>
       ) : (
         <Card className="rise">
-          <Empty icon="pill" title={t("home.noMedsTitle")} text={t("home.noMedsText")} />
+          <Empty icon="pill" title={t("home.noMedsTitle")} text={t("home.noMedsText")}>
+            <BtnLink to="/patient/meds" size="lg">
+              <Icon name="pill" size={22} />
+              {t("home.openMeds")}
+            </BtnLink>
+          </Empty>
         </Card>
       )}
       <div className="tiles">
@@ -375,6 +381,13 @@ function MedForm({ patientId, med, onDone }: { patientId: string; med?: any; onD
   const [unitsPerDose, setUnitsPerDose] = useState<string>(String(med?.units_per_dose ?? 1));
   const [err, setErr] = useState("");
   const [busy, setBusy] = useState(false);
+  const allergies = useAsync(async () => {
+    const res = await db.from("patient_allergies").select("substance").eq("patient_profile_id", patientId);
+    return (res.data ?? []) as any[];
+  }, [patientId]);
+  const allergyHit = (allergies.data ?? []).filter((al: any) =>
+    matchesAllergy(al.substance, drugId ? drugNameCandidates(library.data, drugId) : typed.trim() ? [typed.trim()] : []),
+  );
 
   useState(() => {
     if (drugId)
@@ -485,6 +498,12 @@ function MedForm({ patientId, med, onDone }: { patientId: string; med?: any; onD
           {typed.trim() && !med && (
             <p className="hint" style={{ margin: "6px 0 0" }}>
               {drugId ? t("meds.matched", { name: library.data?.drugs.find((x: any) => x.id === drugId)?.generic_name ?? "" }) : t("meds.custom")}
+            </p>
+          )}
+          {allergyHit.length > 0 && (
+            <p className="notice" role="alert" style={{ marginTop: 8 }}>
+              <Icon name="alert" size={20} />
+              {t("meds.allergyWarn", { s: allergyHit.map((x: any) => x.substance).join(", ") })}
             </p>
           )}
         </div>

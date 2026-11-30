@@ -1,0 +1,25 @@
+{
+  "_note": "Anticholinergic Cognitive Burden (ACB) scale, 2012 Update. Scores transcribed 2026-11-30 from the published scale PDF for drugs present in the RAFIQ library. review_status: draft_unreviewed until a pharmacist signs off. A drug absent from this list is NOT a zero score: it is simply not rated by this scale.",
+  "source": {
+    "id": "acb-2012",
+    "name": "Anticholinergic Cognitive Burden (ACB) Scale, 2012 Update",
+    "publisher": "Aging Brain Program, Indiana University Center for Aging Research / Regenstrief Institute",
+    "url": "https://www.hii.iu.edu/resources/anticholinergic-cognitive-burden-scale.pdf",
+    "dataset_version": "2012 Update"
+  },
+  "scores": {
+    "alprazolam": 1,
+    "aripiprazole": 1,
+    "atenolol": 1,
+    "diazepam": 1,
+    "haloperidol": 1,
+    "quinidine": 1,
+    "risperidone": 1,
+    "trazodone": 1,
+    "amantadine": 2,
+    "carbamazepine": 2,
+    "oxybutynin": 3,
+    "quetiapine": 3,
+    "tolterodine": 3
+  }
+}

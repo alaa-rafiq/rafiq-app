@@ -11,6 +11,7 @@ import { Icon } from "../components/Icon";
 import { Notifier } from "../components/Notifier";
 import { ALL_PERMS, LinkCodeCreator, LinksList, useLinks } from "./account";
 import { CheckinPanel } from "./checkin";
+import { DiaryPanel, SafetyPanel } from "./safety";
 import { DoseHistory, Interactions, MedsManager, TodayView } from "./patient";
 
 function CaregiverNotifier() {
@@ -525,6 +526,8 @@ export function CaregiverPatient() {
     ["today", "caregiver2.tabToday", "calendar"],
     ["meds", "caregiver2.tabMeds", "pill"],
     ["interactions", "caregiver2.tabIx", "activity"],
+    ["safety", "caregiver2.tabSafety", "shield"],
+    ["diary", "caregiver2.tabDiary", "file"],
     ["checkin", "caregiver2.tabCheckin", "chart"],
     ...(canInvite ? [["team", "caregiver2.tabTeam", "users"] as [string, string, string]] : []),
   ];
@@ -594,6 +597,16 @@ export function CarePatientTeam() {
       <LinksList patientId={pid} />
     </>
   );
+}
+
+export function CarePatientSafety() {
+  const { pid } = useDetail();
+  return <SafetyPanel patientId={pid} />;
+}
+
+export function CarePatientDiary() {
+  const { pid } = useDetail();
+  return <DiaryPanel patientId={pid} />;
 }
 
 export function CarePatientCheckin() {

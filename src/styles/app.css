@@ -938,7 +938,7 @@ input[type="time"] {
   margin-top: 10px;
 }
 .p-shell {
-  padding-bottom: 130px;
+  padding-bottom: 156px;
 }
 .tabbar {
   position: fixed;
@@ -1951,7 +1951,7 @@ input[type="time"] {
     color: #fff;
   }
   .c-main {
-    padding-bottom: 130px;
+    padding-bottom: 156px;
   }
 }
 @media (max-width: 520px) {
@@ -2282,4 +2282,13 @@ details.more>summary{list-style:none}
   padding: 0 4px;
   color: var(--ink-soft, #5b6b6a);
   font-size: 0.95em;
+}
+
+/* Keep focused or scrolled-to controls clear of the floating bottom bars */
+a,
+button,
+input,
+select,
+textarea {
+  scroll-margin-bottom: 156px;
 }
