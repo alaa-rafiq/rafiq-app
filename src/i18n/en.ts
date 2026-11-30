@@ -253,6 +253,7 @@ export const en: typeof import("./ar").ar = {
     "contraindication": "Contraindications",
     "precaution": "Warnings and precautions",
     "boxed_warning": "Boxed warning",
+    "boxedPatientNote": "This is a general warning from the medicine label. Ask your doctor or pharmacist if you have any questions about it.",
     "sources": "Sources",
     "accessed": "Accessed",
     "image": "Package image (placeholder)",

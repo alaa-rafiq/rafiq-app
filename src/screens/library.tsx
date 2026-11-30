@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { useLang } from "../i18n";
@@ -194,7 +195,9 @@ export function DrugDetail() {
         const rows = facts.filter((f: any) => f.category === category);
         if (rows.length === 0) return null;
         return (
-          <Card key={category} className={`fact-card rise${category === "boxed_warning" ? " boxed" : ""}`} style={{ "--i": i } as any}>
+          <Fragment key={category}>
+          {category === "boxed_warning" && role === "patient" && <p className="boxed-note" role="note">{t("library.boxedPatientNote")}</p>}
+          <Card className={`fact-card rise${category === "boxed_warning" ? " boxed" : ""}`} style={{ "--i": i } as any}>
             <details open={category === "boxed_warning" || category === "indication"}>
             <summary className="sum">
               <h2 style={{ display: "inline-flex" }}>
@@ -212,6 +215,7 @@ export function DrugDetail() {
             </ul>
             </details>
           </Card>
+          </Fragment>
         );
       })}
       <Card>

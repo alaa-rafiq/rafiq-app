@@ -2277,3 +2277,9 @@ body,
 .guide-steps{list-style:none;padding:0;margin:8px 0 16px;display:grid;gap:6px;color:var(--taupe-text)}
 .guide-steps li.on{font-weight:700;color:inherit}
 details.more>summary{list-style:none}
+.boxed-note {
+  margin: 0 0 var(--space-2);
+  padding: 0 4px;
+  color: var(--ink-soft, #5b6b6a);
+  font-size: 0.95em;
+}
