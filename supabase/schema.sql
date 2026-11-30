@@ -183,3 +183,5 @@ grant execute on function public.owns_patient(uuid), public.create_patient_for_c
 
 -- Refill tracker (added later): what the caregiver entered about the supply on hand.
 alter table public.patient_medications add column if not exists supply_count integer, add column if not exists supply_set_at timestamptz, add column if not exists units_per_dose integer not null default 1;
+
+-- Monthly caregiver check-in (monitoring record, not a diagnosis). See supabase/checkins.sql

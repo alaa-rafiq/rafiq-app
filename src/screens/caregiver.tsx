@@ -10,6 +10,7 @@ import { Avatar, Badge, Btn, Card, Empty, Field, LangSwitch, Logo, PageHead, Pro
 import { Icon } from "../components/Icon";
 import { Notifier } from "../components/Notifier";
 import { ALL_PERMS, LinkCodeCreator, LinksList, useLinks } from "./account";
+import { CheckinPanel } from "./checkin";
 import { DoseHistory, Interactions, MedsManager, TodayView } from "./patient";
 
 function CaregiverNotifier() {
@@ -524,6 +525,7 @@ export function CaregiverPatient() {
     ["today", "caregiver2.tabToday", "calendar"],
     ["meds", "caregiver2.tabMeds", "pill"],
     ["interactions", "caregiver2.tabIx", "activity"],
+    ["checkin", "caregiver2.tabCheckin", "chart"],
     ...(canInvite ? [["team", "caregiver2.tabTeam", "users"] as [string, string, string]] : []),
   ];
 
@@ -592,4 +594,9 @@ export function CarePatientTeam() {
       <LinksList patientId={pid} />
     </>
   );
+}
+
+export function CarePatientCheckin() {
+  const { pid } = useDetail();
+  return <CheckinPanel patientId={pid} />;
 }

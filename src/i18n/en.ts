@@ -403,6 +403,7 @@ export const en: typeof import("./ar").ar = {
     "tabToday": "Today",
     "tabMeds": "Medications",
     "tabIx": "Interactions",
+    "tabCheckin": "Monthly check-in",
     "tabTeam": "Care team"
   },
   "home": {

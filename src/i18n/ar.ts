@@ -403,6 +403,7 @@ export const ar = {
     "tabToday": "اليوم",
     "tabMeds": "الأدوية",
     "tabIx": "التداخلات",
+    "tabCheckin": "المتابعة الشهرية",
     "tabTeam": "فريق الرعاية"
   },
   "home": {
