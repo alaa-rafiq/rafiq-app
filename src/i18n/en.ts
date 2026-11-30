@@ -198,7 +198,7 @@ export const en: typeof import("./ar").ar = {
     "last7": "Last 7 days",
     "needsLog": "{n} need recording",
     "alertMissedTitle": "Alert: {n} missed dose(s) need follow-up",
-    "alertMissedNote": "Alerts show here and on this device if notifications are on and the app is open. Nothing is sent to another phone yet.",
+    "alertMissedNote": "Alerts show here. If you turn on phone alerts in Settings, they also reach that phone when the app is closed.",
     "nextAt": "Next {time}",
     "activeMeds": "{n} active medications",
     "adherenceNote": "Share of due doses recorded as taken.",

@@ -4,6 +4,7 @@ import { useLang } from "../i18n";
 import { useAuth } from "../auth";
 import { db } from "../data/db";
 import { useAsync } from "../lib/hooks";
+import { disablePush, enablePush, isIos, isStandalone, pushActive, pushSupported } from "../lib/push";
 import { notifyPermission, requestNotify, setNotifyEnabled, notifyEnabled, showNotice } from "../lib/notify";
 import { Avatar, Badge, Btn, Card, Empty, Field, Icon, PageHead } from "../components/ui";
 
@@ -282,6 +283,11 @@ function NotifyCard() {
   const [on, setOn] = useState(notifyEnabled());
   const [sent, setSent] = useState(false);
   const isCare = profile?.role === "caregiver";
+  const [phone, setPhone] = useState<boolean | null>(null);
+  const [phoneMsg, setPhoneMsg] = useState("");
+  const [phoneBusy, setPhoneBusy] = useState(false);
+  useEffect(() => { if (isCare) pushActive().then(setPhone).catch(() => setPhone(false)); }, [isCare]);
+  const needsHome = isIos() && !isStandalone();
   const status =
     perm === "unsupported" ? (a ? "المتصفح ده مش بيدعم الإشعارات." : "This browser does not support notifications.")
     : perm === "denied" ? (a ? "الإشعارات محظورة من إعدادات المتصفح. فعّليها من إعدادات الموقع." : "Notifications are blocked in the browser. Allow them in the site settings.")
@@ -303,11 +309,33 @@ function NotifyCard() {
         )}
       </div>
       {sent && <p className="muted gap"><Icon name="check" size={16} /> {a ? "اتبعت إشعار تجريبي." : "Test notification sent."}</p>}
+      {isCare && (
+        <div style={{ marginTop: 14 }}>
+          <h3 style={{ margin: "0 0 6px" }}>{a ? "تنبيه على موبايلك" : "Alerts on your phone"}</h3>
+          <p className="muted" style={{ marginBottom: 10 }}>
+            {phone ? (a ? "شغّال. هيوصلك إشعار على الموبايل ده لما جرعة تعدّي ساعة من غير ما تتسجل، حتى لو التطبيق مقفول." : "On. This phone gets an alert when a dose is an hour late and not logged, even when the app is closed.")
+              : (a ? "ابعتلك إشعار على الموبايل لما جرعة تعدّي ساعة من غير ما تتسجل، حتى لو التطبيق مقفول." : "Get an alert on this phone when a dose is an hour late and not logged, even when the app is closed.")}
+          </p>
+          {needsHome && !phone && <p className="muted" style={{ marginBottom: 10 }}><Icon name="info" size={16} /> {a ? "على الآيفون: افتح الموقع في Safari، دوس على زر المشاركة، واختار «إضافة إلى الشاشة الرئيسية». بعدها افتح رفيق من الأيقونة وفعّل التنبيه من هنا." : "On iPhone: open the site in Safari, tap Share, choose Add to Home Screen, then open RAFIQ from the icon and turn this on."}</p>}
+          <div className="actions">
+            {!phone && pushSupported() && !needsHome && (
+              <Btn disabled={phoneBusy} onClick={async () => {
+                setPhoneBusy(true);
+                const r = await enablePush(lang);
+                setPhone(r === "ok"); setPhoneBusy(false); setPerm(notifyPermission()); setOn(notifyEnabled());
+                setPhoneMsg(r === "ok" ? "" : r === "denied" ? (a ? "الإشعارات محظورة. فعّلها من إعدادات الموقع." : "Notifications are blocked. Allow them in site settings.") : r === "unsupported" ? (a ? "الجهاز ده مش بيدعم التنبيه على الموبايل." : "This device does not support phone alerts.") : (a ? "ما قدرناش نفعّل التنبيه. جرّب تاني." : "Could not turn it on. Try again."));
+              }}>{phoneBusy ? (a ? "جارٍ التفعيل…" : "Turning on…") : (a ? "فعّل التنبيه على الموبايل" : "Turn on phone alerts")}</Btn>
+            )}
+            {phone && <Btn variant="ghost" disabled={phoneBusy} onClick={async () => { setPhoneBusy(true); await disablePush(); setPhone(false); setPhoneBusy(false); }}>{a ? "إيقاف التنبيه على الموبايل" : "Turn off phone alerts"}</Btn>}
+          </div>
+          {phoneMsg && <p className="error" role="alert">{phoneMsg}</p>}
+        </div>
+      )}
       <p className="muted gap" style={{ fontSize: ".9rem" }}>
         <Icon name="info" size={16} />{" "}
         {isCare
-          ? a ? "بتوصلك إشعارات الجرعات الفايتة للمرضى المرتبطين بيك طالما التطبيق مفتوح على الجهاز ده. مفيش إرسال لهاتف تاني ولا تنبيه والتطبيق مقفول، لأن ده محتاج خادم إشعارات لسه مش موجود في النسخة التجريبية."
-            : "Missed-dose alerts for linked people show on this device while the app is open. Nothing is sent to another phone, and nothing arrives when the app is closed. That needs a push server the demo does not have yet."
+          ? a ? "الإشعارات العادية بتظهر على الجهاز ده والتطبيق مفتوح. عشان توصلك والتطبيق مقفول، فعّل التنبيه على الموبايل. بيوصلك على الموبايل اللي فعّلته عليه بس."
+            : "Regular notifications show on this device while the app is open. To get them when the app is closed, turn on phone alerts. They go only to the phone you turn them on from."
           : a ? "التذكير بيظهر على الجهاز ده طالما التطبيق مفتوح (أو في الخلفية). مبيوصلش لمقدم الرعاية، ومش هيوصل والتطبيق مقفول. على الآيفون لازم تضيفي التطبيق للشاشة الرئيسية."
             : "Reminders appear on this device while the app is open or in the background. They are not sent to a caregiver and do not arrive when the app is closed. On iPhone, add the app to the home screen first."}
       </p>
