@@ -208,7 +208,7 @@ export function CheckinPanel({ patientId }: { patientId: string }) {
                         role="radio"
                         aria-checked={answers[q.id] === c.v}
                         className={`seg-btn${answers[q.id] === c.v ? " on" : ""}`}
-                        onClick={() => setAnswers({ ...answers, [q.id]: c.v })}
+                        onClick={() => setAnswers((p) => ({ ...p, [q.id]: c.v }))}
                       >
                         {a ? c.ar : c.en}
                       </button>
