@@ -7,11 +7,15 @@ select cron.schedule('rafiq-missed-dose-push', '*/5 * * * *', $$
     body := '{}'::jsonb
   );
 $$);
--- Once a day: a real read through the public API, so the free project never looks idle.
+-- Once a day: a real query through the public API (an RPC), so the free project never looks idle.
+create or replace function public.keepalive() returns timestamptz language sql stable security invoker set search_path = public as $$ select now() $$;
+grant execute on function public.keepalive() to anon, authenticated;
 select cron.schedule('rafiq-keepalive', '0 3 * * *', $$
-  select net.http_get(
-    url := 'https://pgclusgbllxxqvwfduav.supabase.co/rest/v1/profiles?select=id&limit=1',
-    headers := jsonb_build_object('apikey','sb_publishable_vz9_7xqmlusL1eZTbhPkvw_sQY7XbfZ')
+  select net.http_post(
+    url := 'https://pgclusgbllxxqvwfduav.supabase.co/rest/v1/rpc/keepalive',
+    headers := jsonb_build_object('Content-Type','application/json','apikey','sb_publishable_vz9_7xqmlusL1eZTbhPkvw_sQY7XbfZ'),
+    body := '{}'::jsonb
   );
 $$);
 select jobname, schedule, active from cron.job order by jobname;
+notify pgrst, 'reload schema';

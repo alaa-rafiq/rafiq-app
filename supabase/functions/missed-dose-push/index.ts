@@ -35,7 +35,8 @@ const drugName = (id: string) =>
 
 Deno.serve(async () => {
   const now = Date.now();
-  const { data: subs } = await db.from("push_subscriptions").select("*");
+  const { data: subs, error: subErr } = await db.from("push_subscriptions").select("*");
+  if (subErr) return Response.json({ error: subErr.message }, { status: 500 });
   if (!subs?.length) return Response.json({ subs: 0 });
   const userIds = [...new Set(subs.map((s: any) => s.user_id))];
   const { data: roles } = await db.from("profiles").select("id, role").in("id", userIds);

@@ -20,3 +20,7 @@ create table if not exists public.push_sent (
   sent_at timestamptz not null default now()
 );
 alter table public.push_sent enable row level security; -- no policies: only the service role can use it
+
+-- The Edge Function uses the service role, which needs explicit table access here.
+grant usage on schema public to service_role;
+grant all on all tables in schema public to service_role;
