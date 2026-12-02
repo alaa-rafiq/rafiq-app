@@ -279,6 +279,8 @@ export const en: typeof import("./ar").ar = {
     "supplyLow": "Running low: about {n} days left",
     "supplyOut": "Supply used up, based on what was entered",
     "supplyNote": "An estimate from the amount you entered and the doses logged. Check the actual count.",
+    "markTaken": "Taken",
+    "markPending": "Not yet",
     "spacingTitle": "Daily schedule and close doses",
     "spacingDraft": "Draft pending pharmacist/doctor review. This only shows the scheduled times. It is not medical advice.",
     "spacingClose": "{n} medicines are scheduled within {m} minutes of each other around {time}",

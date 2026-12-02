@@ -2294,3 +2294,13 @@ textarea {
 }
 
 .src-flash { background: color-mix(in srgb, var(--accent, #ffc400) 22%, transparent); border-radius: 6px; }
+
+.med-pic { flex: none; display: grid; place-items: center; background: var(--mint); border-radius: 18px; padding: 8px; }
+.med-pic .pack-art { border-radius: 10px; }
+.med-mark { display: inline-flex; align-items: center; gap: 8px; margin-top: 4px; font-weight: 800; font-size: 1rem; }
+.med-mark .dot { width: 26px; height: 26px; border-radius: 50%; display: inline-grid; place-items: center; background: #c0392b; color: #fff; }
+.med-mark.on { color: #1e7a46; }
+.med-mark.on .dot { background: #1e8f4e; }
+.med-mark.off { color: #a8281c; }
+.time-chip .tick { width: 12px; height: 12px; border-radius: 50%; background: #c0392b; flex: none; }
+.time-chip .tick.on { background: #1e8f4e; }

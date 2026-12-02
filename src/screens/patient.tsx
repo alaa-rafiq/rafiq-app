@@ -8,7 +8,8 @@ import { currentDaypart, useAsync, useFmt, useLogDose, useToday, Time } from "..
 import { getDoseHistory, searchDrugs } from "../lib/api";
 import { drugNameCandidates, matchesAllergy } from "../lib/safety";
 import { Avatar, Badge, Btn, BtnLink, Card, Empty, Icon, LangSwitch, Logo, PageHead, ProgressRing, Skel, StatusBadge } from "../components/ui";
-import { DoneArt, MoonArt, SunArt } from "../components/art";
+import { DoneArt, MoonArt, PackArt, SunArt } from "../components/art";
+import { dosesOn, doseState } from "../lib/schedule";
 
 export function PatientShell() {
   const { t } = useLang();
@@ -676,6 +677,21 @@ export function MedsManager({ patientId, canManage }: { patientId: string; canMa
     const res = await db.from("dose_logs").select("patient_medication_id, scheduled_for").eq("patient_profile_id", patientId).eq("status", "taken");
     return (res.data ?? []) as any[];
   }, [patientId, editing]);
+  const todayLogs = useAsync(async () => {
+    const start = new Date();
+    start.setHours(0, 0, 0, 0);
+    const res = await db.from("dose_logs").select("schedule_id, scheduled_for, status").eq("patient_profile_id", patientId).gte("scheduled_for", new Date(start.getTime() - 3600_000).toISOString());
+    return (res.data ?? []) as any[];
+  }, [patientId, editing]);
+  const markOf = (med: any) => {
+    if (!todayLogs.data) return null;
+    const now = new Date();
+    const evs = dosesOn([med], now);
+    if (evs.length === 0) return null;
+    const states = evs.map((e) => doseState(e, todayLogs.data!, now));
+    const bySched: Record<string, boolean> = Object.fromEntries(evs.map((e, k) => [e.scheduleId, states[k] === "taken"]));
+    return { all: states.every((x) => x === "taken"), bySched };
+  };
   const supplyOf = (med: any) => {
     if (med.supply_count == null || !med.supply_set_at) return null;
     const used = (taken.data ?? []).filter((l) => l.patient_medication_id === med.id && l.scheduled_for >= med.supply_set_at).length;
@@ -741,13 +757,25 @@ export function MedsManager({ patientId, canManage }: { patientId: string; canMa
             {meds?.map((med: any, i: number) => (
               <Card key={med.id} className="med-card rise" style={{ "--i": i } as any}>
                 <div className="top">
-                  <span className="iconwrap yellow">
-                    <Icon name="pill" size={28} />
+                  <span className="med-pic">
+                    <PackArt color={med.drugs?.pack?.color} form={med.drugs?.pack?.form} photo={med.drugs?.pack?.photo_url} size={96} />
                   </span>
                   <div>
                     <h2>
                       <bdi>{med.drugs?.generic_name}</bdi>
                     </h2>
+                    {(() => {
+                      const mk = markOf(med);
+                      if (!mk) return null;
+                      return (
+                        <span className={`med-mark ${mk.all ? "on" : "off"}`}>
+                          <span className="dot" aria-hidden="true">
+                            {mk.all && <Icon name="check" size={16} />}
+                          </span>
+                          {t(mk.all ? "meds.markTaken" : "meds.markPending")}
+                        </span>
+                      );
+                    })()}
                     <p className="muted" style={{ margin: 0 }}>
                       {med.prescribed_dose}
                       {med.drug_formulations ? (
@@ -761,10 +789,11 @@ export function MedsManager({ patientId, canManage }: { patientId: string; canMa
                 </div>
                 <div className="times" aria-label={t("meds.scheduled")}>
                   {(med.medication_schedules ?? [])
-                    .map((s: any) => s.time_of_day.slice(0, 5))
-                    .sort()
-                    .map((time: string) => (
+                    .map((s: any) => ({ time: s.time_of_day.slice(0, 5), id: s.id }))
+                    .sort((a: any, b: any) => a.time.localeCompare(b.time))
+                    .map(({ time, id }: any) => (
                       <span key={time} className="time-chip">
+                        {markOf(med) && <span className={`tick ${markOf(med)!.bySched[id] ? "on" : "off"}`} aria-hidden="true" />}
                         <Icon name="clock" size={16} />
                         <Time d={new Date(2000, 0, 1, Number(time.slice(0, 2)), Number(time.slice(3, 5)))} />
                       </span>

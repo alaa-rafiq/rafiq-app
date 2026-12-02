@@ -63,9 +63,11 @@ export async function getPatientMeds(patientId: string, includeInactive = false)
   const names = await drugNames(rows.map((m) => m.drug_id));
   const fIds = Array.from(new Set(rows.map((m) => m.formulation_id).filter(Boolean)));
   const forms = fIds.length ? (await db.from("drug_formulations").select("id, dosage_form, strength").in("id", fIds)).data ?? [] : [];
+  const packRes = rows.length ? await db.from("drugs").select("id, pack").in("id", Array.from(new Set(rows.map((m) => m.drug_id)))) : { data: [] as any[] };
+  const packs: Record<string, any> = Object.fromEntries(((packRes as any).data ?? []).map((d: any) => [d.id, d.pack]));
   return rows.map((m) => ({
     ...m,
-    drugs: { generic_name: names[m.drug_id] ?? plainName(m.drug_id) },
+    drugs: { generic_name: names[m.drug_id] ?? plainName(m.drug_id), pack: packs[m.drug_id] ?? null },
     drug_formulations: forms.find((f: any) => f.id === m.formulation_id) ?? null,
     medication_schedules: [...(m.medication_schedules ?? [])].sort((x: any, y: any) => String(x.time_of_day).localeCompare(String(y.time_of_day))),
   }));
