@@ -281,6 +281,8 @@ export const en: typeof import("./ar").ar = {
     "supplyNote": "An estimate from the amount you entered and the doses logged. Check the actual count.",
     "markTaken": "Taken",
     "markPending": "Not yet",
+    "listen": "Listen",
+    "listenStop": "Stop",
     "photoTake": "Take a photo of the box",
     "photoRetake": "Retake the photo",
     "photoHint": "Photograph the box first, then pick the medicine name from the list.",

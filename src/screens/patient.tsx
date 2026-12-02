@@ -700,6 +700,44 @@ function SpacingCard({ meds }: { meds: any[] }) {
   );
 }
 
+function speakTimes(times: string[]) {
+  return times
+    .map((tm) => {
+      const h = Number(tm.slice(0, 2)), m = Number(tm.slice(3, 5));
+      const h12 = h % 12 === 0 ? 12 : h % 12;
+      return `الساعة ${h12}${m ? " و" + m + " دقيقة" : ""} ${h < 12 ? "الصبح" : h < 17 ? "الظهر" : "بالليل"}`;
+    })
+    .join("، ");
+}
+function SpeakBtn({ med, name }: { med: any; name: string }) {
+  const { t, lang } = useLang();
+  const [on, setOn] = useState(false);
+  if (typeof window === "undefined" || !("speechSynthesis" in window)) return null;
+  const go = () => {
+    const ss = window.speechSynthesis;
+    if (on) { ss.cancel(); setOn(false); return; }
+    const times = (med.medication_schedules ?? []).map((x: any) => String(x.time_of_day).slice(0, 5)).sort();
+    const parts = [name, med.prescribed_dose ? `الجرعة: ${med.prescribed_dose}` : "", times.length ? `المواعيد: ${speakTimes(times)}` : "", med.instructions ?? ""].filter(Boolean);
+    const u = new SpeechSynthesisUtterance(parts.join(". "));
+    u.lang = "ar-EG";
+    const v = ss.getVoices().find((x) => x.lang.toLowerCase().startsWith("ar"));
+    if (v) u.voice = v;
+    u.rate = 0.85;
+    u.onend = () => setOn(false);
+    u.onerror = () => setOn(false);
+    ss.cancel();
+    ss.speak(u);
+    setOn(true);
+  };
+  void lang;
+  return (
+    <Btn size="sm" variant="secondary" onClick={go}>
+      <Icon name={on ? "check" : "clock"} size={18} />
+      {t(on ? "meds.listenStop" : "meds.listen")}
+    </Btn>
+  );
+}
+
 export function MedsManager({ patientId, canManage }: { patientId: string; canManage: boolean }) {
   const { t } = useLang();
   const { role } = useAuth();
@@ -854,6 +892,7 @@ export function MedsManager({ patientId, canManage }: { patientId: string; canMa
                   );
                 })()}
                 {med.instructions && <p style={{ margin: 0 }}>{med.instructions}</p>}
+                <div className="actions"><SpeakBtn med={med} name={role === "patient" ? med.drugs?.brand || med.drugs?.generic_name : med.drugs?.generic_name} /></div>
                 {!isCustom(med.drug_id) && (<Link className="inline-link" to={`/${role}/library/${med.drug_id}`}>
                   <Icon name="book" size={18} />
                   {t("meds.about")}
