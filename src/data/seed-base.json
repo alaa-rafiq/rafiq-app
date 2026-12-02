@@ -4331,6 +4331,17 @@
       "source_id": "dm-0e6977ef",
       "verified_on": "2026-11-30",
       "review_status": "draft_unreviewed"
+    },
+    {
+      "id": "ix4-donepezil-atenolol",
+      "drug_a_id": "atenolol",
+      "drug_b_id": "donepezil",
+      "severity": "label",
+      "description": "StatPearls (Donepezil) statement: “Donepezil may elevate the risk of bradycardia when used concurrently with beta-blockers such as carvedilol, metoprolol, atenolol, and propranolol.” The Aricept prescribing information (DailyMed) also states that cholinesterase inhibitors may have vagotonic effects on the sinoatrial and atrioventricular nodes, manifesting as bradycardia or heart block.",
+      "management": "Statement taken from published sources. Ask the prescriber or pharmacist to review this combination; do not change any medicine on your own.",
+      "source_id": "sp-donepezil-nbk513257",
+      "verified_on": "2026-12-02",
+      "review_status": "draft_unreviewed"
     }
   ],
   "interaction_sources": [
@@ -4410,6 +4421,13 @@
       "publisher": "DailyMed (U.S. National Library of Medicine)",
       "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=0e6977ef-6a0a-4bd9-b500-6ceb15abbd5e",
       "dataset_version": "Label published Nov 25, 2026"
+    },
+    {
+      "id": "sp-donepezil-nbk513257",
+      "name": "Donepezil (StatPearls)",
+      "publisher": "StatPearls, NCBI Bookshelf (U.S. National Library of Medicine)",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK513257/",
+      "dataset_version": "Last update Aug 17, 2023"
     }
   ],
   "patient_medications": [],
