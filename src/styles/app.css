@@ -80,7 +80,7 @@ html[lang="en"] {
   font-family: var(--font-en);
 }
 html[data-text="xl"] {
-  --font-size-base: 1.25rem;
+  font-size: 125%;
 }
 html[data-contrast="high"] {
   --ink: #000;
