@@ -43,7 +43,7 @@ export interface Db {
 }
 
 function demoName(ar: string, en: string, lang: string) {
-  return lang === "ar" ? `${ar} (تجريبي)` : `${en} (demo)`;
+  return lang === "ar" ? ar : en;
 }
 
 function buildDb(lang: string): Db {
@@ -67,7 +67,7 @@ function buildDb(lang: string): Db {
       patient_profile_id: patientProfileId,
       drug_id: drugId,
       formulation_id: null,
-      prescribed_dose: lang === "ar" ? "كما في الوصفة (مثال تجريبي)" : "As prescribed (demo example)",
+      prescribed_dose: lang === "ar" ? "كما في الوصفة" : "As prescribed",
       instructions: null,
       prescriber: null,
       start_date: null,

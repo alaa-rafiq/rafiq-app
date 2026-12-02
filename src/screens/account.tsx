@@ -308,7 +308,7 @@ function NotifyCard() {
           </>
         )}
       </div>
-      {sent && <p className="muted gap"><Icon name="check" size={16} /> {a ? "اتبعت إشعار تجريبي." : "Test notification sent."}</p>}
+      {sent && <p className="muted gap"><Icon name="check" size={16} /> {a ? "اتبعت إشعار اختبار." : "Test notification sent."}</p>}
       {isCare && (
         <div style={{ marginTop: 14 }}>
           <h3 style={{ margin: "0 0 6px" }}>{a ? "تنبيه على موبايلك" : "Alerts on your phone"}</h3>

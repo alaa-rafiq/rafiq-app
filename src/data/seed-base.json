@@ -3,12 +3,12 @@
     {
       "id": "u-patient",
       "role": "patient",
-      "full_name": "ليلى (تجريبي)"
+      "full_name": "ليلى"
     },
     {
       "id": "u-caregiver",
       "role": "caregiver",
-      "full_name": "عمر (تجريبي)"
+      "full_name": "عمر"
     }
   ],
   "user_preferences": [
@@ -36,21 +36,21 @@
       "id": "p-layla",
       "user_id": "u-patient",
       "created_by": "u-patient",
-      "full_name": "ليلى (تجريبي)",
+      "full_name": "ليلى",
       "date_of_birth": "1948-04-12"
     },
     {
       "id": "p-hassan",
       "user_id": null,
       "created_by": "u-caregiver",
-      "full_name": "حسن (تجريبي)",
+      "full_name": "حسن",
       "date_of_birth": "1943-09-30"
     },
     {
       "id": "p-nadia",
       "user_id": null,
       "created_by": "u-caregiver",
-      "full_name": "نادية (تجريبي)",
+      "full_name": "نادية",
       "date_of_birth": "1951-01-21"
     }
   ],
