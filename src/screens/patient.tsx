@@ -762,8 +762,13 @@ export function MedsManager({ patientId, canManage }: { patientId: string; canMa
                   </span>
                   <div>
                     <h2>
-                      <bdi>{med.drugs?.generic_name}</bdi>
+                      <bdi>{role === "patient" ? med.drugs?.brand || med.drugs?.generic_name : med.drugs?.generic_name}</bdi>
                     </h2>
+                    {role !== "patient" && med.drugs?.brand && (
+                      <p className="muted" style={{ margin: 0 }}>
+                        <bdi>{med.drugs.brand}</bdi>
+                      </p>
+                    )}
                     {(() => {
                       const mk = markOf(med);
                       if (!mk) return null;
