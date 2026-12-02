@@ -128,7 +128,7 @@ export function LinksList({ patientId }: { patientId?: string }) {
                       aria-pressed={!!link.permissions[p]}
                       onClick={() =>
                         run(() =>
-                          db.from("permissions").update({ granted: !link.permissions[p] }).eq("relationship_id", link.relationship_id).eq("permission", p),
+                          db.from("caregiver_permissions").update({ granted: !link.permissions[p] }).eq("link_id", link.relationship_id).eq("permission", p),
                         )
                       }
                     >
@@ -365,6 +365,18 @@ export function Settings() {
         </div>
         <Icon name="chevron" size={24} className="chev" />
       </Link>
+      {profile?.role === "patient" && (
+        <Link to="/patient/care" className="card druglink rise">
+          <span className="iconwrap">
+            <Icon name="link" size={26} />
+          </span>
+          <div>
+            <h2>{t("settings.careLink")}</h2>
+            <p className="muted">{t("settings.careLinkHint")}</p>
+          </div>
+          <Icon name="chevron" size={24} className="chev" />
+        </Link>
+      )}
       <Card className="rise" style={{ "--i": 1 } as any}>
         <h2>
           <Icon name="globe" size={22} />

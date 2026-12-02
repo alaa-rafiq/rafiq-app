@@ -158,6 +158,7 @@ export const en: typeof import("./ar").ar = {
     "guideTitle": "Just two steps to start",
     "guideStep1": "1. Type the name of the person you care for",
     "guideStep2": "2. Add their medicine and times",
+    "orCode": "Or, if the patient already has a RAFIQ account, link to it with a code from them (optional).",
     "guideAdd": "Add this person",
     "guideMedsTitle": "Next: add the first medicine",
     "guideMedsText": "Type the medicine name, the dose and the times, and we will remind you.",
@@ -223,6 +224,8 @@ export const en: typeof import("./ar").ar = {
     "off": "Off",
     "privacy": "Your preferences are saved to your account.",
     "profileLink": "Profile",
+    "careLink": "Connect a caregiver (optional)",
+    "careLinkHint": "Make a temporary code if you want someone to help. You can remove them at any time.",
     "account": "Account",
     "appearance": "Appearance"
   },

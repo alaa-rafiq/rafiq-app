@@ -9,7 +9,7 @@ import { getPatientData } from "../lib/api";
 import { Avatar, Badge, Btn, Card, Empty, Field, LangSwitch, Logo, PageHead, ProgressRing, Skel, StatusBadge } from "../components/ui";
 import { Icon } from "../components/Icon";
 import { Notifier } from "../components/Notifier";
-import { ALL_PERMS, LinkCodeCreator, LinksList, useLinks } from "./account";
+import { ALL_PERMS, LinkByCode, LinkCodeCreator, LinksList, useLinks } from "./account";
 import { CheckinPanel } from "./checkin";
 import { DiaryPanel, SafetyPanel } from "./safety";
 import { DoseHistory, Interactions, MedsManager, TodayView } from "./patient";
@@ -414,6 +414,8 @@ export function CaregiverHome() {
               {t("caregiver.guideAdd")}
             </Btn>
           </form>
+          <p className="muted" style={{ margin: "16px 0 0" }}>{t("caregiver.orCode")}</p>
+          <LinkByCode onLinked={() => links.reload()} />
         </Card>
       ) : (
         <>
@@ -492,6 +494,7 @@ export function CaregiverHome() {
             </Btn>
           </form>
         </Card>
+        <LinkByCode onLinked={() => links.reload()} />
       </div>
       </details>
       )}
@@ -593,7 +596,7 @@ export function CarePatientTeam() {
   return (
     <>
       <PageHead title={t("care.title")} icon="users" />
-      <LinkCodeCreator patientId={pid} allowed={ALL_PERMS.filter((p) => !!link?.permissions[p])} />
+      {link?.owner && <LinkCodeCreator patientId={pid} allowed={ALL_PERMS.filter((p) => !!link?.permissions[p])} />}
       <LinksList patientId={pid} />
     </>
   );
