@@ -8,6 +8,7 @@ import { getDrug, searchDrugs } from "../lib/api";
 import { Badge, Card, Empty, Field, PageHead, Skel } from "../components/ui";
 import { Icon } from "../components/Icon";
 import { PackArt } from "../components/art";
+import contraAr from "../data/contra-ar.json";
 
 const FACT_SECTIONS: [string, string][] = [
   ["boxed_warning", "alert"],
@@ -208,8 +209,20 @@ export function DrugDetail() {
             <ul>
               {rows.map((f: any) => (
                 <li key={f.fact_text}>
-                  <bdi>{f.fact_text}</bdi>
-                  {sup(f.source_id)}
+                  {category === "contraindication" && lang === "ar" && (contraAr as Record<string, string>)[f.fact_text] ? (
+                    <>
+                      <span>{(contraAr as Record<string, string>)[f.fact_text]}</span>
+                      {sup(f.source_id)}
+                      <small className="muted" style={{ display: "block" }}>
+                        ترجمة مسودة بانتظار مراجعة الصيدلي. النص الأصلي في النشرة: <bdi dir="ltr">{f.fact_text}</bdi>
+                      </small>
+                    </>
+                  ) : (
+                    <>
+                      <bdi>{f.fact_text}</bdi>
+                      {sup(f.source_id)}
+                    </>
+                  )}
                 </li>
               ))}
             </ul>
