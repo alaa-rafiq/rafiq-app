@@ -52,7 +52,7 @@ export async function getPatientMeds(patientId: string, includeInactive = false)
   let q = db
     .from("patient_medications")
     .select(
-      "id, drug_id, formulation_id, prescribed_dose, instructions, prescriber, start_date, end_date, status, created_at, supply_count, supply_set_at, units_per_dose, medication_schedules(id, time_of_day, days_of_week)",
+      "id, drug_id, formulation_id, prescribed_dose, instructions, prescriber, start_date, end_date, status, created_at, supply_count, supply_set_at, units_per_dose, photo_path, medication_schedules(id, time_of_day, days_of_week)",
     )
     .eq("patient_profile_id", patientId)
     .order("created_at");
@@ -68,8 +68,16 @@ export async function getPatientMeds(patientId: string, includeInactive = false)
   const brandRes = rows.length ? await db.from("drug_brand_names").select("drug_id, brand_name, brand_name_ar, region").in("drug_id", Array.from(new Set(rows.map((m) => m.drug_id)))) : { data: [] as any[] };
   const brandOf: Record<string, string> = {};
   for (const b of ((brandRes as any).data ?? []).filter((b: any) => b.region === "EG")) brandOf[b.drug_id] ??= b.brand_name_ar || b.brand_name;
+  const photoUrl: Record<string, string> = {};
+  await Promise.all(rows.filter((m) => m.photo_path).map(async (m) => {
+    try {
+      const r = await db.storage.from("med-photos").createSignedUrl(m.photo_path, 3600);
+      if (r.data?.signedUrl) photoUrl[m.id] = r.data.signedUrl;
+    } catch {}
+  }));
   return rows.map((m) => ({
     ...m,
+    photo_url: photoUrl[m.id] ?? null,
     drugs: { generic_name: names[m.drug_id] ?? plainName(m.drug_id), pack: packs[m.drug_id] ?? null, brand: brandOf[m.drug_id] ?? null },
     drug_formulations: forms.find((f: any) => f.id === m.formulation_id) ?? null,
     medication_schedules: [...(m.medication_schedules ?? [])].sort((x: any, y: any) => String(x.time_of_day).localeCompare(String(y.time_of_day))),

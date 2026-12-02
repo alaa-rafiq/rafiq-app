@@ -382,6 +382,25 @@ function MedForm({ patientId, med, onDone }: { patientId: string; med?: any; onD
   const [unitsPerDose, setUnitsPerDose] = useState<string>(String(med?.units_per_dose ?? 1));
   const [err, setErr] = useState("");
   const [busy, setBusy] = useState(false);
+  const [photoBlob, setPhotoBlob] = useState<Blob | null>(null);
+  const [photoPrev, setPhotoPrev] = useState<string | null>(med?.photo_url ?? null);
+  const onPhoto = async (f?: File | null) => {
+    if (!f) return;
+    try {
+      const bmp = await createImageBitmap(f);
+      const k = Math.min(1, 800 / Math.max(bmp.width, bmp.height));
+      const c = document.createElement("canvas");
+      c.width = Math.round(bmp.width * k);
+      c.height = Math.round(bmp.height * k);
+      c.getContext("2d")!.drawImage(bmp, 0, 0, c.width, c.height);
+      const blob: Blob | null = await new Promise((r) => c.toBlob(r, "image/jpeg", 0.7));
+      if (!blob) throw new Error("x");
+      setPhotoBlob(blob);
+      setPhotoPrev(URL.createObjectURL(blob));
+    } catch {
+      setErr("meds.photoFail");
+    }
+  };
   const allergies = useAsync(async () => {
     const res = await db.from("patient_allergies").select("substance").eq("patient_profile_id", patientId);
     return (res.data ?? []) as any[];
@@ -445,6 +464,14 @@ function MedForm({ patientId, med, onDone }: { patientId: string; med?: any; onD
           : {}),
       };
       let medId = med?.id;
+      let photoPath: string | undefined;
+      if (photoBlob) {
+        photoPath = `${patientId}/${crypto.randomUUID()}.jpg`;
+        const up = await db.storage.from("med-photos").upload(photoPath, photoBlob, { contentType: "image/jpeg" });
+        if (up.error) throw up.error;
+        if (med?.photo_path) await db.storage.from("med-photos").remove([med.photo_path]);
+      }
+      (payload as any).photo_path = photoPath ?? med?.photo_path ?? null;
       if (med) {
         const res = await db.from("patient_medications").update(payload).eq("id", med.id);
         if (res.error) throw res.error;
@@ -486,6 +513,14 @@ function MedForm({ patientId, med, onDone }: { patientId: string; med?: any; onD
         {t("meds.note")}
       </p>
       <form onSubmit={submit} noValidate>
+        <div className="field photo-field">
+          <label htmlFor="photo" className="photo-btn">
+            {photoPrev ? <img src={photoPrev} alt="" className="photo-prev" /> : <Icon name="plus" size={28} />}
+            <span>{t(photoPrev ? "meds.photoRetake" : "meds.photoTake")}</span>
+          </label>
+          <input id="photo" type="file" accept="image/*" capture="environment" className="sr-only" onChange={(e) => onPhoto(e.target.files?.[0])} />
+          <p className="hint" style={{ margin: "6px 0 0" }}>{t("meds.photoHint")}</p>
+        </div>
         <div className="field">
           <label htmlFor="drug">
             {t("meds.nameLabel")} <span className="hint">({t("meds.nameHint")})</span>
@@ -758,7 +793,7 @@ export function MedsManager({ patientId, canManage }: { patientId: string; canMa
               <Card key={med.id} className="med-card rise" style={{ "--i": i } as any}>
                 <div className="top">
                   <span className="med-pic">
-                    <PackArt color={med.drugs?.pack?.color} form={med.drugs?.pack?.form} photo={med.drugs?.pack?.photo_url} size={96} />
+                    <PackArt color={med.drugs?.pack?.color} form={med.drugs?.pack?.form} photo={med.photo_url || med.drugs?.pack?.photo_url} size={96} />
                   </span>
                   <div>
                     <h2>

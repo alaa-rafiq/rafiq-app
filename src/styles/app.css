@@ -2308,3 +2308,8 @@ textarea {
 .orig { margin-top: 4px; font-size: .85rem; }
 .orig summary { cursor: pointer; }
 .orig bdi { display: block; margin-top: 4px; }
+
+.photo-btn{display:flex;align-items:center;gap:14px;min-height:72px;padding:12px 16px;border:2px dashed var(--teal,#17666a);border-radius:16px;background:#fff;font-weight:800;font-size:1.1rem;cursor:pointer}
+.photo-prev{width:96px;height:72px;object-fit:cover;border-radius:10px}
+.pack-art{object-fit:cover}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
