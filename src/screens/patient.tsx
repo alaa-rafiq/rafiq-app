@@ -36,7 +36,7 @@ export function PatientShell() {
   return (
     <div className="p-shell">
       {patientProfileId && <Notifier patientIds={[patientProfileId]} mode="patient" />}
-      <a className="skip" href="#main">
+      <a className="skip" href="#main" onClick={(e) => { e.preventDefault(); const m = document.getElementById("main"); if (m) { m.setAttribute("tabindex", "-1"); m.focus(); } }}>
         {t("common.skip")}
       </a>
       <header className="topbar">

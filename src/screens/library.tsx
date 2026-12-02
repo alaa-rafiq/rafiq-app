@@ -116,7 +116,20 @@ export function DrugDetail() {
   };
   const sup = (sid: string) => (
     <sup className="src-sup">
-      <a href={`#src-${sid}`}>[{numOf(sid)}]</a>
+      <a
+        href={`#src-${sid}`}
+        onClick={(e) => {
+          e.preventDefault();
+          const el = document.getElementById(`src-${sid}`);
+          if (el) {
+            el.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
+            el.classList.add("src-flash");
+            setTimeout(() => el.classList.remove("src-flash"), 1800);
+          }
+        }}
+      >
+        [{numOf(sid)}]
+      </a>
     </sup>
   );
 

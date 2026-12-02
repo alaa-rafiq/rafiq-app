@@ -34,7 +34,7 @@ export function CaregiverShell() {
   return (
     <div className="c-shell">
       <CaregiverNotifier />
-      <a className="skip" href="#main">
+      <a className="skip" href="#main" onClick={(e) => { e.preventDefault(); const m = document.getElementById("main"); if (m) { m.setAttribute("tabindex", "-1"); m.focus(); } }}>
         {t("common.skip")}
       </a>
       <aside className="sidebar">

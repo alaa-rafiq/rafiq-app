@@ -2292,3 +2292,5 @@ select,
 textarea {
   scroll-margin-bottom: 156px;
 }
+
+.src-flash { background: color-mix(in srgb, var(--accent, #ffc400) 22%, transparent); border-radius: 6px; }
