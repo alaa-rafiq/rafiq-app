@@ -104,8 +104,8 @@ export function SafetyPanel({ patientId }: { patientId: string }) {
       <p className="notice" role="note">
         <Icon name="info" size={20} />
         {a
-          ? "مسودة مرجعية: المعلومات دي لم تتراجع من صيدلي لسه، ومش أساس لأي قرار علاجي. اسأل الصيدلي أو الدكتور."
-          : "Reference draft: this information has not been reviewed by a pharmacist yet and must not guide any treatment decision. Ask a pharmacist or doctor."}
+          ? "معلومات إرشادية، اسأل الصيدلي أو الطبيب"
+          : "For guidance only. Ask a pharmacist or doctor."}
       </p>
 
       <Card>
@@ -159,7 +159,7 @@ export function SafetyPanel({ patientId }: { patientId: string }) {
           {a ? "تنبيه الحساسية مع الأدوية الحالية" : "Allergy alerts for current medicines"}
         </h2>
         <Badge tone="yellow" icon="clock">
-          {a ? "مسودة بانتظار مراجعة الصيدلي" : "Draft, pending pharmacist review"}
+          {a ? "معلومات إرشادية، اسأل الصيدلي أو الطبيب" : "For guidance only. Ask a pharmacist or doctor."}
         </Badge>
         {conflicts.length > 0 ? (
           <ul className="gap">
@@ -186,7 +186,7 @@ export function SafetyPanel({ patientId }: { patientId: string }) {
           {a ? "تكرار العلاج" : "Duplicate therapy"}
         </h2>
         <Badge tone="yellow" icon="clock">
-          {a ? "مسودة بانتظار مراجعة الصيدلي" : "Draft, pending pharmacist review"}
+          {a ? "معلومات إرشادية، اسأل الصيدلي أو الطبيب" : "For guidance only. Ask a pharmacist or doctor."}
         </Badge>
         {dupIngredient.length === 0 && dupClass.length === 0 && !(chei && definiteAnti.length) ? (
           <p className="muted gap">
@@ -241,7 +241,7 @@ export function SafetyPanel({ patientId }: { patientId: string }) {
           {a ? "العبء المضاد للكولين (مقياس ACB)" : "Anticholinergic burden (ACB scale)"}
         </h2>
         <Badge tone="yellow" icon="clock">
-          {a ? "مسودة بانتظار مراجعة الصيدلي" : "Draft, pending pharmacist review"}
+          {a ? "معلومات إرشادية، اسأل الصيدلي أو الطبيب" : "For guidance only. Ask a pharmacist or doctor."}
         </Badge>
         {scored.length === 0 ? (
           <p className="muted gap">

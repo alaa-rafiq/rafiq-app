@@ -107,7 +107,7 @@ export function Landing() {
             <figure><div className="phone-preview"><img src="/previews/today-v2.webp" width="390" height="775" loading="lazy" alt={a ? "الشاشة الرئيسية الشخصية في رفيق" : "RAFIQ personal home screen"}/></div><figcaption><h3>{a ? "يومك واضح قدامك" : "Your day at a glance"}</h3><p>{a ? "الجرعات والتقدم اليومي في مكان واحد." : "Doses and daily progress in one place."}</p></figcaption></figure>
             <figure><div className="phone-preview"><img src="/previews/care-v2.webp" width="390" height="775" loading="lazy" alt={a ? "لوحة متابعة مقدم الرعاية" : "Caregiver overview"}/></div><figcaption><h3>{a ? "متابعة من غير لخبطة" : "A clearer overview"}</h3><p>{a ? "ملخص لكل شخص، وسجل للجرعات اللي اتسجلت." : "A separate overview and dose history for each person."}</p></figcaption></figure>
           </div>
-          <p className="preview-note">{a ? "الإشعارات حاليًا على نفس الجهاز طالما التطبيق مفتوح، ومعلومات الأدوية لسه بانتظار مراجعة الصيدلي. لا تستخدمها لاتخاذ قرار علاجي." : "Notifications work on the same device while the app is open. Medicine information awaits pharmacist review and must not guide treatment decisions."}</p>
+          <p className="preview-note">{a ? "الإشعارات حاليًا على نفس الجهاز طالما التطبيق مفتوح. معلومات الأدوية إرشادية، اسأل الصيدلي أو الطبيب." : "Notifications work on the same device while the app is open. Medicine information is for guidance only. Ask a pharmacist or doctor."}</p>
         </section>
         <section className="inside-section" aria-labelledby="inside-title">
           <h2 id="inside-title">{a ? "إيه اللي جوه رفيق" : "What is inside RAFIQ"}</h2>
@@ -135,7 +135,7 @@ export function Landing() {
             <ul className="ticks-dark">
               {[
                 a ? "كل حساب منفصل، وبياناتك بتتحفظ في حسابك بس. تقدر تمسح حسابك وبياناتك في أي وقت من الإعدادات." : "Every account is separate and your data is saved in your own account only. You can delete your account and data any time in Settings.",
-                a ? "معلومات الأدوية والتداخلات مسودة بانتظار مراجعة صيدلي أو طبيب، ومش بديل عن رأيهم." : "Medicine and interaction information is a draft awaiting pharmacist or doctor review. It does not replace their advice.",
+                a ? "معلومات الأدوية والتداخلات إرشادية، ومش بديل عن رأي الصيدلي أو الطبيب." : "Medicine and interaction information is for guidance only. It does not replace a pharmacist or doctor.",
                 a ? "أي حاجة مش مغطاة بتظهر \"غير مقيّمة\"، مش \"آمنة\"." : "Anything we do not cover is shown as \"unassessed\", never as safe.",
                 a ? "الحساب بيتفعّل بكود بيوصل لبريدك، ومحدش يقدر يفتح حسابك من غيره." : "Your account is activated with a code sent to your email, so nobody can open one in your name without it."
               ].map((x) => <li key={x}><Icon name="check" size={18} />{x}</li>)}
@@ -147,7 +147,7 @@ export function Landing() {
           {[
             [a ? "هل رفيق بيدي نصايح علاجية؟" : "Does RAFIQ give medical advice?", a ? "لا. رفيق بينظم المواعيد ويعرض معلومات مسودة، والقرار العلاجي دايمًا للطبيب أو الصيدلي." : "No. RAFIQ organizes routines and shows draft information. Treatment decisions stay with the doctor or pharmacist."],
             [a ? "هل التذكير بيوصل لمقدم الرعاية؟" : "Are reminders sent to the caregiver?", a ? "لسه. الإشعارات بتظهر على نفس الجهاز طالما التطبيق مفتوح. الإرسال لهاتف مقدم الرعاية والتنبيه والتطبيق مقفول محتاجين خادم إشعارات لسه مش موجود." : "Not yet. Notifications appear on the same device while the app is open. Sending to a caregiver's phone, or alerting when the app is closed, needs a push server that is not built yet."],
-            [a ? "الأدوية دي مصرية؟" : "Are these medicines sold in Egypt?", a ? "المكتبة مبنية على أسماء تجارية متداولة في مصر، ولسه محتاجة مراجعة صيدلي." : "The library is built on brand names sold in Egypt and still needs pharmacist review."],
+            [a ? "الأدوية دي مصرية؟" : "Are these medicines sold in Egypt?", a ? "المكتبة مبنية على أسماء تجارية متداولة في مصر." : "The library is built on brand names sold in Egypt."],
             [a ? "محتاج حساب؟" : "Do I need an account?", a ? "أيوه. بتسجل ببريدك وبتختار إنك لنفسك أو مقدم رعاية، وبيوصلك كود تفعيل. كل حساب بيحفظ بياناته لوحده." : "Yes. You sign up with your email, choose for yourself or caregiver, and get an activation code. Each account keeps its own data."]
           ].map(([q, ans]) => (
             <details className="faq" key={q}><summary>{q}</summary><p>{ans}</p></details>

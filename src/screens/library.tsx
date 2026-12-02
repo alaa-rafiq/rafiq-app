@@ -227,7 +227,7 @@ export function DrugDetail() {
                       <span>{(contraAr as Record<string, string>)[f.fact_text]}</span>
                       {sup(f.source_id)}
                       <details className="orig">
-                        <summary className="muted">ترجمة مسودة بانتظار مراجعة الصيدلي. اعرض النص الأصلي</summary>
+                        <summary className="muted">اعرض النص الأصلي</summary>
                         <bdi dir="ltr" className="muted">{f.fact_text}</bdi>
                       </details>
                     </>

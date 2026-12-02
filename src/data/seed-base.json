@@ -2987,7 +2987,7 @@
       "id": "x-eg-lecanemab",
       "drug_id": "lecanemab",
       "category": "precaution",
-      "fact_text": "Egyptian market: Lecanemab (Leqembi) is not listed in Egyptian drug market aggregators and is not routinely available in Egyptian pharmacies as of 2026-11-29; access, where possible, is through named-patient import channels only. Draft note pending pharmacist review.",
+      "fact_text": "Egyptian market: Lecanemab (Leqembi) is not listed in Egyptian drug market aggregators and is not routinely available in Egyptian pharmacies as of 2026-11-29; access, where possible, is through named-patient import channels only.",
       "sort_order": 90,
       "source_id": "eg-dawaagate"
     },
@@ -2995,7 +2995,7 @@
       "id": "x-eg-donanemab",
       "drug_id": "donanemab",
       "category": "precaution",
-      "fact_text": "Egyptian market: Donanemab (Kisunla) is not listed in Egyptian drug market aggregators and is not routinely available in Egyptian pharmacies as of 2026-11-29; access, where possible, is through named-patient import channels only. Draft note pending pharmacist review.",
+      "fact_text": "Egyptian market: Donanemab (Kisunla) is not listed in Egyptian drug market aggregators and is not routinely available in Egyptian pharmacies as of 2026-11-29; access, where possible, is through named-patient import channels only.",
       "sort_order": 90,
       "source_id": "eg-dawaagate"
     },
