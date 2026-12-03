@@ -41,7 +41,7 @@ export function PatientShell() {
         {t("common.skip")}
       </a>
       <header className="topbar">
-        <Logo to="/patient" brain={false} />
+        <Logo to="/patient" />
         <EasyToggle />
         <LangSwitch />
       </header>
