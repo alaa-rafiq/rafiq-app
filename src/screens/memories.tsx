@@ -39,8 +39,9 @@ export function MemoryLane() {
   return <MemoryList pid={patientProfileId} editable />;
 }
 
-export function MemoryList({ pid: patientProfileId, editable }: { pid: string | null | undefined; editable?: boolean }) {
+export function MemoryList({ pid: patientProfileId, editable, who }: { pid: string | null | undefined; editable?: boolean; who?: string }) {
   const { t } = useLang();
+  const person = who || "";
   const [items, setItems] = useState<any[] | null>(null);
   const [urls, setUrls] = useState<Record<string, { photo?: string; audio?: string }>>({});
   const [adding, setAdding] = useState(false);
@@ -85,7 +86,11 @@ export function MemoryList({ pid: patientProfileId, editable }: { pid: string | 
           <Icon name="arrow" size={22} /> {t("common.back")}
         </Link>
       )}
-      <PageHead title={t("memories.title")} sub={t("memories.sub")} icon="heart" />
+      <PageHead
+        title={editable ? t("memories.title") : t("memories.viewerTitle", { n: person })}
+        sub={editable ? t("memories.sub") : t("memories.viewerSub", { n: person })}
+        icon="heart"
+      />
       {editable && (
         <p className="muted">
           <Icon name="lock" size={18} /> {t("memories.private")}
@@ -111,8 +116,8 @@ export function MemoryList({ pid: patientProfileId, editable }: { pid: string | 
         <Skel h={160} />
       ) : items.length === 0 && !adding ? (
         <Card>
-          <Empty icon="heart" title={t("memories.empty")}>
-            <p className="muted">{t("memories.emptyHint")}</p>
+          <Empty icon="heart" title={editable ? t("memories.empty") : t("memories.viewerEmpty")}>
+            <p className="muted">{editable ? t("memories.emptyHint") : t("memories.viewerEmptyHint", { n: person })}</p>
           </Empty>
         </Card>
       ) : (

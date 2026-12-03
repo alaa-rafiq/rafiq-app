@@ -507,6 +507,7 @@ interface DetailCtx {
   pid: string;
   canManage: boolean;
   canLog: boolean;
+  name?: string;
 }
 
 export function CaregiverPatient() {
@@ -524,7 +525,7 @@ export function CaregiverPatient() {
       </p>
     );
 
-  const ctx: DetailCtx = { pid, canManage: !!link.permissions.manage_medications, canLog: !!link.permissions.log_doses };
+  const ctx: DetailCtx = { pid, canManage: !!link.permissions.manage_medications, canLog: !!link.permissions.log_doses, name: link.patient_name ?? "" };
   const canInvite = !!link.permissions.invite_caregivers;
   const tabs: [string, string, string][] = [
     ["today", "caregiver2.tabToday", "calendar"],
@@ -615,8 +616,8 @@ export function CarePatientDiary() {
 }
 
 export function CarePatientMemories() {
-  const { pid } = useDetail();
-  return <MemoryList pid={pid} />;
+  const { pid, name } = useDetail();
+  return <MemoryList pid={pid} who={name} />;
 }
 
 export function CarePatientCheckin() {
