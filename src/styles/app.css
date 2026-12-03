@@ -2383,3 +2383,7 @@ textarea.input { width: 100%; padding: 14px 16px; border-radius: var(--radius-md
 .talk-fab { position: fixed; z-index: 30; inset-inline-start: 16px; bottom: 100px; display: inline-flex; align-items: center; gap: 10px; min-height: 64px; padding: 0 22px; border-radius: 999px; background: var(--yellow); color: #2F3A34; font-weight: 800; text-decoration: none; box-shadow: 0 8px 22px rgba(185, 127, 104, 0.35); }
 
 .logo-brain { height: 46px; width: auto; display: block; flex: none; }
+@media (max-width: 520px) {
+  .talk-fab { width: 64px; min-height: 64px; padding: 0; border-radius: 50%; justify-content: center; }
+  .talk-fab span { display: none; }
+}
