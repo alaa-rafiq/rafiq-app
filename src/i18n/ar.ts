@@ -435,6 +435,7 @@ export const ar = {
     "view_medications": "عرض الأدوية",
     "manage_medications": "إدارة الأدوية",
     "log_doses": "تسجيل الجرعات",
+    "view_memories": "عرض الذكريات",
     "invite_caregivers": "دعوة مقدمي رعاية",
     "error": "تعذّر تنفيذ الطلب.",
     "permsForCode": "الصلاحيات التي يمنحها هذا الرمز",
@@ -448,6 +449,7 @@ export const ar = {
     "tabIx": "التداخلات",
     "tabSafety": "السلامة",
     "tabDiary": "الأعراض",
+    "tabMemories": "الذكريات",
     "tabCheckin": "المتابعة الشهرية",
     "tabTeam": "فريق الرعاية"
   },

@@ -15,6 +15,7 @@ import {
   CarePatientInteractions,
   CarePatientMeds,
   CarePatientTeam, CarePatientCheckin,
+  CarePatientMemories,
   CarePatientSafety, CarePatientDiary,
   CarePatientToday,
 } from "./screens/caregiver";
@@ -67,6 +68,7 @@ export default function App() {
                 <Route path="safety" element={<CarePatientSafety />} />
                 <Route path="diary" element={<CarePatientDiary />} />
                 <Route path="checkin" element={<CarePatientCheckin />} />
+                <Route path="memories" element={<CarePatientMemories />} />
                 <Route path="team" element={<CarePatientTeam />} />
               </Route>
               <Route path="library" element={<Library />} />

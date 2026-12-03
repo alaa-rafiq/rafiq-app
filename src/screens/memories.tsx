@@ -35,8 +35,12 @@ function Voice({ url, label }: { url: string; label: string }) {
 }
 
 export function MemoryLane() {
-  const { t } = useLang();
   const { patientProfileId } = useAuth();
+  return <MemoryList pid={patientProfileId} editable />;
+}
+
+export function MemoryList({ pid: patientProfileId, editable }: { pid: string | null | undefined; editable?: boolean }) {
+  const { t } = useLang();
   const [items, setItems] = useState<any[] | null>(null);
   const [urls, setUrls] = useState<Record<string, { photo?: string; audio?: string }>>({});
   const [adding, setAdding] = useState(false);
@@ -76,20 +80,24 @@ export function MemoryLane() {
 
   return (
     <>
-      <Link to="/patient" className="back-link">
-        <Icon name="arrow" size={22} /> {t("common.back")}
-      </Link>
+      {editable && (
+        <Link to="/patient" className="back-link">
+          <Icon name="arrow" size={22} /> {t("common.back")}
+        </Link>
+      )}
       <PageHead title={t("memories.title")} sub={t("memories.sub")} icon="heart" />
-      <p className="muted">
-        <Icon name="lock" size={18} /> {t("memories.private")}
-      </p>
+      {editable && (
+        <p className="muted">
+          <Icon name="lock" size={18} /> {t("memories.private")}
+        </p>
+      )}
       {err && <p className="error" role="alert">{t(err)}</p>}
-      {!adding && (
+      {editable && !adding && (
         <Btn size="lg" block onClick={() => setAdding(true)} disabled={(items?.length ?? 0) >= MAX_ITEMS}>
           <Icon name="plus" size={22} /> {t("memories.add")}
         </Btn>
       )}
-      {adding && patientProfileId && (
+      {editable && adding && patientProfileId && (
         <AddMemory
           pid={patientProfileId}
           onDone={() => {
@@ -119,9 +127,11 @@ export function MemoryLane() {
               {m.story && <p className="memory-story">{m.story}</p>}
               <div className="memory-actions">
                 {urls[m.id]?.audio && <Voice url={urls[m.id].audio!} label={t("memories.listen")} />}
-                <Btn variant="ghost" onClick={() => remove(m)}>
-                  <Icon name="trash" size={20} /> {t("memories.delete")}
-                </Btn>
+                {editable && (
+                  <Btn variant="ghost" onClick={() => remove(m)}>
+                    <Icon name="trash" size={20} /> {t("memories.delete")}
+                  </Btn>
+                )}
               </div>
             </Card>
           ))}

@@ -9,6 +9,7 @@ import { getPatientData } from "../lib/api";
 import { Avatar, Badge, Btn, Card, Empty, Field, LangSwitch, Logo, PageHead, ProgressRing, Skel, StatusBadge } from "../components/ui";
 import { Icon } from "../components/Icon";
 import { Notifier } from "../components/Notifier";
+import { MemoryList } from "./memories";
 import { ALL_PERMS, LinkByCode, LinkCodeCreator, LinksList, useLinks } from "./account";
 import { CheckinPanel } from "./checkin";
 import { DiaryPanel, SafetyPanel } from "./safety";
@@ -532,6 +533,7 @@ export function CaregiverPatient() {
     ["safety", "caregiver2.tabSafety", "shield"],
     ["diary", "caregiver2.tabDiary", "file"],
     ["checkin", "caregiver2.tabCheckin", "chart"],
+    ...(link.permissions.view_memories ? [["memories", "caregiver2.tabMemories", "heart"] as [string, string, string]] : []),
     ...(canInvite ? [["team", "caregiver2.tabTeam", "users"] as [string, string, string]] : []),
   ];
 
@@ -610,6 +612,11 @@ export function CarePatientSafety() {
 export function CarePatientDiary() {
   const { pid } = useDetail();
   return <DiaryPanel patientId={pid} />;
+}
+
+export function CarePatientMemories() {
+  const { pid } = useDetail();
+  return <MemoryList pid={pid} />;
 }
 
 export function CarePatientCheckin() {

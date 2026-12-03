@@ -435,6 +435,7 @@ export const en: typeof import("./ar").ar = {
     "view_medications": "View medications",
     "manage_medications": "Manage medications",
     "log_doses": "Log doses",
+    "view_memories": "View memories",
     "invite_caregivers": "Invite caregivers",
     "error": "The request could not be completed.",
     "permsForCode": "Permissions this code grants",
@@ -448,6 +449,7 @@ export const en: typeof import("./ar").ar = {
     "tabIx": "Interactions",
     "tabSafety": "Safety",
     "tabDiary": "Symptoms",
+    "tabMemories": "Memories",
     "tabCheckin": "Monthly check-in",
     "tabTeam": "Care team"
   },

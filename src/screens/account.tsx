@@ -8,7 +8,7 @@ import { disablePush, enablePush, isIos, isStandalone, pushActive, pushSupported
 import { notifyPermission, requestNotify, setNotifyEnabled, notifyEnabled, showNotice } from "../lib/notify";
 import { Avatar, Badge, Btn, Card, Empty, Field, Icon, PageHead, EasyToggle } from "../components/ui";
 
-export const ALL_PERMS = ["view_profile", "view_medications", "manage_medications", "log_doses", "manage_profile", "invite_caregivers"];
+export const ALL_PERMS = ["view_profile", "view_medications", "manage_medications", "log_doses", "manage_profile", "view_memories", "invite_caregivers"];
 const DEFAULT_CODE_PERMS = ["view_profile", "view_medications", "manage_medications", "log_doses"];
 
 export function useLinks() {
