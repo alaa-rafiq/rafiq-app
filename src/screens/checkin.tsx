@@ -79,7 +79,7 @@ function Chart({ rows, scores, a }: { rows: { checkin_date: string; answers: Rec
   const pad = { l: 40, r: 44, t: 14, b: 30 };
   const iw = W - pad.l - pad.r;
   const ih = H - pad.t - pad.b;
-  const colors = ["#17666a", "#d9a400", "#81796b"];
+  const colors = ["#4F6A5B", "#d9a400", "#81796b"];
   const tm = (d: string) => new Date(d).getTime();
   const all = [...rows.map((r) => tm(r.checkin_date)), ...scores.map((r) => tm(r.test_date))];
   const lo = Math.min(...all);

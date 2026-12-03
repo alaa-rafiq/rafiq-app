@@ -3,7 +3,7 @@ export function SunArt() {
     <svg viewBox="0 0 200 200" className="sun-art" aria-hidden="true" focusable="false">
       <circle cx="100" cy="100" r="98" fill="#FFFFFF" opacity=".06" />
       <circle cx="100" cy="100" r="70" fill="#FFFFFF" opacity=".09" />
-      <circle cx="100" cy="100" r="42" fill="#FFC400" />
+      <circle cx="100" cy="100" r="42" fill="#D6A18B" />
     </svg>
   );
 }
@@ -25,11 +25,11 @@ export function DoneArt() {
   return (
     <svg viewBox="0 0 160 160" className="done-art" aria-hidden="true" focusable="false">
       <circle cx="80" cy="80" r="70" fill="#E4F1EF" />
-      <circle cx="80" cy="80" r="50" fill="#17666A" />
-      <path d="M58 82l15 15 30-32" fill="none" stroke="#FFC400" strokeWidth="10" strokeLinecap="round" strokeLinejoin="round" />
-      <circle cx="132" cy="30" r="9" fill="#FFC400" />
-      <circle cx="26" cy="124" r="6" fill="#FFC400" opacity=".7" />
-      <circle cx="136" cy="130" r="5" fill="#17666A" opacity=".4" />
+      <circle cx="80" cy="80" r="50" fill="#4F6A5B" />
+      <path d="M58 82l15 15 30-32" fill="none" stroke="#D6A18B" strokeWidth="10" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx="132" cy="30" r="9" fill="#D6A18B" />
+      <circle cx="26" cy="124" r="6" fill="#D6A18B" opacity=".7" />
+      <circle cx="136" cy="130" r="5" fill="#4F6A5B" opacity=".4" />
     </svg>
   );
 }
@@ -42,23 +42,23 @@ export function CompanionArt() {
       <defs>
         <linearGradient id="skyg" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#E4F1EF" />
-          <stop offset="1" stopColor="#F8F7F1" />
+          <stop offset="1" stopColor="#F5EFE4" />
         </linearGradient>
       </defs>
       <rect width="520" height="440" rx="44" fill="url(#skyg)" />
-      <circle cx="415" cy="96" r="104" fill="#FFC400" opacity=".10" />
-      <circle cx="415" cy="96" r="76" fill="#FFC400" opacity=".18" />
-      <circle cx="415" cy="96" r="48" fill="#FFC400" />
-      <path d="M0 352c110-38 200-6 290-22s170-8 230-26v136H0z" fill="#17666A" opacity=".14" />
-      <path d="M0 392c96-30 196 0 312-14 92-11 150 4 208-6v68H0z" fill="#17666A" opacity=".26" />
-      <g fill="#17666A">
+      <circle cx="415" cy="96" r="104" fill="#D6A18B" opacity=".10" />
+      <circle cx="415" cy="96" r="76" fill="#D6A18B" opacity=".18" />
+      <circle cx="415" cy="96" r="48" fill="#D6A18B" />
+      <path d="M0 352c110-38 200-6 290-22s170-8 230-26v136H0z" fill="#4F6A5B" opacity=".14" />
+      <path d="M0 392c96-30 196 0 312-14 92-11 150 4 208-6v68H0z" fill="#4F6A5B" opacity=".26" />
+      <g fill="#4F6A5B">
         <path d="M44 392c-8-44 4-80 30-104-4 46 6 74-6 104z" opacity=".85" />
         <path d="M72 392c4-34 20-58 48-72-10 32-12 50-24 72z" opacity=".6" />
       </g>
-      <g fill="#17666A" opacity=".7">
+      <g fill="#4F6A5B" opacity=".7">
         <path d="M470 400c-6-34 6-62 28-82-2 38 4 58-4 82z" />
       </g>
-      <path d="M64 440v-60c0-52 44-78 104-78s104 26 104 78v60z" fill="#17666A" />
+      <path d="M64 440v-60c0-52 44-78 104-78s104 26 104 78v60z" fill="#4F6A5B" />
       <path d="M146 300h40v24c-12 12-28 12-40 0z" fill="#E9B98F" />
       <circle cx="166" cy="236" r="56" fill="#F1C9A5" />
       <path d="M110 232c-6-62 40-84 80-76 38 8 48 44 38 78-12-30-36-42-64-40-26 2-42 16-54 38z" fill="#F4F1EA" />
@@ -70,7 +70,7 @@ export function CompanionArt() {
       </g>
       <circle cx="144" cy="244" r="3.5" fill="#1F2A2B" />
       <circle cx="188" cy="244" r="3.5" fill="#1F2A2B" />
-      <path d="M236 440v-46c0-44 40-68 92-68s92 24 92 68v46z" fill="#FFC400" />
+      <path d="M236 440v-46c0-44 40-68 92-68s92 24 92 68v46z" fill="#D6A18B" />
       <path d="M308 324h40v22c-12 11-28 11-40 0z" fill="#C98F5F" />
       <circle cx="328" cy="268" r="50" fill="#D49A6A" />
       <path d="M278 262c-6-52 28-70 54-68 30 2 52 24 46 66-10-26-30-36-52-36-22 0-38 10-48 38z" fill="#2E2420" />
@@ -83,7 +83,7 @@ export function CompanionArt() {
       <circle cx="246" cy="160" r="34" fill="#FFFFFF" opacity=".9" />
       <path
         d="M246 182s-22-13.5-22-28.5a12.4 12.4 0 0 1 22-7.3 12.4 12.4 0 0 1 22 7.3c0 15-22 28.5-22 28.5z"
-        fill="#17666A"
+        fill="#4F6A5B"
       />
     </svg>
   );
@@ -93,7 +93,7 @@ export function CompanionArt() {
 // (caregiver-taken box photo), otherwise a calm drawn placeholder keyed by
 // pack color + dosage form, so real photos drop in later with no rework.
 export function PackArt({
-  color = "#17666a",
+  color = "#4F6A5B",
   form = "tablet",
   photo,
   size = 64,
@@ -112,7 +112,7 @@ export function PackArt({
       {form === "capsule" && (
         <g transform="rotate(-28 32 27)">
           <rect x="19" y="21" width="26" height="12" rx="6" fill="#f8f7f1" />
-          <rect x="32" y="21" width="13" height="12" rx="6" fill="#ffc400" />
+          <rect x="32" y="21" width="13" height="12" rx="6" fill="#D6A18B" />
         </g>
       )}
       {form === "patch" && (

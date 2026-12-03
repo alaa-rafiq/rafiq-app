@@ -15,8 +15,8 @@ export function BrandIntro() {
       <svg viewBox="0 0 40 40" width="116" height="116">
         <g className="intro-sun">
           <circle cx="20" cy="20" r="19" fill="#e4f1ef"/>
-          <circle cx="20" cy="20" r="13" fill="#ffc400"/>
-          <path d="M20 27.5s-7.5-4.6-7.5-9.7a4.2 4.2 0 0 1 7.5-2.5 4.2 4.2 0 0 1 7.5 2.5c0 5.1-7.5 9.7-7.5 9.7z" fill="#17666a"/>
+          <circle cx="20" cy="20" r="13" fill="#D6A18B"/>
+          <path d="M20 27.5s-7.5-4.6-7.5-9.7a4.2 4.2 0 0 1 7.5-2.5 4.2 4.2 0 0 1 7.5 2.5c0 5.1-7.5 9.7-7.5 9.7z" fill="#4F6A5B"/>
         </g>
       </svg>
     </div>
