@@ -3,6 +3,7 @@ import { HashRouter, Navigate, Route, Routes } from "react-router-dom";
 import { LangProvider } from "./i18n";
 import { AuthProvider, RequireRole } from "./auth";
 import { Forgot, Landing, Login, Register, Role } from "./screens/public";
+import { Talk } from "./screens/talk";
 import { MemoryLane } from "./screens/memories";
 import { Interactions, PatientHome, PatientInteractions, PatientMeds, PatientShell, PatientToday } from "./screens/patient";
 import { Profile, PatientCare, Settings } from "./screens/account";
@@ -46,6 +47,7 @@ export default function App() {
               <Route path="interactions" element={<PatientInteractions />} />
               <Route path="care" element={<PatientCare />} />
               <Route path="memories" element={<MemoryLane />} />
+              <Route path="talk" element={<Talk />} />
               <Route path="profile" element={<Profile />} />
               <Route path="settings" element={<Settings />} />
             </Route>

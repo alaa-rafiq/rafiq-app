@@ -12,7 +12,7 @@ import { DoneArt, MoonArt, PackArt, SunArt } from "../components/art";
 import { dosesOn, doseState } from "../lib/schedule";
 
 export function PatientShell() {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const { patientProfileId } = useAuth();
   useEffect(() => {
     const apply = () => {
@@ -48,6 +48,12 @@ export function PatientShell() {
       <main id="main" className="container narrow patient-wide">
         <Outlet />
       </main>
+      {!pathname.startsWith("/patient/talk") && (
+        <Link to="/patient/talk" className="talk-fab" aria-label={lang === "ar" ? "اتكلم مع رفيق" : "Talk to RAFIQ"}>
+          <Icon name="mic" size={30} />
+          <span>{lang === "ar" ? "اتكلم مع رفيق" : "Talk to RAFIQ"}</span>
+        </Link>
+      )}
       <nav className="tabbar" aria-label={t("nav.main")}>
         <span className="tab-glider" style={{ "--tab": activeTab } as any} aria-hidden="true" />
         {tabs.map(([to, icon, label, end], ti) => (

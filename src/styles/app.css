@@ -2368,3 +2368,15 @@ html[data-easy="1"] * {
 .memory-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
 .field-label { font-weight: 800; }
 textarea.input { width: 100%; padding: 14px 16px; border-radius: var(--radius-md); border: 2px solid var(--sand); background: #fff; font: inherit; color: var(--ink); }
+
+/* Talk to RAFIQ */
+.talk-stage { display: grid; justify-items: center; gap: 12px; margin: 16px 0 24px; }
+.talk-mic { width: 160px; height: 160px; border-radius: 50%; border: 0; background: var(--teal); color: #fff; display: grid; place-items: center; cursor: pointer; box-shadow: 0 12px 30px rgba(58, 79, 67, 0.28); transition: transform var(--dur) var(--ease), background var(--dur); }
+.talk-mic.listening { background: #B97F68; box-shadow: 0 0 0 14px rgba(214, 161, 139, 0.35); }
+.talk-mic.speaking { background: var(--teal-dark); box-shadow: 0 0 0 10px rgba(120, 144, 128, 0.35); }
+.talk-mic.thinking { opacity: 0.75; }
+.talk-state { font-size: 1.3rem; font-weight: 800; margin: 0; }
+.talk-big { font-size: 1.5rem; line-height: 1.8; margin: 0 0 16px; font-weight: 700; }
+.talk-urgent { border: 3px solid #B3261E; }
+.talk-input { flex: 1 1 220px; min-height: 56px; padding: 0 16px; border-radius: var(--radius-md); border: 2px solid var(--sand); background: #fff; font: inherit; color: var(--ink); }
+.talk-fab { position: fixed; z-index: 30; inset-inline-start: 16px; bottom: 100px; display: inline-flex; align-items: center; gap: 10px; min-height: 64px; padding: 0 22px; border-radius: 999px; background: var(--yellow); color: #2F3A34; font-weight: 800; text-decoration: none; box-shadow: 0 8px 22px rgba(185, 127, 104, 0.35); }
