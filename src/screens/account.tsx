@@ -6,7 +6,7 @@ import { db } from "../data/db";
 import { useAsync } from "../lib/hooks";
 import { disablePush, enablePush, isIos, isStandalone, pushActive, pushSupported } from "../lib/push";
 import { notifyPermission, requestNotify, setNotifyEnabled, notifyEnabled, showNotice } from "../lib/notify";
-import { Avatar, Badge, Btn, Card, Empty, Field, Icon, PageHead } from "../components/ui";
+import { Avatar, Badge, Btn, Card, Empty, Field, Icon, PageHead, EasyToggle } from "../components/ui";
 
 export const ALL_PERMS = ["view_profile", "view_medications", "manage_medications", "log_doses", "manage_profile", "invite_caregivers"];
 const DEFAULT_CODE_PERMS = ["view_profile", "view_medications", "manage_medications", "log_doses"];
@@ -408,6 +408,10 @@ export function Settings() {
             {t("settings.textXL")}
           </button>
         </div>
+        <p className="muted gap" style={{ marginBottom: 8 }}>
+          {t("easy.label")} · {t("easy.hint")}
+        </p>
+        <EasyToggle />
         <p className="muted gap" style={{ marginBottom: 8 }}>
           {t("settings.contrast")} · {t("settings.contrastHint")}
         </p>

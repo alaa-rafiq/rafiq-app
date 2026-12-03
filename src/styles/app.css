@@ -2310,3 +2310,49 @@ textarea {
 .photo-prev{width:96px;height:72px;object-fit:cover;border-radius:10px}
 .pack-art{object-fit:cover}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* Easy Mode (device setting): larger text, taller controls, only the essentials, no motion */
+.easy-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 56px;
+  padding: 0 18px;
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--teal);
+  background: #fff;
+  color: var(--teal-dark);
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+.easy-toggle.on {
+  background: var(--teal);
+  color: #fff;
+}
+.easy-toggle .easy-state {
+  font-weight: 700;
+  opacity: 0.85;
+  padding-inline-start: 8px;
+  border-inline-start: 2px solid currentColor;
+}
+html[data-easy="1"] {
+  font-size: 125%;
+}
+html[data-easy="1"] .btn,
+html[data-easy="1"] .seg-btn,
+html[data-easy="1"] .easy-toggle {
+  min-height: 72px;
+}
+html[data-easy="1"] .progress-card,
+html[data-easy="1"] .link-row {
+  display: none;
+}
+html[data-easy="1"] * {
+  animation: none !important;
+  transition: none !important;
+}
+.topbar .easy-toggle {
+  margin-inline-start: auto;
+  margin-inline-end: 12px;
+}

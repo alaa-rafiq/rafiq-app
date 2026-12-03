@@ -7,7 +7,7 @@ import { Notifier } from "../components/Notifier";
 import { currentDaypart, useAsync, useFmt, useLogDose, useToday, Time } from "../lib/hooks";
 import { getDoseHistory, searchDrugs } from "../lib/api";
 import { drugNameCandidates, matchesAllergy } from "../lib/safety";
-import { Avatar, Badge, Btn, BtnLink, Card, Empty, Icon, LangSwitch, Logo, PageHead, ProgressRing, Skel, StatusBadge } from "../components/ui";
+import { Avatar, Badge, Btn, BtnLink, Card, Empty, Icon, LangSwitch, EasyToggle, Logo, PageHead, ProgressRing, Skel, StatusBadge } from "../components/ui";
 import { DoneArt, MoonArt, PackArt, SunArt } from "../components/art";
 import { dosesOn, doseState } from "../lib/schedule";
 
@@ -42,6 +42,7 @@ export function PatientShell() {
       </a>
       <header className="topbar">
         <Logo to="/patient" />
+        <EasyToggle />
         <LangSwitch />
       </header>
       <main id="main" className="container narrow patient-wide">

@@ -1,3 +1,4 @@
+import { useEasy } from "../lib/easy";
 import { useState, type ButtonHTMLAttributes, type InputHTMLAttributes, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { Icon } from "./Icon";
@@ -118,6 +119,18 @@ export function LangSwitch() {
         English
       </button>
     </div>
+  );
+}
+
+export function EasyToggle() {
+  const { t } = useLang();
+  const [on, set] = useEasy();
+  return (
+    <button type="button" className={"easy-toggle" + (on ? " on" : "")} aria-pressed={on} onClick={() => set(!on)}>
+      <Icon name="sun" size={22} />
+      <span>{t("easy.label")}</span>
+      <span className="easy-state">{on ? t("settings.on") : t("settings.off")}</span>
+    </button>
   );
 }
 

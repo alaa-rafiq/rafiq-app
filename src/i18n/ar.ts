@@ -213,6 +213,10 @@ export const ar = {
     "rolePatient": "حساب شخصي",
     "roleCaregiver": "مقدم رعاية"
   },
+  "easy": {
+    "label": "وضع مبسّط",
+    "hint": "يكبّر الخط ويخلّي الشاشة فيها الأهم بس: جرعتك الجاية وأدويتك."
+  },
   "settings": {
     "title": "الإعدادات",
     "textSize": "حجم النص",

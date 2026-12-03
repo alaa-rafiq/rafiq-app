@@ -213,6 +213,10 @@ export const en: typeof import("./ar").ar = {
     "rolePatient": "Personal account",
     "roleCaregiver": "Caregiver"
   },
+  "easy": {
+    "label": "Easy Mode",
+    "hint": "Bigger text and only the essentials: your next dose and your medicines."
+  },
   "settings": {
     "title": "Settings",
     "textSize": "Text size",

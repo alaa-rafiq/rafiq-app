@@ -2,6 +2,8 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import App from "./App";
 import "./styles/app.css";
+import { applyEasy } from "./lib/easy";
+applyEasy();
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
