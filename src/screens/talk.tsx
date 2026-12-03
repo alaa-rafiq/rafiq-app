@@ -4,6 +4,7 @@ import { useLang } from "../i18n";
 import { useAuth } from "../auth";
 import { useToday, useLogDose, useFmt } from "../lib/hooks";
 import { detect, type Intent } from "../lib/talk";
+import { db } from "../data/db";
 import { Btn, Card, Icon, PageHead } from "../components/ui";
 
 type Phase = "idle" | "listening" | "thinking" | "speaking";
@@ -131,8 +132,63 @@ export function Talk() {
     say(T("مقدرتش أفهم. جرب: آخد إيه دلوقتي؟ أو إيه أدويتي النهارده؟ أو فاضل قد إيه على الدواء الجاي؟ أو أنا أخدت الدواء.", "I did not understand. Try: what do I take now? What are my medicines today? How long until the next dose? Or: I took my medicine."));
   };
 
+  const cloudStream = useRef<MediaStream | null>(null);
+  const cloudRec = useRef<MediaRecorder | null>(null);
+  const canCloud = typeof navigator !== "undefined" && !!navigator.mediaDevices?.getUserMedia && typeof MediaRecorder !== "undefined";
+
+  const listenCloud = async () => {
+    try {
+      stopSpeech();
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      cloudStream.current = stream;
+      const mime = ["audio/webm;codecs=opus", "audio/mp4", "audio/webm"].find((m) => MediaRecorder.isTypeSupported(m));
+      const mr = new MediaRecorder(stream, mime ? { mimeType: mime, audioBitsPerSecond: 24000 } : undefined);
+      const chunks: Blob[] = [];
+      mr.ondataavailable = (e) => e.data.size && chunks.push(e.data);
+      mr.onstop = async () => {
+        stream.getTracks().forEach((t) => t.stop());
+        const blob = new Blob(chunks, { type: mr.mimeType || "audio/webm" });
+        if (blob.size < 2000) {
+          setPhase("idle");
+          setMicErr(T("ماسمعتش كويس. جرب تاني أو اكتب سؤالك.", "I did not catch that. Try again or type your question."));
+          return;
+        }
+        setPhase("thinking");
+        try {
+          const { data: s } = await db.auth.getSession();
+          const fd = new FormData();
+          fd.append("file", blob, blob.type.includes("mp4") ? "clip.mp4" : "clip.webm");
+          fd.append("lang", ar ? "ar" : "en");
+          const res = await fetch(`${import.meta.env.VITE_SUPABASE_URL}/functions/v1/transcribe`, {
+            method: "POST",
+            headers: { Authorization: `Bearer ${s.session?.access_token ?? ""}`, apikey: import.meta.env.VITE_SUPABASE_KEY as string },
+            body: fd,
+          });
+          const j = await res.json().catch(() => ({}));
+          if (!res.ok || !j.text) throw new Error(j.error || "fail");
+          answer(j.text);
+        } catch {
+          setPhase("idle");
+          setMicErr(T("مقدرتش أفهم الصوت دلوقتي. اكتب سؤالك تحت.", "I could not process the voice right now. Type your question below."));
+        }
+      };
+      cloudRec.current = mr;
+      setPhase("listening");
+      mr.start();
+      setTimeout(() => mr.state === "recording" && mr.stop(), 8000);
+    } catch {
+      setPhase("idle");
+      setMicErr(T("محتاجين إذن الميكروفون. اسمح بيه من إعدادات المتصفح، أو اكتب سؤالك.", "Microphone permission is needed. Allow it in browser settings, or type your question."));
+    }
+  };
+
   const listen = () => {
     setMicErr("");
+    const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    if ((!SR || ios) && canCloud) {
+      listenCloud();
+      return;
+    }
     if (!SR) {
       setMicErr(T("الميكروفون مش شغال في المتصفح ده. اكتب سؤالك تحت.", "Voice input is not available in this browser. Type your question below."));
       return;
@@ -166,7 +222,7 @@ export function Talk() {
       </Link>
       <PageHead title={T("اتكلم مع رفيق", "Talk to RAFIQ")} sub={T("اسأل عن أدويتك بصوتك أو اكتب", "Ask about your medicines by voice or typing")} icon="mic" />
       <div className="talk-stage">
-        <button type="button" className={"talk-mic " + phase} onClick={phase === "listening" ? () => rec.current?.stop() : listen} aria-label={label}>
+        <button type="button" className={"talk-mic " + phase} onClick={phase === "listening" ? () => (cloudRec.current?.state === "recording" ? cloudRec.current.stop() : rec.current?.stop()) : listen} aria-label={label}>
           <Icon name="mic" size={56} />
         </button>
         <p className="talk-state" role="status">{label}</p>
@@ -228,7 +284,7 @@ export function Talk() {
           </div>
         </form>
       </Card>
-      <p className="muted"><Icon name="info" size={18} /> {T("معلومات إرشادية، اسأل الصيدلي أو الطبيب. مبنسجلش صوتك.", "Guidance only, ask your pharmacist or doctor. Your voice is not recorded.")}</p>
+      <p className="muted"><Icon name="info" size={18} /> {T("معلومات إرشادية، اسأل الصيدلي أو الطبيب. مبنسجلش صوتك.", "Guidance only, ask your pharmacist or doctor. Your voice is not saved.")}</p>
     </>
   );
 }
