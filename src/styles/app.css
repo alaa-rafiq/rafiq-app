@@ -2023,11 +2023,11 @@ input[type="time"] {
   --cream: #eee8db;
   --beige: #e3dbc9;
   --mint: #dde8e5;
-  --yellow: #e5a812;
-  --yellow-deep: #c08308;
+  --yellow: #CC9680;
+  --yellow-deep: #A9705A;
 }
 :root[data-daypart="evening"] .p-shell .card-hero {
-  background: linear-gradient(135deg, #3d5a80, #2F3F36);
+  background: linear-gradient(135deg, #5B6E64, #2F3F36);
 }
 
 /* Missed-dose alert banner (caregiver home). */
