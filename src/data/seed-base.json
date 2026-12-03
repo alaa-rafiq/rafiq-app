@@ -4342,6 +4342,17 @@
       "source_id": "sp-donepezil-nbk513257",
       "verified_on": "2026-12-02",
       "review_status": "draft_unreviewed"
+    },
+    {
+      "id": "ix4-galantamine-ketoconazole",
+      "drug_a_id": "galantamine",
+      "drug_b_id": "ketoconazole",
+      "severity": "label",
+      "description": "Razadyne (galantamine) label statement: “Ketoconazole, a strong inhibitor of CYP3A4 and an inhibitor of CYP2D6, when administered at a dose of 200 mg two times a day for 4 days, increased the AUC of galantamine by 30%.”",
+      "management": "Statement taken from the prescribing information. Ask the prescriber or pharmacist to review this combination; do not change any medicine on your own.",
+      "source_id": "fda-razadyne-2020",
+      "verified_on": "2026-12-03",
+      "review_status": "draft_unreviewed"
     }
   ],
   "interaction_sources": [
@@ -4428,6 +4439,13 @@
       "publisher": "StatPearls, NCBI Bookshelf (U.S. National Library of Medicine)",
       "url": "https://www.ncbi.nlm.nih.gov/books/NBK513257/",
       "dataset_version": "Last update Aug 17, 2023"
+    },
+    {
+      "id": "fda-razadyne-2020",
+      "name": "Razadyne (galantamine) Prescribing Information",
+      "publisher": "US FDA",
+      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2020/021169s034lbl.pdf",
+      "dataset_version": "2020 label"
     }
   ],
   "patient_medications": [],
