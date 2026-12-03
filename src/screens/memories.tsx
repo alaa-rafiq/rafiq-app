@@ -145,6 +145,7 @@ function AddMemory({ pid, onDone, onCancel }: { pid: string; onDone: () => void;
   const [rec, setRec] = useState(false);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
+  const [detail, setDetail] = useState("");
   const recorder = useRef<MediaRecorder | null>(null);
   const timer = useRef<number | undefined>(undefined);
   const canRecord = typeof window !== "undefined" && "MediaRecorder" in window && !!navigator.mediaDevices?.getUserMedia;
@@ -223,7 +224,9 @@ function AddMemory({ pid, onDone, onCancel }: { pid: string; onDone: () => void;
       });
       if (ins.error) throw ins.error;
       onDone();
-    } catch {
+    } catch (e: any) {
+      console.error("memory save", e);
+      setDetail(String(e?.message ?? e).slice(0, 160));
       setErr("memories.saveFail");
       setBusy(false);
     }
@@ -259,7 +262,7 @@ function AddMemory({ pid, onDone, onCancel }: { pid: string; onDone: () => void;
           <p className="muted">{t("memories.noRecord")}</p>
         )}
         {audioPrev && !rec && <audio controls src={audioPrev} />}
-        {err && <p className="error" role="alert">{t(err)}</p>}
+        {err && <p className="error" role="alert">{t(err)}{detail && <small dir="ltr" style={{ display: "block", opacity: 0.7 }}>{detail}</small>}</p>}
         <div className="memory-actions">
           <Btn size="lg" onClick={save} disabled={busy || rec || !title.trim()}>
             <Icon name="check" size={22} /> {t("memories.save")}
