@@ -388,5 +388,6 @@ export const db = {
     return { data: res.data, error: res.error };
   },
   auth: supabase.auth,
+  storage: supabase.storage,
 };
 export const drugLibraryMeta = drugLibrary._note as string;
