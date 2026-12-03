@@ -14,7 +14,7 @@ export function MoonArt() {
     <svg viewBox="0 0 200 200" className="sun-art" aria-hidden="true" focusable="false">
       <circle cx="100" cy="100" r="98" fill="#FFFFFF" opacity=".06" />
       <circle cx="100" cy="100" r="70" fill="#FFFFFF" opacity=".09" />
-      <path d="M 100 58 A 42 42 0 1 0 100 142 A 48 48 0 1 1 100 58 Z" fill="#F5D67B" />
+      <path d="M 100 58 A 42 42 0 1 0 100 142 A 48 48 0 1 1 100 58 Z" fill="#E8B8A4" />
       <path d="M 140 52 l 3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3 z" fill="#FFFFFF" opacity=".85" />
       <path d="M 152 96 l 2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2 z" fill="#FFFFFF" opacity=".6" />
     </svg>
@@ -24,7 +24,7 @@ export function MoonArt() {
 export function DoneArt() {
   return (
     <svg viewBox="0 0 160 160" className="done-art" aria-hidden="true" focusable="false">
-      <circle cx="80" cy="80" r="70" fill="#E4F1EF" />
+      <circle cx="80" cy="80" r="70" fill="#E3E9E0" />
       <circle cx="80" cy="80" r="50" fill="#4F6A5B" />
       <path d="M58 82l15 15 30-32" fill="none" stroke="#D6A18B" strokeWidth="10" strokeLinecap="round" strokeLinejoin="round" />
       <circle cx="132" cy="30" r="9" fill="#D6A18B" />
@@ -41,7 +41,7 @@ export function CompanionArt() {
     <svg viewBox="0 0 520 440" className="art" aria-hidden="true" focusable="false">
       <defs>
         <linearGradient id="skyg" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#E4F1EF" />
+          <stop offset="0" stopColor="#E3E9E0" />
           <stop offset="1" stopColor="#F5EFE4" />
         </linearGradient>
       </defs>
@@ -62,23 +62,23 @@ export function CompanionArt() {
       <path d="M146 300h40v24c-12 12-28 12-40 0z" fill="#E9B98F" />
       <circle cx="166" cy="236" r="56" fill="#F1C9A5" />
       <path d="M110 232c-6-62 40-84 80-76 38 8 48 44 38 78-12-30-36-42-64-40-26 2-42 16-54 38z" fill="#F4F1EA" />
-      <g fill="none" stroke="#1F2A2B" strokeWidth="4" strokeLinecap="round">
+      <g fill="none" stroke="#45574D" strokeWidth="4" strokeLinecap="round">
         <circle cx="144" cy="244" r="15" />
         <circle cx="188" cy="244" r="15" />
         <path d="M159 243h14" />
         <path d="M148 272c10 11 26 11 36 0" />
       </g>
-      <circle cx="144" cy="244" r="3.5" fill="#1F2A2B" />
-      <circle cx="188" cy="244" r="3.5" fill="#1F2A2B" />
+      <circle cx="144" cy="244" r="3.5" fill="#45574D" />
+      <circle cx="188" cy="244" r="3.5" fill="#45574D" />
       <path d="M236 440v-46c0-44 40-68 92-68s92 24 92 68v46z" fill="#D6A18B" />
       <path d="M308 324h40v22c-12 11-28 11-40 0z" fill="#C98F5F" />
       <circle cx="328" cy="268" r="50" fill="#D49A6A" />
       <path d="M278 262c-6-52 28-70 54-68 30 2 52 24 46 66-10-26-30-36-52-36-22 0-38 10-48 38z" fill="#2E2420" />
-      <g fill="none" stroke="#1F2A2B" strokeWidth="4" strokeLinecap="round">
+      <g fill="none" stroke="#45574D" strokeWidth="4" strokeLinecap="round">
         <path d="M310 284c9 10 24 10 33 0" />
       </g>
-      <circle cx="311" cy="262" r="3.5" fill="#1F2A2B" />
-      <circle cx="346" cy="262" r="3.5" fill="#1F2A2B" />
+      <circle cx="311" cy="262" r="3.5" fill="#45574D" />
+      <circle cx="346" cy="262" r="3.5" fill="#45574D" />
       <path d="M254 372c-30 6-52 4-74-12" stroke="#D49A6A" strokeWidth="24" strokeLinecap="round" fill="none" />
       <circle cx="246" cy="160" r="34" fill="#FFFFFF" opacity=".9" />
       <path
@@ -111,18 +111,18 @@ export function PackArt({
       <rect x="2" y="4" width="60" height="13" rx="6.5" fill="#ffffff" opacity="0.16" />
       {form === "capsule" && (
         <g transform="rotate(-28 32 27)">
-          <rect x="19" y="21" width="26" height="12" rx="6" fill="#f8f7f1" />
+          <rect x="19" y="21" width="26" height="12" rx="6" fill="#F5EFE4" />
           <rect x="32" y="21" width="13" height="12" rx="6" fill="#D6A18B" />
         </g>
       )}
       {form === "patch" && (
         <g>
-          <rect x="20" y="15" width="24" height="24" rx="5" fill="#f8f7f1" />
+          <rect x="20" y="15" width="24" height="24" rx="5" fill="#F5EFE4" />
           <rect x="24.5" y="19.5" width="15" height="15" rx="3" fill="none" stroke={color} strokeWidth="2" strokeDasharray="3 3" />
         </g>
       )}
       {form === "infusion" && (
-        <g fill="#f8f7f1">
+        <g fill="#F5EFE4">
           <rect x="28" y="8" width="8" height="4" rx="2" />
           <rect x="24" y="13" width="16" height="20" rx="4" />
           <rect x="30" y="33" width="4" height="8" />
@@ -130,7 +130,7 @@ export function PackArt({
       )}
       {form !== "capsule" && form !== "patch" && form !== "infusion" && (
         <g>
-          <circle cx="32" cy="27" r="9" fill="#f8f7f1" />
+          <circle cx="32" cy="27" r="9" fill="#F5EFE4" />
           <rect x="23" y="26" width="18" height="2.4" fill={color} />
         </g>
       )}
