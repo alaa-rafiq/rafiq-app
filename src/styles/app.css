@@ -2379,6 +2379,7 @@ textarea.input { width: 100%; padding: 14px 16px; border-radius: var(--radius-md
 .talk-big { font-size: 1.5rem; line-height: 1.8; margin: 0 0 16px; font-weight: 700; }
 .talk-urgent { border: 3px solid #B3261E; }
 .talk-input { flex: 1 1 220px; min-height: 56px; padding: 0 16px; border-radius: var(--radius-md); border: 2px solid var(--sand); background: #fff; font: inherit; color: var(--ink); }
+.patient-wide.has-fab { padding-bottom: 200px; }
 .talk-fab { position: fixed; z-index: 30; inset-inline-start: 16px; bottom: 100px; display: inline-flex; align-items: center; gap: 10px; min-height: 64px; padding: 0 22px; border-radius: 999px; background: var(--yellow); color: #2F3A34; font-weight: 800; text-decoration: none; box-shadow: 0 8px 22px rgba(185, 127, 104, 0.35); }
 
 .logo-brain { height: 46px; width: auto; display: block; flex: none; }
