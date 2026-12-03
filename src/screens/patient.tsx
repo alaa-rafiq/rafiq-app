@@ -46,6 +46,11 @@ export function PatientShell() {
         <LangSwitch />
       </header>
       <main id="main" className="container narrow patient-wide">
+        {!["/patient", "/patient/today", "/patient/meds", "/patient/settings", "/patient/memories", "/patient/talk"].includes(pathname.replace(/\/$/, "")) && (
+          <Link to={pathname.startsWith("/patient/library/") ? "/patient/library" : "/patient"} className="back-link">
+            <Icon name="arrow" size={22} /> {t("common.back")}
+          </Link>
+        )}
         <Outlet />
       </main>
       {!pathname.startsWith("/patient/talk") && (
