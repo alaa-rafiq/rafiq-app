@@ -91,18 +91,22 @@ export function Field({
   );
 }
 
-export function Logo({ to = "/", light = false }: { to?: string; light?: boolean }) {
+export function Logo({ to = "/", light = false, brain = true }: { to?: string; light?: boolean; brain?: boolean }) {
   const { t } = useLang();
   return (
     <Link to={to} className={`logo${light ? " logo-light" : ""}`} aria-label={t("brand.name")}>
-      <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true">
-        <circle cx="20" cy="20" r="19" fill="var(--mint)" />
-        <circle cx="20" cy="20" r="13" fill="var(--yellow)" />
-        <path
-          d="M20 27.5s-7.5-4.6-7.5-9.7a4.2 4.2 0 0 1 7.5-2.5 4.2 4.2 0 0 1 7.5 2.5c0 5.1-7.5 9.7-7.5 9.7z"
-          fill="var(--teal)"
-        />
-      </svg>
+      {brain ? (
+        <img className="logo-brain" src={light ? "/logo-brain-light.svg" : "/logo-brain.svg"} width="44" height="46" alt="" />
+      ) : (
+        <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true">
+          <circle cx="20" cy="20" r="19" fill="var(--mint)" />
+          <circle cx="20" cy="20" r="13" fill="var(--yellow)" />
+          <path
+            d="M20 27.5s-7.5-4.6-7.5-9.7a4.2 4.2 0 0 1 7.5-2.5 4.2 4.2 0 0 1 7.5 2.5c0 5.1-7.5 9.7-7.5 9.7z"
+            fill="var(--teal)"
+          />
+        </svg>
+      )}
       <span>{t("brand.name")}</span>
     </Link>
   );
