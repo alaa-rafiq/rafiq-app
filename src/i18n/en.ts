@@ -213,6 +213,33 @@ export const en: typeof import("./ar").ar = {
     "rolePatient": "Personal account",
     "roleCaregiver": "Caregiver"
   },
+  "memories": {
+    "title": "My Memories",
+    "sub": "Photos, stories and voices from the people you love",
+    "private": "Your memories are private. Nobody else sees them unless you allow a caregiver.",
+    "add": "Add a memory",
+    "empty": "No memories yet",
+    "emptyHint": "Add a family photo, tell its story, and record a voice if you like.",
+    "fTitle": "Memory name",
+    "fPerson": "Person's name",
+    "fRel": "Relationship",
+    "fStory": "The story",
+    "addPhoto": "Add a photo",
+    "changePhoto": "Change photo",
+    "record": "Record voice",
+    "reRecord": "Record again",
+    "stopRec": "Stop ({n}s)",
+    "noRecord": "Voice recording is not available in this browser. You can still add a photo and story.",
+    "save": "Save memory",
+    "cancel": "Cancel",
+    "listen": "Listen",
+    "delete": "Delete",
+    "confirmDelete": "Delete this memory?",
+    "loadFail": "Could not open your memories. Try again.",
+    "saveFail": "Could not save the memory. Try again.",
+    "photoFail": "Could not prepare the photo.",
+    "micFail": "We need microphone permission to record. You can allow it in your browser settings."
+  },
   "easy": {
     "label": "Easy Mode",
     "hint": "Bigger text and only the essentials: your next dose and your medicines."
