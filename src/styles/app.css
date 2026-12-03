@@ -970,7 +970,8 @@ input[type="time"] {
     background var(--dur),
     color var(--dur);
 }
-.tab.active {
+.tab.active,
+.tab[aria-current="page"] {
   color: #fff;
 }
 .tab-glider {
