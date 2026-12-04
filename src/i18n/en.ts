@@ -292,6 +292,7 @@ export const en: typeof import("./ar").ar = {
     "accessed": "Accessed",
     "image": "Package image (placeholder)",
     "imageNote": "No real package images have been added yet.",
+    "noBrand": "Trade name not verified yet",
     "draft": "For guidance only. Ask a pharmacist or doctor.",
     "disclaimer": "Reference information taken from the official labels and sources listed below. It is in English only and does not replace advice from a doctor or pharmacist.",
     "error": "Could not load the library. Check your connection and try again.",

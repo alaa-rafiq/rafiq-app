@@ -4,7 +4,7 @@ import { Link, useParams } from "react-router-dom";
 import { useLang } from "../i18n";
 import { useAuth } from "../auth";
 import { useAsync } from "../lib/hooks";
-import { getDrug, searchDrugs } from "../lib/api";
+import { brandLabel, getDrug, primaryBrandRow, sameBrand, searchDrugs } from "../lib/api";
 import { Badge, Card, Empty, Field, PageHead, Skel } from "../components/ui";
 import { Icon } from "../components/Icon";
 import { PackArt } from "../components/art";
@@ -57,37 +57,46 @@ export function Library() {
         </Card>
       )}
       <div className="stack">
-        {data?.drugs.map((drug: any, i: number) => (
+        {data?.drugs.map((drug: any, i: number) => {
+          const rows = (data.brandRows?.[drug.id] ?? []).filter((r: any) => r.source_id);
+          const primary = primaryBrandRow(rows, drug.id);
+          const heading = brandLabel(primary, lang) ?? (lang === "ar" && drug.name_ar ? drug.name_ar : drug.generic_name);
+          const others = rows
+            .filter((r: any) => r !== primary && !(primary && sameBrand(r, primary)))
+            .map((r: any) => brandLabel(r, lang))
+            .filter(Boolean)
+            .slice(0, 2);
+          return (
           <Link key={drug.id} to={`/${role}/library/${drug.id}`} className="card druglink rise" style={{ "--i": i } as any}>
             <span className="iconwrap pack-wrap">
               <PackArt color={drug.pack?.color} form={drug.pack?.form} photo={drug.pack?.photo_url} size={56} />
             </span>
             <div>
               <h2>
-                <bdi>{lang === "ar" ? drug.name_ar || drug.generic_name : drug.generic_name}</bdi>
+                <bdi>{heading}</bdi>
               </h2>
-              {lang === "ar" && drug.name_ar ? (
-                <p className="drug-en">
-                  <bdi>{drug.generic_name}</bdi>
-                </p>
-              ) : null}
+              <p className="drug-en">
+                <bdi>
+                  {lang === "ar" && drug.name_ar ? `${drug.name_ar} · ` : ""}
+                  {drug.generic_name}
+                </bdi>
+              </p>
+              {!primary ? <p className="drug-nobrand">{t("library.noBrand")}</p> : null}
               <p className="muted">
                 <bdi>{drug.drug_class}</bdi>
-                {(lang === "ar" && data.brandsAr?.[drug.id]?.length ? data.brandsAr[drug.id] : data.brands[drug.id]) ? (
+                {others.length ? (
                   <>
                     {" "}
                     ·{" "}
-                    <bdi>
-                      {(lang === "ar" && data.brandsAr?.[drug.id]?.length ? data.brandsAr[drug.id] : data.brands[drug.id]).slice(0, 3).join("، ")}
-                      {(lang === "ar" && data.brandsAr?.[drug.id]?.length ? data.brandsAr[drug.id] : data.brands[drug.id]).length > 3 ? ` +${(lang === "ar" && data.brandsAr?.[drug.id]?.length ? data.brandsAr[drug.id] : data.brands[drug.id]).length - 3}` : ""}
-                    </bdi>
+                    <bdi>{others.join(lang === "ar" ? "، " : ", ")}</bdi>
                   </>
                 ) : null}
               </p>
             </div>
             <Icon name="chevron" size={24} className="chev" />
           </Link>
-        ))}
+          );
+        })}
       </div>
     </>
   );
@@ -114,6 +123,9 @@ export function DrugDetail() {
     );
 
   const { drug, brands, forms, facts, sources } = data;
+  const sourcedBrands = brands.filter((b: any) => b.source_id);
+  const primaryBrand = primaryBrandRow(sourcedBrands, drug.id);
+  const detailPrimary = brandLabel(primaryBrand, lang);
   const sourceNums = new Map<string, number>();
   const numOf = (sid: string) => {
     if (!sourceNums.has(sid)) sourceNums.set(sid, sourceNums.size + 1);
@@ -157,13 +169,15 @@ export function DrugDetail() {
         </div>
         <div>
           <h1>
-            <bdi>{lang === "ar" ? drug.name_ar || drug.generic_name : drug.generic_name}</bdi>
+            <bdi>{detailPrimary ?? (lang === "ar" && drug.name_ar ? drug.name_ar : drug.generic_name)}</bdi>
           </h1>
-          {lang === "ar" && drug.name_ar ? (
-            <p className="drug-en">
-              <bdi>{drug.generic_name}</bdi>
-            </p>
-          ) : null}
+          <p className="drug-en">
+            <bdi>
+              {lang === "ar" && drug.name_ar ? `${drug.name_ar} · ` : ""}
+              {drug.generic_name}
+            </bdi>
+          </p>
+          {!detailPrimary ? <p className="drug-nobrand">{t("library.noBrand")}</p> : null}
           <p>
             <strong>{t("library.ingredient")}:</strong> <bdi>{drug.active_ingredient}</bdi>
           </p>
