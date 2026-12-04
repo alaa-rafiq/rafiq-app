@@ -14,7 +14,6 @@ export const en: typeof import("./ar").ar = {
     "saved": "Saved",
     "loading": "Loading…",
     "signOut": "Sign out",
-    "soon": "Coming soon",
     "email": "Email",
     "password": "Password",
     "confirmPassword": "Confirm password",
@@ -45,7 +44,6 @@ export const en: typeof import("./ar").ar = {
     "f2d": "Follow what is due and what has been recorded for each person you care for.",
     "f3t": "Privacy first",
     "f3d": "Each account only sees its own data, and is protected by a code sent to your email.",
-    "preview": "Early preview: medical modules are not active yet.",
     "title": "Your Companion in Every Step",
     "trust1": "Arabic and English",
     "trust2": "Large, clear screens",
@@ -61,7 +59,7 @@ export const en: typeof import("./ar").ar = {
     "f3b3": "You can delete your account and data at any time",
     "footerAbout": "RAFIQ: a daily medication and care companion.",
     "footerNote": "RAFIQ helps organise daily routines and does not replace advice from a doctor or pharmacist.",
-    "footerRights": "© 2026 RAFIQ. Early preview."
+    "footerRights": "© 2026 RAFIQ."
   },
   "role": {
     "start": "Start",
@@ -117,8 +115,6 @@ export const en: typeof import("./ar").ar = {
     "deleteYes": "Yes, delete my account",
     "deleteNo": "Cancel",
     "passwordHint": "at least 8 characters",
-    "demoNotice": "Preview demo only: all data shown is fictional, and no real accounts are created or personal data stored.",
-    "enterDemo": "Enter the demo",
     "fEmail": "Email",
     "fPassword": "Password",
     "fConfirm": "Confirm password",
@@ -296,7 +292,6 @@ export const en: typeof import("./ar").ar = {
     "accessed": "Accessed",
     "image": "Package image (placeholder)",
     "imageNote": "No real package images have been added yet.",
-    "imageProto": "Pack image from the manufacturer's official page, for internal preview only. Rights to be cleared before any public launch.",
     "draft": "For guidance only. Ask a pharmacist or doctor.",
     "disclaimer": "Reference information taken from the official labels and sources listed below. It is in English only and does not replace advice from a doctor or pharmacist.",
     "error": "Could not load the library. Check your connection and try again.",
