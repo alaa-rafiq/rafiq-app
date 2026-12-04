@@ -74,8 +74,8 @@ export function Landing() {
           </div>
           <div className="hero-art rise" style={{ "--i": 2 } as any}>
             <div className="phones" aria-hidden="true">
-              <div className="phone back"><img src="/previews/care-v2.webp?v=2" width="390" height="775" alt="" /></div>
-              <div className="phone front float"><img src="/previews/today-v2.webp?v=2" width="390" height="775" alt="" /></div>
+              <div className="phone back"><img src="/previews/care-v3.webp?v=3" width="390" height="775" alt="" /></div>
+              <div className="phone front float"><img src="/previews/today-v3.webp?v=3" width="390" height="775" alt="" /></div>
             </div>
           </div>
         </section>
@@ -104,8 +104,8 @@ export function Landing() {
           <h2 id="preview-title">{a ? "جولة جوه رَفِيق" : "A look inside RAFIQ"}</h2>
           <p className="muted">{a ? "صور من داخل التطبيق." : "Screens from inside the app."}</p>
           <div className="preview-grid">
-            <figure><div className="phone-preview"><img src="/previews/today-v2.webp?v=2" width="390" height="775" loading="lazy" alt={a ? "الشاشة الرئيسية الشخصية في رَفِيق" : "RAFIQ personal home screen"}/></div><figcaption><h3>{a ? "يومك واضح قدامك" : "Your day at a glance"}</h3><p>{a ? "الجرعات والتقدم اليومي في مكان واحد." : "Doses and daily progress in one place."}</p></figcaption></figure>
-            <figure><div className="phone-preview"><img src="/previews/care-v2.webp?v=2" width="390" height="775" loading="lazy" alt={a ? "لوحة متابعة مقدم الرعاية" : "Caregiver overview"}/></div><figcaption><h3>{a ? "متابعة من غير لخبطة" : "A clearer overview"}</h3><p>{a ? "ملخص لكل شخص، وسجل للجرعات اللي اتسجلت." : "A separate overview and dose history for each person."}</p></figcaption></figure>
+            <figure><div className="phone-preview"><img src="/previews/today-v3.webp?v=3" width="390" height="775" loading="lazy" alt={a ? "الشاشة الرئيسية الشخصية في رَفِيق" : "RAFIQ personal home screen"}/></div><figcaption><h3>{a ? "يومك واضح قدامك" : "Your day at a glance"}</h3><p>{a ? "الجرعات والتقدم اليومي في مكان واحد." : "Doses and daily progress in one place."}</p></figcaption></figure>
+            <figure><div className="phone-preview"><img src="/previews/care-v3.webp?v=3" width="390" height="775" loading="lazy" alt={a ? "لوحة متابعة مقدم الرعاية" : "Caregiver overview"}/></div><figcaption><h3>{a ? "متابعة من غير لخبطة" : "A clearer overview"}</h3><p>{a ? "ملخص لكل شخص، وسجل للجرعات اللي اتسجلت." : "A separate overview and dose history for each person."}</p></figcaption></figure>
           </div>
           <p className="preview-note">{a ? "الإشعارات حاليًا على نفس الجهاز طالما التطبيق مفتوح. معلومات الأدوية إرشادية، اسأل الصيدلي أو الطبيب." : "Notifications work on the same device while the app is open. Medicine information is for guidance only. Ask a pharmacist or doctor."}</p>
         </section>
@@ -221,7 +221,7 @@ function AuthLayout({ role, title, sub, children }: { role: string; title: strin
           ))}
         </ul>
         <div className="art-wrap auth-phone" aria-hidden="true">
-          <img src="/previews/today-v2.webp?v=2" width="390" height="775" alt="" />
+          <img src="/previews/today-v3.webp?v=3" width="390" height="775" alt="" />
         </div>
       </aside>
       <div className="auth-main">
