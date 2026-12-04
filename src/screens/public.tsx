@@ -73,7 +73,7 @@ export function Landing() {
           </div>
           <div className="hero-art rise" style={{ "--i": 2 } as any}>
             <div className="phones" aria-hidden="true">
-              <div className="phone back"><img src="/previews/care-v3.webp?v=3" width="390" height="775" alt="" /></div>
+              <div className="phone back"><img src="/previews/meds-v3.webp?v=3" width="390" height="775" alt="" /></div>
               <div className="phone front float"><img src="/previews/today-v3.webp?v=3" width="390" height="775" alt="" /></div>
             </div>
           </div>
@@ -93,7 +93,7 @@ export function Landing() {
           <h2 id="how-title">{a ? "من أول خطوة، ليوم أهدى" : "A calmer day, one step at a time"}</h2>
           <div className="how-grid">
             {[
-              [a ? "جهّز حسابك" : "Set up your account", a ? "اختار حساب لنفسك أو لمقدم الرعاية." : "Choose a personal or caregiver account."],
+              [a ? "جهّز حسابك" : "Set up your account", a ? "اختار حساب لنفسك." : "Choose a personal account."],
               [a ? "رتّب مواعيدك" : "Organize your routine", a ? "أضف الأدوية ومواعيدها حسب الوصفة." : "Add medicines and times exactly as prescribed."],
               [a ? "تابع يومك" : "Follow your day", a ? "شوف الجرعة الجاية وسجّل اللي أخدته، خطوة بخطوة." : "See what is next and record each dose you take."]
             ].map(([title,desc],i)=><article className="how-step" key={title}><span className="step-number">{i+1}</span><h3>{title}</h3><p>{desc}</p></article>)}
@@ -144,7 +144,7 @@ export function Landing() {
           {[
             [a ? "هل رَفِيق بيدي نصايح علاجية؟" : "Does RAFIQ give medical advice?", a ? "لا. رَفِيق بينظم المواعيد ويعرض معلومات مسودة، والقرار العلاجي دايمًا للطبيب أو الصيدلي." : "No. RAFIQ organizes routines and shows draft information. Treatment decisions stay with the doctor or pharmacist."],
             [a ? "الأدوية دي مصرية؟" : "Are these medicines sold in Egypt?", a ? "المكتبة مبنية على أسماء تجارية متداولة في مصر." : "The library is built on brand names sold in Egypt."],
-            [a ? "محتاج حساب؟" : "Do I need an account?", a ? "أيوه. بتسجل ببريدك وبتختار إنك لنفسك أو مقدم رعاية، وبيوصلك كود تفعيل. كل حساب بيحفظ بياناته لوحده." : "Yes. You sign up with your email, choose for yourself or caregiver, and get an activation code. Each account keeps its own data."]
+            [a ? "محتاج حساب؟" : "Do I need an account?", a ? "أيوه. بتسجل ببريدك، وبيوصلك كود تفعيل. كل حساب بيحفظ بياناته لوحده." : "Yes. You sign up with your email and get an activation code. Each account keeps its own data."]
           ].map(([q, ans]) => (
             <details className="faq" key={q}><summary>{q}</summary><p>{ans}</p></details>
           ))}
