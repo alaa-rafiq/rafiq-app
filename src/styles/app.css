@@ -2776,9 +2776,12 @@ a.card:hover, button.card:hover { box-shadow: none; transform: none; border-colo
 .no-photo-note { font-size: 0.72rem; line-height: 1.45; }
 .pkg-placeholder { border-style: dashed; background: var(--surface-2); }
 
-/* Narrow phones: give the words room instead of breaking them mid-word. */
-.druglink h2, .druglink .drug-en { overflow-wrap: normal; word-break: normal; }
+/* Narrow phones: the card stacks the box above the words so nothing splits mid-word.
+   (.card sets overflow-wrap: anywhere, which was cutting Acetazolamide in half.) */
 @media (max-width: 360px) {
-  .druglink .iconwrap.pack-wrap { width: 88px; height: 88px; }
-  .druglink { gap: 10px; padding: 14px; }
+  .druglink { flex-wrap: wrap; align-items: flex-start; }
+  .druglink > div { flex: 1 1 100%; min-width: 0; }
+  .druglink .iconwrap.pack-wrap { width: 100%; height: auto; min-height: 92px; }
+  .druglink .pack-art { width: auto; max-width: 100%; max-height: 120px; margin: 0 auto; }
+  .druglink h2, .druglink p, .druglink .drug-en, .no-photo-note { overflow-wrap: normal; word-break: normal; }
 }
