@@ -4,7 +4,7 @@ import { Link, useParams } from "react-router-dom";
 import { useLang } from "../i18n";
 import { useAuth } from "../auth";
 import { useAsync } from "../lib/hooks";
-import { brandLabel, getDrug, primaryBrandRow, searchDrugs } from "../lib/api";
+import { brandLabel, getDrug, primaryBrandRow, sameBrand, searchDrugs } from "../lib/api";
 import { Badge, Card, Empty, Field, PageHead, Skel } from "../components/ui";
 import { Icon } from "../components/Icon";
 import { PackArt } from "../components/art";
@@ -108,6 +108,15 @@ export function DrugDetail() {
 
   const { drug, brands, forms, facts, sources } = data;
   const detailBrand = brandLabel(primaryBrandRow(brands.filter((b: any) => b.source_id), drug.id), lang);
+  const brandGroups: { row: any; sources: string[] }[] = [];
+  for (const b of [...brands].sort((a: any, c: any) => (a.region === "EG" ? -1 : 0) - (c.region === "EG" ? -1 : 0))) {
+    const g = brandGroups.find((x) => sameBrand(x.row, b));
+    if (g) {
+      if (b.source_id && !g.sources.includes(b.source_id)) g.sources.push(b.source_id);
+    } else {
+      brandGroups.push({ row: b, sources: b.source_id ? [b.source_id] : [] });
+    }
+  }
   const sourceNums = new Map<string, number>();
   const numOf = (sid: string) => {
     if (!sourceNums.has(sid)) sourceNums.set(sid, sourceNums.size + 1);
@@ -139,12 +148,6 @@ export function DrugDetail() {
 
   return (
     <>
-      <p>
-        <Link to={`/${role}/library`} className="row">
-          <Icon name="arrow" size={20} className="flip-both" />
-          {t("nav.back")}
-        </Link>
-      </p>
       <Card className="drug-head rise">
         <div className={`pkg-placeholder${drug.pack?.photo_url ? " has-photo" : ""}`} role="img" aria-label={t("library.image")}>
           {drug.pack?.photo_url ? <PackArt photo={drug.pack.photo_url} size={280} /> : null}
@@ -169,15 +172,15 @@ export function DrugDetail() {
           <p>
             <strong>{t("library.cls")}:</strong> <bdi>{drug.drug_class}</bdi>
           </p>
-          <p>
+          <p className="brand-list">
             <strong>{t("library.brands")}:</strong>{" "}
-            {[...brands].sort((a: any, b: any) => (a.region === "EG" ? -1 : 0) - (b.region === "EG" ? -1 : 0)).map((b: any, i: number) => (
-              <span key={b.brand_name}>
-                {i ? ", " : ""}
-                <bdi>
-                  {lang === "ar" && b.brand_name_ar ? b.brand_name_ar : b.brand_name} ({b.region})
-                </bdi>
-                {sup(b.source_id)}
+            {brandGroups.map((g: any) => (
+              <span key={g.row.brand_name} className="brand-chip">
+                <bdi>{brandLabel(g.row, lang)}</bdi>
+                <em className="brand-region">{g.row.region}</em>
+                {g.sources.map((sid: string) => (
+                  <span key={sid}>{sup(sid)}</span>
+                ))}
               </span>
             ))}
           </p>

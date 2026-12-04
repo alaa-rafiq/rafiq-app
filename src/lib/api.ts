@@ -85,7 +85,7 @@ const keysOf = (row: BrandRow) =>
   Array.from(new Set([brandKey(row.brand_name), brandKey(row.brand_name_ar || ""), ...latinTokens(row.brand_name)].filter(Boolean)));
 
 /** True when two rows are the same trade name, or one is a variant of it. */
-function sameBrand(a: BrandRow, b: BrandRow): boolean {
+export function sameBrand(a: BrandRow, b: BrandRow): boolean {
   const ta = keysOf(a);
   const tb = keysOf(b);
   return ta.some((x) => tb.some((y) => x === y || x.startsWith(y) || y.startsWith(x)));

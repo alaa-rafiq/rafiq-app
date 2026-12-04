@@ -2394,3 +2394,12 @@ textarea.input { width: 100%; padding: 14px 16px; border-radius: var(--radius-md
 .pack-wrap.no-photo { background: transparent; border: 1px dashed var(--line-strong); border-radius: var(--radius-md); color: var(--taupe-text); padding: 8px; text-align: center; }
 .no-photo-note { font-size: 0.72rem; line-height: 1.45; }
 .druglink .drug-en { font-size: 0.9rem; color: var(--taupe-text); }
+
+/* Verified brand list: one calm chip per name, sources inside the chip. */
+.brand-list { line-height: 2.1; }
+.brand-chip { display: inline-flex; align-items: baseline; gap: 4px; font-size: 0.88rem; padding: 2px 9px; margin: 3px 2px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line); }
+.brand-chip .brand-region { font-style: normal; font-size: 0.7rem; color: var(--taupe); letter-spacing: 0.03em; }
+.brand-chip .src-sup { font-size: 0.7rem; }
+/* The no-photo label must never clip or touch the card edge. */
+.pack-wrap.no-photo { overflow: visible; }
+.no-photo-note { display: block; overflow-wrap: break-word; hyphens: auto; }
