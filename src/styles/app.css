@@ -2371,6 +2371,7 @@ textarea.input { width: 100%; padding: 14px 16px; border-radius: var(--radius-md
 .talk-mic.speaking { background: var(--teal-dark); box-shadow: 0 0 0 10px rgba(120, 144, 128, 0.35); }
 .talk-mic.thinking { opacity: 0.75; }
 .talk-state { font-size: 1.3rem; font-weight: 800; margin: 0; }
+.talk-hint { text-align: center; margin: 0.35rem 0 0; font-size: 0.95rem; }
 .talk-big { font-size: 1.5rem; line-height: 1.8; margin: 0 0 16px; font-weight: 700; }
 .talk-urgent { border: 3px solid #B3261E; }
 .talk-input { flex: 1 1 220px; min-height: 56px; padding: 0 16px; border-radius: var(--radius-md); border: 2px solid var(--sand); background: #fff; font: inherit; color: var(--ink); }

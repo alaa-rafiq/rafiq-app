@@ -202,15 +202,38 @@ export function Talk() {
     }
   };
 
+  const typedRef = useRef<HTMLInputElement | null>(null);
+  const micTimer = useRef<number | null>(null);
+  const clearMicTimer = () => {
+    if (micTimer.current) {
+      clearTimeout(micTimer.current);
+      micTimer.current = null;
+    }
+  };
+  // Every dead end lands here: one plain line, then the typing box in front of her.
+  const useTyped = (msg: string) => {
+    clearMicTimer();
+    setPhase("idle");
+    setMicErr(msg);
+    setTimeout(() => {
+      typedRef.current?.focus();
+      typedRef.current?.scrollIntoView({ block: "center", behavior: "smooth" });
+    }, 80);
+  };
+
   const listen = () => {
     setMicErr("");
+    if (typeof window !== "undefined" && !window.isSecureContext) {
+      useTyped(T("المتصفح بيمنع الميكروفون على الوصلة دي. اكتب سؤالك تحت.", "The browser blocks the microphone on this connection. Type your question below."));
+      return;
+    }
     const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
     if ((!SR || ios) && canCloud) {
       listenCloud();
       return;
     }
     if (!SR) {
-      setMicErr(T("الميكروفون مش شغال في المتصفح ده. اكتب سؤالك تحت.", "Voice input is not available in this browser. Type your question below."));
+      useTyped(T("الميكروفون مش شغال في المتصفح ده. اكتب سؤالك تحت، والكتابة بتشتغل عادي.", "Voice input does not work in this browser. Type your question below; typing works fine."));
       return;
     }
     try {
@@ -219,18 +242,60 @@ export function Talk() {
       r.lang = ar ? "ar-EG" : "en-GB";
       r.interimResults = false;
       r.maxAlternatives = 1;
-      r.onresult = (e: any) => answer(e.results[0][0].transcript);
-      r.onerror = (e: any) => {
-        setPhase("idle");
-        setMicErr(e.error === "not-allowed" || e.error === "service-not-allowed" ? T("محتاجين إذن الميكروفون. اسمح بيه من إعدادات المتصفح، أو اكتب سؤالك.", "Microphone permission is needed. Allow it in browser settings, or type your question.") : T("ماسمعتش كويس. جرب تاني أو اكتب سؤالك.", "I did not catch that. Try again or type your question."));
+      r.continuous = false;
+      let got = false;
+      r.onresult = (e: any) => {
+        got = true;
+        clearMicTimer();
+        const said = String(e?.results?.[0]?.[0]?.transcript ?? "").trim();
+        if (!said) {
+          useTyped(T("ماسمعتش كلام. اتكلم تاني، أو اكتب سؤالك تحت.", "I did not hear words. Try again, or type your question below."));
+          return;
+        }
+        answer(said);
       };
-      r.onend = () => setPhase((p) => (p === "listening" ? "idle" : p));
+      r.onerror = (e: any) => {
+        clearMicTimer();
+        const code = String(e?.error ?? "");
+        if (code === "aborted") {
+          setPhase("idle");
+          return;
+        }
+        if (code === "not-allowed" || code === "service-not-allowed") {
+          useTyped(T("محتاجين إذن الميكروفون. من إعدادات المتصفح اسمح بالميكروفون، أو اكتب سؤالك تحت.", "The microphone permission is needed. Allow it in the browser settings, or type your question below."));
+          return;
+        }
+        if (code === "network") {
+          useTyped(T("المتصفح مش قادر يستخدم خدمة الصوت دلوقتي. اكتب سؤالك تحت، والكتابة بتشتغل عادي.", "The browser cannot reach the speech service right now. Type your question below; typing works fine."));
+          return;
+        }
+        if (code === "audio-capture") {
+          useTyped(T("الميكروفون مش متاح. اتأكد إن مفيش تطبيق تاني شغال عليه، أو اكتب سؤالك تحت.", "The microphone is not available. Check that no other app is using it, or type your question below."));
+          return;
+        }
+        useTyped(T("ماسمعتش كلام. اتكلم تاني، أو اكتب سؤالك تحت.", "I did not hear words. Try again, or type your question below."));
+      };
+      r.onend = () => {
+        clearMicTimer();
+        setPhase((p) => (p === "listening" ? "idle" : p));
+        if (!got) {
+          setMicErr((m) => m || T("مش سامع حاجة. اتكلم تاني، أو اكتب سؤالك تحت.", "I am not hearing anything. Try again, or type your question below."));
+          setTimeout(() => typedRef.current?.focus(), 80);
+        }
+      };
       rec.current = r;
       setPhase("listening");
       r.start();
+      micTimer.current = window.setTimeout(() => {
+        try {
+          r.stop();
+        } catch {
+          /* already stopped */
+        }
+        if (!got) useTyped(T("مش سامع حاجة. اكتب سؤالك تحت.", "I am not hearing anything. Type your question below."));
+      }, 12000);
     } catch {
-      setPhase("idle");
-      setMicErr(T("الميكروفون مش متاح. اكتب سؤالك تحت.", "Microphone unavailable. Type your question below."));
+      useTyped(T("الميكروفون مش متاح. اكتب سؤالك تحت.", "The microphone is not available. Type your question below."));
     }
   };
 
@@ -246,6 +311,7 @@ export function Talk() {
           <Icon name="mic" size={56} />
         </button>
         <p className="talk-state" role="status">{label}</p>
+        <p className="muted talk-hint">{T("لو الميكروفون مش سامعك، اكتب سؤالك تحت.", "If the microphone does not hear you, type your question below.")}</p>
       </div>
       {micErr && <p className="error" role="alert">{micErr}</p>}
       {heard && (
@@ -297,7 +363,7 @@ export function Talk() {
         >
           <label className="field-label" htmlFor="talk-typed">{T("أو اكتب سؤالك", "Or type your question")}</label>
           <div className="memory-actions">
-            <input id="talk-typed" className="input talk-input" value={typed} onChange={(e) => setTyped(e.target.value)} maxLength={200} />
+            <input id="talk-typed" ref={typedRef} className="input talk-input" value={typed} onChange={(e) => setTyped(e.target.value)} maxLength={200} />
             <Btn type="submit" disabled={!typed.trim()}>
               <Icon name="arrow" size={20} /> {T("أرسل", "Send")}
             </Btn>
