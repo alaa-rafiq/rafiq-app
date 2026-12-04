@@ -38,14 +38,28 @@ const nameTokens = (s: string): string[] => {
     .filter(Boolean);
 };
 
-/** The brand row to lead with: the pinned trade name when the record has it, otherwise an
- *  Egyptian listing, otherwise whatever verified brand the record holds. */
+/** The brand whose pack we show. The heading follows the photographed box, so the name a
+ *  patient reads matches the box in their hand. Both are real Egyptian listings. */
+const PHOTO_BRAND: Record<string, string> = {
+  rivastigmine: "Rivamash",
+  memantine: "Mantine",
+};
+
+/** The brand row to lead with: the photographed brand when we show its pack, otherwise the
+ *  pinned trade name, otherwise an Egyptian listing, otherwise any verified brand. */
 export function primaryBrandRow(rows: BrandRow[] | undefined, drugId: string): BrandRow | undefined {
   if (!rows?.length) return undefined;
   const eg = rows.filter((r) => r.region === "EG");
+  const byName = (name: string) =>
+    [...eg, ...rows].find((r) => nameTokens(r.brand_name).includes(nameTokens(name)[0]));
+  const photo = PHOTO_BRAND[drugId];
+  if (photo) {
+    const hit = byName(photo);
+    if (hit) return hit;
+  }
   const pinned = PRIMARY_BRAND[drugId];
   if (pinned) {
-    const hit = [...eg, ...rows].find((r) => nameTokens(r.brand_name).includes(nameTokens(pinned)[0]));
+    const hit = byName(pinned);
     if (hit) return hit;
   }
   const intl = new Set(rows.filter((r) => r.region !== "EG").flatMap((r) => nameTokens(r.brand_name)));
