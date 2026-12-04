@@ -55,6 +55,206 @@
       "fetched_on": "2026-12-04",
       "rights": "manufacturer product page render; prototype use only",
       "note": "cropped from the manufacturer's family image to the 200 mg tablet box"
+    },
+    {
+      "drug_id": "sertraline",
+      "brand": "Lustral 50 mg film-coated tablets (Egypt)",
+      "file": "/packs/sertraline-lustral-v1.webp",
+      "source_url": "https://dwaprices.com/med.php?id=7615",
+      "source_image_url": "https://dwaprices.com/upload/1784748298.png",
+      "fetched_on": "2026-12-04",
+      "rights": "pharmacy price listing image; prototype use only",
+      "note": "source is a pharmacy price listing (dwaprices.com), not the manufacturer; listing title: سعر لوسترال 50مجم 20 قرص | Lustral 50 mg 20 f.c.tabs - 136 ج.م  | في مصر تحديث 2026"
+    },
+    {
+      "drug_id": "escitalopram",
+      "brand": "Cipralex 10 mg film-coated tablets (Egypt)",
+      "file": "/packs/escitalopram-cipralex-v1.webp",
+      "source_url": "https://dwaprices.com/med.php?id=16358",
+      "source_image_url": "https://dwaprices.com/upload/1791115570.png",
+      "fetched_on": "2026-12-04",
+      "rights": "pharmacy price listing image; prototype use only",
+      "note": "source is a pharmacy price listing (dwaprices.com), not the manufacturer; listing title: سعر سيبرالكس 10مجم 28 قرص | Cipralex 10mg 28 f.c. tab - 392 ج.م  | في مصر تحديث 2026"
+    },
+    {
+      "drug_id": "citalopram",
+      "brand": "Cipram 20 mg film-coated tablets (Egypt)",
+      "file": "/packs/citalopram-cipram-v1.webp",
+      "source_url": "https://dwaprices.com/med.php?id=2612",
+      "source_image_url": "https://dwaprices.com/upload/1778866766.png",
+      "fetched_on": "2026-12-04",
+      "rights": "pharmacy price listing image; prototype use only",
+      "note": "source is a pharmacy price listing (dwaprices.com), not the manufacturer; listing title: سعر سيبرام 20مجم 28 قرص | Cipram 20 mg 28 tab - 232 ج.م  | في مصر تحديث 2026"
+    },
+    {
+      "drug_id": "trazodone",
+      "brand": "Trittico 50 mg tablets (Egypt)",
+      "file": "/packs/trazodone-trittico-v1.webp",
+      "source_url": "https://dwaprices.com/med.php?id=11719",
+      "source_image_url": "https://dwaprices.com/upload/1777216725.png",
+      "fetched_on": "2026-12-04",
+      "rights": "pharmacy price listing image; prototype use only",
+      "note": "source is a pharmacy price listing (dwaprices.com), not the manufacturer; listing title: سعر تريتيكو 50مجم 20 قرص | Trittico 50 mg 20 tabs - 38 ج.م  | في مصر تحديث 2026"
+    },
+    {
+      "drug_id": "alprazolam",
+      "brand": "Alprax 1 mg tablets (Egypt)",
+      "file": "/packs/alprazolam-alprax-v1.webp",
+      "source_url": "https://dwaprices.com/med.php?id=443",
+      "source_image_url": "https://dwaprices.com/upload/1776109371.png",
+      "fetched_on": "2026-12-04",
+      "rights": "pharmacy price listing image; prototype use only",
+      "note": "source is a pharmacy price listing (dwaprices.com), not the manufacturer; listing title: سعر البراكس 1مجم 20 قرص | Alprax 1 mg 20 tabs - 46 ج.م  | في مصر تحديث 2026"
+    },
+    {
+      "drug_id": "diazepam",
+      "brand": "Valpam 5 mg tablets (Egypt)",
+      "file": "/packs/diazepam-valpam-v1.webp",
+      "source_url": "https://dwaprices.com/med.php?id=12039",
+      "source_image_url": "https://dwaprices.com/upload/1777303828.png",
+      "fetched_on": "2026-12-04",
+      "rights": "pharmacy price listing image; prototype use only",
+      "note": "source is a pharmacy price listing (dwaprices.com), not the manufacturer; listing title: سعر فالبام 5مجم 10 اقراص | Valpam 5mg 10 tab - 3 ج.م  | في مصر تحديث 2026"
+    },
+    {
+      "drug_id": "clonazepam",
+      "brand": "Rivotril 2 mg tablets (Egypt)",
+      "file": "/packs/clonazepam-rivotril-v1.webp",
+      "source_url": "https://dwaprices.com/med.php?id=9926",
+      "source_image_url": "https://dwaprices.com/upload/1785781231.png",
+      "fetched_on": "2026-12-04",
+      "rights": "pharmacy price listing image; prototype use only",
+      "note": "source is a pharmacy price listing (dwaprices.com), not the manufacturer; listing title: سعر ريفوتريل 2مجم 30 قرص | Rivotril 2mg 30 tab - 18.6 ج.م  | في مصر تحديث 2026"
+    },
+    {
+      "drug_id": "aripiprazole",
+      "brand": "Abilify 10 mg tablets (Egypt)",
+      "file": "/packs/aripiprazole-abilify-v1.webp",
+      "source_url": "https://dwaprices.com/med.php?id=20",
+      "source_image_url": "https://dwaprices.com/upload/1775592034.png",
+      "fetched_on": "2026-12-04",
+      "rights": "pharmacy price listing image; prototype use only",
+      "note": "source is a pharmacy price listing (dwaprices.com), not the manufacturer; listing title: سعر ابيليفاي 10مجم 10 اقراص | Abilify 10 mg 10 tabs - 220.5 ج.م  | في مصر تحديث 2026"
+    },
+    {
+      "drug_id": "haloperidol",
+      "brand": "Halonace 5 mg tablets (Egypt)",
+      "file": "/packs/haloperidol-halonace-v1.webp",
+      "source_url": "https://dwaprices.com/med.php?id=5916",
+      "source_image_url": "https://dwaprices.com/upload/1782150311.png",
+      "fetched_on": "2026-12-04",
+      "rights": "pharmacy price listing image; prototype use only",
+      "note": "source is a pharmacy price listing (dwaprices.com), not the manufacturer; listing title: سعر هالونيز 5مجم 10 اقراص | Halonace 5 mg 10 tabs - 20 ج.م  | في مصر تحديث 2026"
+    },
+    {
+      "drug_id": "acetazolamide",
+      "brand": "Cidamex 250 mg tablets (Egypt)",
+      "file": "/packs/acetazolamide-cidamex-v1.webp",
+      "source_url": "https://dwaprices.com/med.php?id=2559",
+      "source_image_url": "https://dwaprices.com/upload/1778863409.png",
+      "fetched_on": "2026-12-04",
+      "rights": "pharmacy price listing image; prototype use only",
+      "note": "source is a pharmacy price listing (dwaprices.com), not the manufacturer; listing title: سعر سيدامكس 250مجم 20 قرص | Cidamex 250mg 20 tab - 60 ج.م  | في مصر تحديث 2026"
+    },
+    {
+      "drug_id": "ibuprofen",
+      "brand": "Alphafen 600 mg tablets (Egypt)",
+      "file": "/packs/ibuprofen-alphafen-v1.webp",
+      "source_url": "https://dwaprices.com/med.php?id=4189",
+      "source_image_url": "https://dwaprices.com/upload/1780334010.png",
+      "fetched_on": "2026-12-04",
+      "rights": "pharmacy price listing image; prototype use only",
+      "note": "source is a pharmacy price listing (dwaprices.com), not the manufacturer; listing title: سعر الفافين 600مجم 20 قرص | Alphafen 600mg 20 tab.  - 20 ج.م  | في مصر تحديث 2026"
+    },
+    {
+      "drug_id": "phenobarbital",
+      "brand": "Sominal 60 mg tablets (Egypt)",
+      "file": "/packs/phenobarbital-sominal-v1.webp",
+      "source_url": "https://dwaprices.com/med.php?id=27286",
+      "source_image_url": "https://dwaprices.com/upload/1785855634.png",
+      "fetched_on": "2026-12-04",
+      "rights": "pharmacy price listing image; prototype use only",
+      "note": "source is a pharmacy price listing (dwaprices.com), not the manufacturer; listing title: سعر سومينال 60مجم 10 قرص | Sominal 60mg 10 tab - 3 ج.م  | في مصر تحديث 2026"
+    },
+    {
+      "drug_id": "dexamethasone",
+      "brand": "Dexazone 0.5 mg tablets (Egypt)",
+      "file": "/packs/dexamethasone-dexazone-v1.webp",
+      "source_url": "https://dwaprices.com/med.php?id=3552",
+      "source_image_url": "https://dwaprices.com/upload/1780064113.png",
+      "fetched_on": "2026-12-04",
+      "rights": "pharmacy price listing image; prototype use only",
+      "note": "source is a pharmacy price listing (dwaprices.com), not the manufacturer; listing title: سعر ديكسازون 0.5مجم 20 قرص | Dexazone 0.5mg 20 tab - 17 ج.م  | في مصر تحديث 2026"
+    },
+    {
+      "drug_id": "metoclopramide",
+      "brand": "Primperan 10 mg tablets (Egypt)",
+      "file": "/packs/metoclopramide-primperan-v1.webp",
+      "source_url": "https://dwaprices.com/med.php?id=25257",
+      "source_image_url": "https://dwaprices.com/upload/1737240199.jpg",
+      "fetched_on": "2026-12-04",
+      "rights": "pharmacy price listing image; prototype use only",
+      "note": "source is a pharmacy price listing (dwaprices.com), not the manufacturer; listing title: سعر بريمبران 10مجم 10 قرص | Primperan 10mg 10 scored tab - 10.5 ج.م  | في مصر تحديث 2026"
+    },
+    {
+      "drug_id": "oxybutynin",
+      "brand": "Detronin 5 mg tablets (Egypt)",
+      "file": "/packs/oxybutynin-detronin-v1.webp",
+      "source_url": "https://dwaprices.com/med.php?id=3522",
+      "source_image_url": "https://dwaprices.com/upload/1780063119.png",
+      "fetched_on": "2026-12-04",
+      "rights": "pharmacy price listing image; prototype use only",
+      "note": "source is a pharmacy price listing (dwaprices.com), not the manufacturer; listing title: سعر ديترونين 5مجم 20 قرص | Detronin 5mg 20 tab - 36 ج.م  | في مصر تحديث 2026"
+    },
+    {
+      "drug_id": "bisoprolol",
+      "brand": "Bisobeta 5 mg film-coated tablets (Egypt)",
+      "file": "/packs/bisoprolol-bisobeta-v1.webp",
+      "source_url": "https://dwaprices.com/med.php?id=1593",
+      "source_image_url": "https://dwaprices.com/upload/1777644074.png",
+      "fetched_on": "2026-12-04",
+      "rights": "pharmacy price listing image; prototype use only",
+      "note": "source is a pharmacy price listing (dwaprices.com), not the manufacturer; listing title: سعر بيسوبيتا 5 مجم 10 اقراص | Bisobeta 5mg 20 f.c. tab - 14 ج.م  | في مصر تحديث 2026"
+    },
+    {
+      "drug_id": "atenolol",
+      "brand": "Atelol 100 mg tablets (Egypt)",
+      "file": "/packs/atenolol-atelol-v1.webp",
+      "source_url": "https://dwaprices.com/med.php?id=1064",
+      "source_image_url": "https://dwaprices.com/upload/1777037501.png",
+      "fetched_on": "2026-12-04",
+      "rights": "pharmacy price listing image; prototype use only",
+      "note": "source is a pharmacy price listing (dwaprices.com), not the manufacturer; listing title: سعر اتيلول 100مجم 20 قرص | Atelol 100 mg 20 tab - 10 ج.م  | في مصر تحديث 2026"
+    },
+    {
+      "drug_id": "phenytoin",
+      "brand": "Epanutin 100 mg capsules (Egypt)",
+      "file": "/packs/phenytoin-epanutin-v1.webp",
+      "source_url": "https://dwaprices.com/med.php?id=18352",
+      "source_image_url": "https://dwaprices.com/upload/1777752616.png",
+      "fetched_on": "2026-12-04",
+      "rights": "pharmacy price listing image; prototype use only",
+      "note": "source is a pharmacy price listing (dwaprices.com), not the manufacturer; listing title: سعر ايبانوتين 100مجم 50 كبسولة | Epanutin 100mg 50 caps - 14.4 ج.م  | في مصر تحديث 2026"
+    },
+    {
+      "drug_id": "rifampin",
+      "brand": "Rifactine 300 mg capsules (Egypt)",
+      "file": "/packs/rifampin-rifactine-v1.webp",
+      "source_url": "https://dwaprices.com/med.php?id=26073",
+      "source_image_url": "https://dwaprices.com/upload/1784746850.png",
+      "fetched_on": "2026-12-04",
+      "rights": "pharmacy price listing image; prototype use only",
+      "note": "source is a pharmacy price listing (dwaprices.com), not the manufacturer; listing title: سعر ريفاكتين 300مجم 8 كبسولات | Rifactine 300 mg 8 caps - 31 ج.م  | في مصر تحديث 2026"
+    },
+    {
+      "drug_id": "donepezil_memantine",
+      "brand": "Donazepine 14 mg / 10 mg capsules (Egypt)",
+      "file": "/packs/donepezil_memantine-donazepine-v1.webp",
+      "source_url": "https://dwaprices.com/med.php?id=30421",
+      "source_image_url": "https://dwaprices.com/upload/1790340121.png",
+      "fetched_on": "2026-12-04",
+      "rights": "pharmacy price listing image; prototype use only",
+      "note": "source is a pharmacy price listing (dwaprices.com), not the manufacturer; listing title: سعر دونازيبين 1410مجم 20 كبسولة | Donazepine 14/10 mg 20 caps - 220 ج.م  | في مصر تحديث 2026"
     }
   ],
   "no_official_image_found": [
