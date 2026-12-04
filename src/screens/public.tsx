@@ -50,7 +50,6 @@ export function Landing() {
   const a = lang === "ar";
   const features: [string, string, string][] = [
     ["user", "f1", "yellow"],
-    ["users", "f2", "teal"],
     ["lock", "f3", ""],
   ];
   return (
@@ -165,6 +164,7 @@ export function Role() {
   const { t } = useLang();
   const roles: [string, string, string][] = [
     ["patient", "user", "yellow"],
+    ["caregiver", "users", "teal"],
   ];
   return (
     <>
