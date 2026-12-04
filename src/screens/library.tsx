@@ -117,34 +117,46 @@ export function DrugDetail() {
       brandGroups.push({ row: b, sources: b.source_id ? [b.source_id] : [] });
     }
   }
-  const sourceNums = new Map<string, number>();
-  const numOf = (sid: string) => {
-    if (!sourceNums.has(sid)) sourceNums.set(sid, sourceNums.size + 1);
-    return sourceNums.get(sid)!;
+  // Citation order is worked out from the data in document order, before anything renders.
+  // It used to be filled by sup() while the JSX below was building, so the reference list was
+  // read out of a map that was still empty: later facts showed a number with no matching entry.
+  const sourceById = new Map<string, any>(sources.map((s: any) => [s.id, s]));
+  const citedIds: string[] = [];
+  const cite = (sid?: string) => {
+    if (!sid || !sourceById.has(sid) || citedIds.includes(sid)) return;
+    citedIds.push(sid);
   };
-  const sup = (sid: string) => (
-    <sup className="src-sup">
-      <a
-        href={`#src-${sid}`}
-        onClick={(e) => {
-          e.preventDefault();
-          const el = document.getElementById(`src-${sid}`);
-          if (el) {
-            el.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
-            el.classList.add("src-flash");
-            setTimeout(() => el.classList.remove("src-flash"), 1800);
-          }
-        }}
-      >
-        [{numOf(sid)}]
-      </a>
-    </sup>
-  );
+  for (const g of brandGroups) for (const sid of g.sources) cite(sid);
+  for (const f of forms) cite(f.source_id);
+  for (const [category] of FACT_SECTIONS)
+    for (const f of facts.filter((x: any) => x.category === category)) cite(f.source_id);
 
-  const usedSources = Array.from(sourceNums.entries())
-    .sort((a, b) => a[1] - b[1])
-    .map(([sid]) => sources.find((s: any) => s.id === sid))
-    .filter(Boolean);
+  const numOf = (sid?: string) => (sid && citedIds.includes(sid) ? citedIds.indexOf(sid) + 1 : 0);
+
+  const sup = (sid?: string) => {
+    const n = numOf(sid);
+    if (!sid || !n) return null;
+    return (
+      <sup className="src-sup">
+        <a
+          href={`#src-${sid}`}
+          onClick={(e) => {
+            e.preventDefault();
+            const el = document.getElementById(`src-${sid}`);
+            if (el) {
+              el.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
+              el.classList.add("src-flash");
+              setTimeout(() => el.classList.remove("src-flash"), 1800);
+            }
+          }}
+        >
+          [{n}]
+        </a>
+      </sup>
+    );
+  };
+
+  const usedSources = citedIds.map((sid) => sourceById.get(sid)).filter(Boolean);
 
   return (
     <>
