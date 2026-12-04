@@ -41,6 +41,7 @@ const nameTokens = (s: string): string[] => {
 /** The brand whose pack we show. The heading follows the photographed box, so the name a
  *  patient reads matches the box in their hand. Both are real Egyptian listings. */
 const PHOTO_BRAND: Record<string, string> = {
+  donepezil: "Donhimer",
   rivastigmine: "Rivamash",
   memantine: "Mantine",
 };
