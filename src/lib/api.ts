@@ -164,7 +164,7 @@ export async function getDrug(id: string) {
     db.from("drug_facts").select("category, fact_text, sort_order, source_id").eq("drug_id", id).order("sort_order"),
   ]);
   if (drug.error || brands.error || forms.error || facts.error || !drug.data) throw new Error("load_failed");
-  const drugRow = { ...drug.data, name_ar: arabicName(id, (drug.data as any).name_ar) };
+  const drugRow = { ...drug.data, name_ar: arabicName(id, (drug.data as any).name_ar), ingredient_ar: arabicIngredient(id) };
   const sourceIds = Array.from(
     new Set([...(facts.data ?? []), ...(brands.data ?? []), ...(forms.data ?? [])].map((r: any) => r.source_id)),
   );

@@ -61,15 +61,11 @@ export function Library() {
           const rows = (data.brandRows?.[drug.id] ?? []).filter((r: any) => r.source_id);
           const primary = primaryBrandRow(rows, drug.id);
           const heading = brandLabel(primary, lang) ?? (lang === "ar" && drug.name_ar ? drug.name_ar : drug.generic_name);
-          const others = rows
-            .filter((r: any) => r !== primary && !(primary && sameBrand(r, primary)))
-            .map((r: any) => brandLabel(r, lang))
-            .filter(Boolean)
-            .slice(0, 2);
           return (
           <Link key={drug.id} to={`/${role}/library/${drug.id}`} className="card druglink rise" style={{ "--i": i } as any}>
-            <span className="iconwrap pack-wrap">
-              <PackArt color={drug.pack?.color} form={drug.pack?.form} photo={drug.pack?.photo_url} size={56} />
+            <span className={`iconwrap pack-wrap${drug.pack?.photo_url ? " has-photo" : ""}`}>
+              <PackArt color={drug.pack?.color} form={drug.pack?.form} photo={drug.pack?.photo_url} size={112} />
+              {drug.pack?.photo_url && drug.pack?.photo_draft ? <em className="pack-flag">{t("library.imageDraft")}</em> : null}
             </span>
             <div>
               <h2>
@@ -82,16 +78,6 @@ export function Library() {
                 </bdi>
               </p>
               {!primary ? <p className="drug-nobrand">{t("library.noBrand")}</p> : null}
-              <p className="muted">
-                <bdi>{drug.drug_class}</bdi>
-                {others.length ? (
-                  <>
-                    {" "}
-                    ·{" "}
-                    <bdi>{others.join(lang === "ar" ? "، " : ", ")}</bdi>
-                  </>
-                ) : null}
-              </p>
             </div>
             <Icon name="chevron" size={24} className="chev" />
           </Link>
@@ -160,6 +146,7 @@ export function DrugDetail() {
       <Card className="drug-head rise">
         <div className={`pkg-placeholder${drug.pack?.photo_url ? " has-photo" : ""}`} role="img" aria-label={t("library.image")}>
           <PackArt color={drug.pack?.color} form={drug.pack?.form} photo={drug.pack?.photo_url} size={drug.pack?.photo_url ? 280 : 104} />
+          {drug.pack?.photo_url && drug.pack?.photo_draft ? <em className="pack-flag">{t("library.imageDraft")}</em> : null}
           {drug.pack?.photo_url ? null : (
             <>
               <strong>{t("library.image")}</strong>
@@ -179,22 +166,24 @@ export function DrugDetail() {
           </p>
           {!detailPrimary ? <p className="drug-nobrand">{t("library.noBrand")}</p> : null}
           <p>
-            <strong>{t("library.ingredient")}:</strong> <bdi>{drug.active_ingredient}</bdi>
+            <strong>{t("library.ingredient")}:</strong>{" "}
+            <bdi>{drug.ingredient_ar ? `${drug.ingredient_ar} · ` : ""}{drug.active_ingredient}</bdi>
           </p>
           <p>
             <strong>{t("library.cls")}:</strong> <bdi>{drug.drug_class}</bdi>
           </p>
-          <p>
+          <p className="brand-list">
             <strong>{t("library.brands")}:</strong>{" "}
-            {[...brands].sort((a: any, b: any) => (a.region === "EG" ? -1 : 0) - (b.region === "EG" ? -1 : 0)).map((b: any, i: number) => (
-              <span key={b.brand_name}>
-                {i ? ", " : ""}
-                <bdi>
-                  {lang === "ar" && b.brand_name_ar ? b.brand_name_ar : b.brand_name} ({b.region})
-                </bdi>
-                {sup(b.source_id)}
-              </span>
-            ))}
+            {[...brands]
+              .sort((a: any, b: any) => (a.region === "EG" ? -1 : 0) - (b.region === "EG" ? -1 : 0))
+              .filter((b: any, i: number, all: any[]) => all.findIndex((o: any) => sameBrand(o, b)) === i)
+              .map((b: any) => (
+                <span key={b.brand_name} className="brand-chip">
+                  <bdi>{brandLabel(b, lang)}</bdi>
+                  <em className="brand-region">{b.region}</em>
+                  {sup(b.source_id)}
+                </span>
+              ))}
           </p>
           {drug.review_status !== "pharmacist_reviewed" && (
             <Badge tone="warn" icon="alert">

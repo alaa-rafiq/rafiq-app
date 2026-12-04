@@ -67,7 +67,8 @@
       "pack": {
         "color": "#3d5a80",
         "form": "tablet",
-        "photo_url": "/packs/donepezil-donhimer-5mg-apex-v1.webp"
+        "photo_url": "/packs/donepezil-donhimer-5mg-apex-v1.webp",
+        "photo_draft": true
       }
     },
     {
@@ -79,7 +80,8 @@
       "pack": {
         "color": "#8c5e2a",
         "form": "patch",
-        "photo_url": "/packs/rivastigmine-rivamash-3mg-mashpremiere-v2.webp"
+        "photo_url": "/packs/rivastigmine-rivamash-3mg-mashpremiere-v2.webp",
+        "photo_draft": true
       }
     },
     {
@@ -103,7 +105,8 @@
       "pack": {
         "color": "#6a4a7a",
         "form": "tablet",
-        "photo_url": "/packs/memantine-mantine-10mg-adwia-v2.webp"
+        "photo_url": "/packs/memantine-mantine-10mg-adwia-v2.webp",
+        "photo_draft": true
       }
     },
     {
