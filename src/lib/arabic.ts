@@ -35,12 +35,23 @@ export function normalizeText(input: unknown): string {
   return s.replace(/\s+/g, " ").trim();
 }
 
+/** Long vowels removed: "دونيبيزيل" and "دونيبزيل" both become "دنبزل". */
+function skeleton(s: string): string {
+  return s.replace(/[\u0627\u0648\u064A\u0649]/g, "");
+}
+
 /** True when every whitespace-separated token of `query` appears in `haystack`. */
 export function matchesNormalized(query: string, haystack: string[]): boolean {
   const q = normalizeText(query);
   if (!q) return true;
   const hay = haystack.map(normalizeText).filter(Boolean).join(" ");
   if (!hay) return false;
+  const haySkeleton = skeleton(hay);
   const tokens = q.split(" ").filter(Boolean);
-  return tokens.every((tok) => hay.includes(tok));
+  return tokens.every((tok) => {
+    if (hay.includes(tok)) return true;
+    // Loose spelling: people drop long vowels when typing Arabic names by ear.
+    const sk = skeleton(tok);
+    return sk.length >= 3 && haySkeleton.includes(sk);
+  });
 }

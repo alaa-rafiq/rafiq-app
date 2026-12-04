@@ -4,12 +4,18 @@ import namesAr from "../data/drug-names-ar.json";
 
 // Data fetchers. These call the supabase-style client interface, so M2 keeps them unchanged.
 
-const NAME_AR: Record<string, string> = namesAr as Record<string, string>;
+type ArabicName = { generic_ar?: string; ingredient_ar?: string };
+const NAMES_AR: Record<string, ArabicName> = ((namesAr as unknown as { names?: Record<string, ArabicName> }).names) ?? {};
 
 /** Arabic transliteration of the verified generic name, when we have one. */
 export function arabicName(drugId: string, fallback?: string | null): string | undefined {
-  const ar = NAME_AR[drugId];
+  const ar = NAMES_AR[drugId]?.generic_ar;
   return ar || fallback || undefined;
+}
+
+/** Arabic transliteration of the verified active ingredient, when we have one. */
+export function arabicIngredient(drugId: string): string | undefined {
+  return NAMES_AR[drugId]?.ingredient_ar;
 }
 
 type LibraryData = { drugs: any[]; brands: Record<string, string[]>; brandsAr: Record<string, string[]> };
@@ -24,7 +30,11 @@ async function loadLibrary(): Promise<LibraryData> {
   libraryPromise = (async () => {
     const res = await db.from("drugs").select("*").order("generic_name");
     if (res.error) throw res.error;
-    const drugs = (res.data ?? []).map((d: any) => ({ ...d, name_ar: arabicName(d.id, d.name_ar) }));
+    const drugs = (res.data ?? []).map((d: any) => ({
+      ...d,
+      name_ar: arabicName(d.id, d.name_ar),
+      ingredient_ar: arabicIngredient(d.id),
+    }));
     const brandRes = await db
       .from("drug_brand_names")
       .select("drug_id, brand_name, brand_name_ar, region")
@@ -55,6 +65,7 @@ export async function searchDrugs(q: string): Promise<LibraryData> {
     matchesNormalized(query, [
       d.name_ar,
       d.generic_name,
+      d.ingredient_ar,
       d.active_ingredient,
       d.drug_class,
       ...(lib.brands[d.id] ?? []),
