@@ -24,7 +24,22 @@ export default defineConfig({
           { src: "/icons/icon-maskable-512.png?v=7", sizes: "512x512", type: "image/png", purpose: "maskable" }
         ]
       },
-      workbox: { importScripts: ["/push-sw.js"], skipWaiting: true, clientsClaim: true, cleanupOutdatedCaches: true, globPatterns: ["**/*.{js,css,html,png,svg,webp,woff2}"] }
+      workbox: {
+        importScripts: ["/push-sw.js"],
+        skipWaiting: true,
+        clientsClaim: true,
+        cleanupOutdatedCaches: true,
+        globPatterns: ["**/*.{js,css,png,svg,webp,woff2}"],
+        globIgnores: ["index.html"],
+        navigateFallback: null,
+        runtimeCaching: [
+          {
+            urlPattern: ({ request }: any) => request.mode === "navigate",
+            handler: "NetworkFirst" as const,
+            options: { cacheName: "html-fresh", networkTimeoutSeconds: 5 }
+          }
+        ]
+      }
     })
   ]
 });
