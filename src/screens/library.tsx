@@ -59,8 +59,9 @@ export function Library() {
       <div className="stack">
         {data?.drugs.map((drug: any, i: number) => (
           <Link key={drug.id} to={`/${role}/library/${drug.id}`} className="card druglink rise" style={{ "--i": i } as any}>
-            <span className="iconwrap pack-wrap">
-              <PackArt color={drug.pack?.color} form={drug.pack?.form} photo={drug.pack?.photo_url} size={56} />
+            <span className={`iconwrap pack-wrap${drug.pack?.photo_url ? " has-photo" : ""}`}>
+              <PackArt color={drug.pack?.color} form={drug.pack?.form} photo={drug.pack?.photo_url} size={112} />
+              {drug.pack?.photo_url && drug.pack?.photo_draft ? <em className="pack-flag">{t("library.imageDraft")}</em> : null}
             </span>
             <div>
               <h2>
@@ -149,6 +150,7 @@ export function DrugDetail() {
       <Card className="drug-head rise">
         <div className={`pkg-placeholder${drug.pack?.photo_url ? " has-photo" : ""}`} role="img" aria-label={t("library.image")}>
           <PackArt color={drug.pack?.color} form={drug.pack?.form} photo={drug.pack?.photo_url} size={drug.pack?.photo_url ? 280 : 104} />
+          {drug.pack?.photo_url && drug.pack?.photo_draft ? <em className="pack-flag">{t("library.imageDraft")}</em> : null}
           {drug.pack?.photo_url ? null : (
             <>
               <strong>{t("library.image")}</strong>

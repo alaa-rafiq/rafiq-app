@@ -2382,3 +2382,10 @@ textarea.input { width: 100%; padding: 14px 16px; border-radius: var(--radius-md
   .talk-fab { width: 64px; min-height: 64px; padding: 0; border-radius: 50%; justify-content: center; }
   .talk-fab span { display: none; }
 }
+
+.druglink .iconwrap.pack-wrap { width: 112px; height: 112px; border-radius: var(--radius-md); background: var(--surface-2); }
+.druglink .iconwrap.pack-wrap.has-photo { background: #fff; border: 1px solid var(--line); padding: 4px; }
+.pack-wrap { position: relative; }
+.pack-flag { position: absolute; top: 2px; inset-inline-start: 2px; font-style: normal; font-size: 0.6rem; font-weight: 600; padding: 1px 5px; border-radius: 999px; background: var(--gold-bg); color: var(--warn-fg); border: 1px solid #EBD9B6; }
+.pkg-placeholder { position: relative; }
+.pack-art { object-fit: contain; }
