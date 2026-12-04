@@ -45,6 +45,16 @@
       "source_image_url": "https://ocph.egitdns.net/images/p003.jpg",
       "fetched_on": "2026-12-04",
       "rights": "manufacturer product page render; prototype use only"
+    },
+    {
+      "drug_id": "carbamazepine",
+      "brand": "Carbapex 200 mg tablets (Apex Pharma, Egypt)",
+      "file": "/packs/carbamazepine-carbapex-200mg-apex-v1.webp",
+      "source_url": "https://apexpharmaeg.com/products/",
+      "source_image_url": "https://apexpharmaeg.com/wp-content/uploads/2020/12/Carbapex-img.png",
+      "fetched_on": "2026-12-04",
+      "rights": "manufacturer product page render; prototype use only",
+      "note": "cropped from the manufacturer's family image to the 200 mg tablet box"
     }
   ],
   "no_official_image_found": [

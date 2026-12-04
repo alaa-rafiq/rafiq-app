@@ -46,6 +46,7 @@ const PHOTO_BRAND: Record<string, string> = {
   rivastigmine: "Rivamash",
   memantine: "Mantine",
   diclofenac: "Actifast",
+  carbamazepine: "Carbapex",
 };
 
 /** The brand row to lead with: the photographed brand when we show its pack, otherwise the
