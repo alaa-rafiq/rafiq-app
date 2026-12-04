@@ -28,7 +28,7 @@ export function CaregiverShell() {
   const links: [string, string, string, boolean][] = [
     ["/caregiver", "home", "caregiver.overview", true],
     ["/caregiver/library", "book", "caregiver.library", false],
-    ["/caregiver/interactions", "activity", "caregiver.ix", false],
+    ["/caregiver/interactions", "activity", "ix.tabIx", false],
     ["/caregiver/profile", "user", "common.profile", false],
     ["/caregiver/settings", "gear", "common.settings", false],
   ];

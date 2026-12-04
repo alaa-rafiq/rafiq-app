@@ -140,12 +140,6 @@ export function DrugDetail() {
 
   return (
     <>
-      <p>
-        <Link to={`/${role}/library`} className="row">
-          <Icon name="arrow" size={20} className="flip-both" />
-          {t("nav.back")}
-        </Link>
-      </p>
       <Card className="drug-head rise">
         <div className={`pkg-placeholder${drug.pack?.photo_url ? " has-photo" : ""}`} role="img" aria-label={t("library.image")}>
           <PackArt color={drug.pack?.color} form={drug.pack?.form} photo={drug.pack?.photo_url} size={drug.pack?.photo_url ? 280 : 104} />
