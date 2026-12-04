@@ -2731,3 +2731,6 @@ a.card:hover, button.card:hover { box-shadow: none; transform: none; border-colo
   .easy-toggle { padding: 0 8px; font-size: 0.78rem; }
   .topbar .lang button { padding: 0 8px; font-size: 0.8rem; }
 }
+
+/* --- v2: Arabic generic name first, English generic underneath ------------ */
+.drug-en { font-size: 0.92rem; color: var(--taupe-text); margin: -2px 0 4px; font-weight: 400; letter-spacing: 0.01em; }

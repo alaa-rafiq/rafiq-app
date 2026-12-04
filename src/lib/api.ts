@@ -1,26 +1,67 @@
 import { db } from "../data/db";
+import { matchesNormalized } from "./arabic";
+import namesAr from "../data/drug-names-ar.json";
 
 // Data fetchers. These call the supabase-style client interface, so M2 keeps them unchanged.
 
-export async function searchDrugs(q: string) {
-  const res = q.trim()
-    ? await db.rpc("search_drugs", { q: q.trim() })
-    : await db.from("drugs").select("*").order("generic_name");
-  if (res.error) throw res.error;
-  const drugs = res.data ?? [];
-  const brandRes = await db
-    .from("drug_brand_names")
-    .select("drug_id, brand_name, brand_name_ar, region")
-    .in("drug_id", drugs.map((d: any) => d.id));
-  if (brandRes.error) throw brandRes.error;
-  const brands: Record<string, string[]> = {};
-  const egFirst = (a: any, b: any) => (a.region === "EG" ? -1 : 0) - (b.region === "EG" ? -1 : 0);
-  const brandsAr: Record<string, string[]> = {};
-  for (const b of (brandRes.data ?? []).sort(egFirst)) {
-    (brands[b.drug_id] ??= []).push(b.brand_name);
-    if (b.brand_name_ar) (brandsAr[b.drug_id] ??= []).push(b.brand_name_ar);
+const NAME_AR: Record<string, string> = namesAr as Record<string, string>;
+
+/** Arabic transliteration of the verified generic name, when we have one. */
+export function arabicName(drugId: string, fallback?: string | null): string | undefined {
+  const ar = NAME_AR[drugId];
+  return ar || fallback || undefined;
+}
+
+type LibraryData = { drugs: any[]; brands: Record<string, string[]>; brandsAr: Record<string, string[]> };
+
+// The whole library is small, so it is fetched once and filtered in the browser.
+// That keeps Arabic matching under our control instead of depending on how the
+// database compares text.
+let libraryPromise: Promise<LibraryData> | null = null;
+
+async function loadLibrary(): Promise<LibraryData> {
+  if (libraryPromise) return libraryPromise;
+  libraryPromise = (async () => {
+    const res = await db.from("drugs").select("*").order("generic_name");
+    if (res.error) throw res.error;
+    const drugs = (res.data ?? []).map((d: any) => ({ ...d, name_ar: arabicName(d.id, d.name_ar) }));
+    const brandRes = await db
+      .from("drug_brand_names")
+      .select("drug_id, brand_name, brand_name_ar, region")
+      .in("drug_id", drugs.map((d: any) => d.id));
+    if (brandRes.error) throw brandRes.error;
+    const brands: Record<string, string[]> = {};
+    const egFirst = (a: any, b: any) => (a.region === "EG" ? -1 : 0) - (b.region === "EG" ? -1 : 0);
+    const brandsAr: Record<string, string[]> = {};
+    for (const b of (brandRes.data ?? []).sort(egFirst)) {
+      (brands[b.drug_id] ??= []).push(b.brand_name);
+      if (b.brand_name_ar) (brandsAr[b.drug_id] ??= []).push(b.brand_name_ar);
+    }
+    return { drugs, brands, brandsAr };
+  })();
+  try {
+    return await libraryPromise;
+  } catch (e) {
+    libraryPromise = null;
+    throw e;
   }
-  return { drugs, brands, brandsAr };
+}
+
+export async function searchDrugs(q: string): Promise<LibraryData> {
+  const lib = await loadLibrary();
+  const query = q.trim();
+  if (!query) return lib;
+  const drugs = lib.drugs.filter((d: any) =>
+    matchesNormalized(query, [
+      d.name_ar,
+      d.generic_name,
+      d.active_ingredient,
+      d.drug_class,
+      ...(lib.brands[d.id] ?? []),
+      ...(lib.brandsAr[d.id] ?? []),
+    ]),
+  );
+  return { drugs, brands: lib.brands, brandsAr: lib.brandsAr };
 }
 
 export async function getDrug(id: string) {
@@ -31,12 +72,13 @@ export async function getDrug(id: string) {
     db.from("drug_facts").select("category, fact_text, sort_order, source_id").eq("drug_id", id).order("sort_order"),
   ]);
   if (drug.error || brands.error || forms.error || facts.error || !drug.data) throw new Error("load_failed");
+  const drugRow = { ...drug.data, name_ar: arabicName(id, (drug.data as any).name_ar) };
   const sourceIds = Array.from(
     new Set([...(facts.data ?? []), ...(brands.data ?? []), ...(forms.data ?? [])].map((r: any) => r.source_id)),
   );
   const sources = await db.from("drug_sources").select("*").in("id", sourceIds);
   if (sources.error) throw sources.error;
-  return { drug: drug.data, brands: brands.data, forms: forms.data, facts: facts.data, sources: sources.data };
+  return { drug: drugRow, brands: brands.data, forms: forms.data, facts: facts.data, sources: sources.data };
 }
 
 const plainName = (id: string) => (String(id).startsWith("custom:") ? String(id).slice(7) : id);

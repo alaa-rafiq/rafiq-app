@@ -64,8 +64,13 @@ export function Library() {
             </span>
             <div>
               <h2>
-                <bdi>{drug.generic_name}</bdi>
+                <bdi>{lang === "ar" ? drug.name_ar || drug.generic_name : drug.generic_name}</bdi>
               </h2>
+              {lang === "ar" && drug.name_ar ? (
+                <p className="drug-en">
+                  <bdi>{drug.generic_name}</bdi>
+                </p>
+              ) : null}
               <p className="muted">
                 <bdi>{drug.drug_class}</bdi>
                 {(lang === "ar" && data.brandsAr?.[drug.id]?.length ? data.brandsAr[drug.id] : data.brands[drug.id]) ? (
@@ -152,8 +157,13 @@ export function DrugDetail() {
         </div>
         <div>
           <h1>
-            <bdi>{drug.generic_name}</bdi>
+            <bdi>{lang === "ar" ? drug.name_ar || drug.generic_name : drug.generic_name}</bdi>
           </h1>
+          {lang === "ar" && drug.name_ar ? (
+            <p className="drug-en">
+              <bdi>{drug.generic_name}</bdi>
+            </p>
+          ) : null}
           <p>
             <strong>{t("library.ingredient")}:</strong> <bdi>{drug.active_ingredient}</bdi>
           </p>

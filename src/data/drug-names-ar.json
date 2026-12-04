@@ -1,0 +1,9 @@
+{
+  "_note": "Arabic transliterations of the verified generic names already in the library. Not brand names, not market availability: only the generic name spelled in Arabic so Arabic search and Arabic reading work. Keyed by drug id.",
+  "donepezil": "دونيبيزيل",
+  "rivastigmine": "ريفاستيجمين",
+  "galantamine": "جالانتامين",
+  "memantine": "ميمانتين",
+  "lecanemab": "ليكانيماب",
+  "donanemab": "دونانيماب"
+}
