@@ -134,7 +134,7 @@ export function Talk() {
 
   const cloudStream = useRef<MediaStream | null>(null);
   const cloudRec = useRef<MediaRecorder | null>(null);
-  const canCloud = typeof navigator !== "undefined" && !!navigator.mediaDevices?.getUserMedia && typeof MediaRecorder !== "undefined";
+  const canCloud = false; // voice runs on the browser's own speech recognition only; no server key involved
 
   const listenCloud = async () => {
     try {
