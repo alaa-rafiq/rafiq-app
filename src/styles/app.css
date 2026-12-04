@@ -2403,3 +2403,10 @@ textarea.input { width: 100%; padding: 14px 16px; border-radius: var(--radius-md
 /* The no-photo label must never clip or touch the card edge. */
 .pack-wrap.no-photo { overflow: visible; }
 .no-photo-note { display: block; overflow-wrap: break-word; hyphens: auto; }
+
+/* Narrow phones: give the words room instead of breaking them mid-word. */
+.druglink h2, .druglink .drug-en { overflow-wrap: normal; word-break: normal; }
+@media (max-width: 360px) {
+  .druglink .iconwrap.pack-wrap { width: 88px; height: 88px; }
+  .druglink { gap: 10px; padding: 14px; }
+}
