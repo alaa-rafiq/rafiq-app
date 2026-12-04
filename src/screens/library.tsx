@@ -63,9 +63,15 @@ export function Library() {
           const heading = brandLabel(primary, lang) ?? (lang === "ar" && drug.name_ar ? drug.name_ar : drug.generic_name);
           return (
           <Link key={drug.id} to={`/${role}/library/${drug.id}`} className="card druglink rise" style={{ "--i": i } as any}>
-            <span className={`iconwrap pack-wrap${drug.pack?.photo_url ? " has-photo" : ""}`}>
-              <PackArt color={drug.pack?.color} form={drug.pack?.form} photo={drug.pack?.photo_url} size={112} />
-              {drug.pack?.photo_url && drug.pack?.photo_draft ? <em className="pack-flag">{t("library.imageDraft")}</em> : null}
+            <span className={`iconwrap pack-wrap${drug.pack?.photo_url ? " has-photo" : " no-photo"}`}>
+              {drug.pack?.photo_url ? (
+                <>
+                  <PackArt photo={drug.pack.photo_url} size={112} />
+                  {drug.pack.photo_draft ? <em className="pack-flag">{t("library.imageDraft")}</em> : null}
+                </>
+              ) : (
+                <span className="no-photo-note">{t("library.noPhoto")}</span>
+              )}
             </span>
             <div>
               <h2>
@@ -110,6 +116,15 @@ export function DrugDetail() {
 
   const { drug, brands, forms, facts, sources } = data;
   const sourcedBrands = brands.filter((b: any) => b.source_id);
+  const brandGroups: { row: any; sources: string[] }[] = [];
+  for (const b of [...brands].sort((a: any, c: any) => (a.region === "EG" ? -1 : 0) - (c.region === "EG" ? -1 : 0))) {
+    const g = brandGroups.find((x) => sameBrand(x.row, b));
+    if (g) {
+      if (b.source_id && !g.sources.includes(b.source_id)) g.sources.push(b.source_id);
+    } else {
+      brandGroups.push({ row: b, sources: b.source_id ? [b.source_id] : [] });
+    }
+  }
   const primaryBrand = primaryBrandRow(sourcedBrands, drug.id);
   const detailPrimary = brandLabel(primaryBrand, lang);
   const sourceNums = new Map<string, number>();
@@ -145,7 +160,7 @@ export function DrugDetail() {
     <>
       <Card className="drug-head rise">
         <div className={`pkg-placeholder${drug.pack?.photo_url ? " has-photo" : ""}`} role="img" aria-label={t("library.image")}>
-          <PackArt color={drug.pack?.color} form={drug.pack?.form} photo={drug.pack?.photo_url} size={drug.pack?.photo_url ? 280 : 104} />
+          {drug.pack?.photo_url ? <PackArt photo={drug.pack.photo_url} size={280} /> : null}
           {drug.pack?.photo_url && drug.pack?.photo_draft ? <em className="pack-flag">{t("library.imageDraft")}</em> : null}
           {drug.pack?.photo_url ? null : (
             <>
@@ -174,16 +189,15 @@ export function DrugDetail() {
           </p>
           <p className="brand-list">
             <strong>{t("library.brands")}:</strong>{" "}
-            {[...brands]
-              .sort((a: any, b: any) => (a.region === "EG" ? -1 : 0) - (b.region === "EG" ? -1 : 0))
-              .filter((b: any, i: number, all: any[]) => all.findIndex((o: any) => sameBrand(o, b)) === i)
-              .map((b: any) => (
-                <span key={b.brand_name} className="brand-chip">
-                  <bdi>{brandLabel(b, lang)}</bdi>
-                  <em className="brand-region">{b.region}</em>
-                  {sup(b.source_id)}
-                </span>
-              ))}
+            {brandGroups.map((g: any) => (
+              <span key={g.row.brand_name} className="brand-chip">
+                <bdi>{brandLabel(g.row, lang)}</bdi>
+                <em className="brand-region">{g.row.region}</em>
+                {g.sources.map((sid: string) => (
+                  <span key={sid}>{sup(sid)}</span>
+                ))}
+              </span>
+            ))}
           </p>
           {drug.review_status !== "pharmacist_reviewed" && (
             <Badge tone="warn" icon="alert">

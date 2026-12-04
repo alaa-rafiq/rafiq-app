@@ -2,6 +2,15 @@
   "_note": "Pack images collected for the private RAFIQ prototype only. Sources are official manufacturer product pages. Rights must be cleared with each manufacturer before any public launch. Where no reliable official image exists, the drawn PackArt card is used instead.",
   "images": [
     {
+      "drug_id": "galantamine",
+      "brand": "Famalzyl 8 mg film-coated tablets (October Pharma, Egypt)",
+      "file": "/packs/galantamine-famalzyl-8mg-october-v1.webp",
+      "source_url": "https://ocph.egitdns.net/products/index.html",
+      "source_image_url": "https://ocph.egitdns.net/images/p023.jpg",
+      "fetched_on": "2026-12-04",
+      "rights": "manufacturer product page render; prototype use only"
+    },
+    {
       "drug_id": "donepezil",
       "brand": "Donhimer 5 mg film-coated tablets (Apex Pharma, Egypt)",
       "file": "/packs/donepezil-donhimer-5mg-apex-v1.webp",
@@ -30,14 +39,6 @@
     }
   ],
   "no_official_image_found": [
-    {
-      "drug_id": "galantamine",
-      "checked": [
-        "augpharma.com/product/razantine (page exists, no usable pack image)",
-        "octoberpharma.com (under construction)"
-      ],
-      "fallback": "drawn PackArt card"
-    },
     {
       "drug_id": "lecanemab",
       "checked": [

@@ -42,6 +42,7 @@ const nameTokens = (s: string): string[] => {
  *  patient reads matches the box in their hand. Both are real Egyptian listings. */
 const PHOTO_BRAND: Record<string, string> = {
   donepezil: "Donhimer",
+  galantamine: "Famalzyl",
   rivastigmine: "Rivamash",
   memantine: "Mantine",
 };
@@ -85,10 +86,24 @@ export function brandLabel(row: BrandRow | undefined, lang: string): string | un
 
 const latinTokens = (s: string) => nameTokens(s).filter((t) => /^[a-z0-9]+$/.test(t));
 
+/** Letters and digits only, with the Arabic letters unified, so the same trade name
+ *  written two ways (فامالزيل / Famalzyl / فامالزيل (Famalzyl)) compares equal. */
+const brandKey = (s: string) =>
+  String(s || "")
+    .toLowerCase()
+    .replace(/[\u064B-\u0652\u0640]/g, "")
+    .replace(/[أإآ]/g, "ا")
+    .replace(/ى/g, "ي")
+    .replace(/ة/g, "ه")
+    .replace(/[^a-z0-9\u0600-\u06FF]+/g, "");
+
+const keysOf = (row: BrandRow) =>
+  Array.from(new Set([brandKey(row.brand_name), brandKey(row.brand_name_ar || ""), ...latinTokens(row.brand_name)].filter(Boolean)));
+
 /** True when two rows are the same trade name, or one is a variant of it. */
 export function sameBrand(a: BrandRow, b: BrandRow): boolean {
-  const ta = latinTokens(a.brand_name);
-  const tb = latinTokens(b.brand_name);
+  const ta = keysOf(a);
+  const tb = keysOf(b);
   return ta.some((x) => tb.some((y) => x === y || x.startsWith(y) || y.startsWith(x)));
 }
 
