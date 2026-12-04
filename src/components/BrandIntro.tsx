@@ -20,7 +20,7 @@ export function BrandIntro() {
         </g>
       </svg>
     </div>
-    <div className="intro-name">رفيق</div>
+    <div className="intro-name">رَفِيق</div>
     <div className="intro-tag">RAFIQ</div>
   </div>;
 }

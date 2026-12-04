@@ -54,9 +54,9 @@ export function PatientShell() {
         <Outlet />
       </main>
       {!pathname.startsWith("/patient/talk") && (
-        <Link to="/patient/talk" className="talk-fab" aria-label={lang === "ar" ? "اتكلم مع رفيق" : "Talk to RAFIQ"}>
+        <Link to="/patient/talk" className="talk-fab" aria-label={lang === "ar" ? "اتكلم مع رَفِيق" : "Talk to RAFIQ"}>
           <Icon name="mic" size={30} />
-          <span>{lang === "ar" ? "اتكلم مع رفيق" : "Talk to RAFIQ"}</span>
+          <span>{lang === "ar" ? "اتكلم مع رَفِيق" : "Talk to RAFIQ"}</span>
         </Link>
       )}
       <nav className="tabbar" aria-label={t("nav.main")}>

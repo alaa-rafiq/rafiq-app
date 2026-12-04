@@ -220,7 +220,7 @@ export function Talk() {
       <Link to="/patient" className="back-link">
         <Icon name="arrow" size={22} /> {T("رجوع", "Back")}
       </Link>
-      <PageHead title={T("اتكلم مع رفيق", "Talk to RAFIQ")} sub={T("اسأل عن أدويتك بصوتك أو اكتب", "Ask about your medicines by voice or typing")} icon="mic" />
+      <PageHead title={T("اتكلم مع رَفِيق", "Talk to RAFIQ")} sub={T("اسأل عن أدويتك بصوتك أو اكتب", "Ask about your medicines by voice or typing")} icon="mic" />
       <div className="talk-stage">
         <button type="button" className={"talk-mic " + phase} onClick={phase === "listening" ? () => (cloudRec.current?.state === "recording" ? cloudRec.current.stop() : rec.current?.stop()) : listen} aria-label={label}>
           <Icon name="mic" size={56} />

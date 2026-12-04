@@ -101,16 +101,16 @@ export function Landing() {
           </div>
         </section>
         <section className="preview-section" aria-labelledby="preview-title">
-          <h2 id="preview-title">{a ? "جولة جوه رفيق" : "A look inside RAFIQ"}</h2>
+          <h2 id="preview-title">{a ? "جولة جوه رَفِيق" : "A look inside RAFIQ"}</h2>
           <p className="muted">{a ? "صور من داخل التطبيق." : "Screens from inside the app."}</p>
           <div className="preview-grid">
-            <figure><div className="phone-preview"><img src="/previews/today-v2.webp" width="390" height="775" loading="lazy" alt={a ? "الشاشة الرئيسية الشخصية في رفيق" : "RAFIQ personal home screen"}/></div><figcaption><h3>{a ? "يومك واضح قدامك" : "Your day at a glance"}</h3><p>{a ? "الجرعات والتقدم اليومي في مكان واحد." : "Doses and daily progress in one place."}</p></figcaption></figure>
+            <figure><div className="phone-preview"><img src="/previews/today-v2.webp" width="390" height="775" loading="lazy" alt={a ? "الشاشة الرئيسية الشخصية في رَفِيق" : "RAFIQ personal home screen"}/></div><figcaption><h3>{a ? "يومك واضح قدامك" : "Your day at a glance"}</h3><p>{a ? "الجرعات والتقدم اليومي في مكان واحد." : "Doses and daily progress in one place."}</p></figcaption></figure>
             <figure><div className="phone-preview"><img src="/previews/care-v2.webp" width="390" height="775" loading="lazy" alt={a ? "لوحة متابعة مقدم الرعاية" : "Caregiver overview"}/></div><figcaption><h3>{a ? "متابعة من غير لخبطة" : "A clearer overview"}</h3><p>{a ? "ملخص لكل شخص، وسجل للجرعات اللي اتسجلت." : "A separate overview and dose history for each person."}</p></figcaption></figure>
           </div>
           <p className="preview-note">{a ? "الإشعارات حاليًا على نفس الجهاز طالما التطبيق مفتوح. معلومات الأدوية إرشادية، اسأل الصيدلي أو الطبيب." : "Notifications work on the same device while the app is open. Medicine information is for guidance only. Ask a pharmacist or doctor."}</p>
         </section>
         <section className="inside-section" aria-labelledby="inside-title">
-          <h2 id="inside-title">{a ? "إيه اللي جوه رفيق" : "What is inside RAFIQ"}</h2>
+          <h2 id="inside-title">{a ? "إيه اللي جوه رَفِيق" : "What is inside RAFIQ"}</h2>
           <div className="inside-grid">
             {([
               ["bell", a ? "تذكير بالجرعات" : "Dose reminders", a ? "إشعار على الجهاز بموعد الجرعة وتنبيه لو فاتت، طالما التطبيق مفتوح. بتحتاجي تسمحي بالإشعارات." : "Device notifications for a dose and a missed-dose alert while the app is open. You need to allow notifications."],
@@ -145,7 +145,7 @@ export function Landing() {
         <section className="faq-section" aria-labelledby="faq-title">
           <h2 id="faq-title">{a ? "أسئلة شائعة" : "Common questions"}</h2>
           {[
-            [a ? "هل رفيق بيدي نصايح علاجية؟" : "Does RAFIQ give medical advice?", a ? "لا. رفيق بينظم المواعيد ويعرض معلومات مسودة، والقرار العلاجي دايمًا للطبيب أو الصيدلي." : "No. RAFIQ organizes routines and shows draft information. Treatment decisions stay with the doctor or pharmacist."],
+            [a ? "هل رَفِيق بيدي نصايح علاجية؟" : "Does RAFIQ give medical advice?", a ? "لا. رَفِيق بينظم المواعيد ويعرض معلومات مسودة، والقرار العلاجي دايمًا للطبيب أو الصيدلي." : "No. RAFIQ organizes routines and shows draft information. Treatment decisions stay with the doctor or pharmacist."],
             [a ? "هل التذكير بيوصل لمقدم الرعاية؟" : "Are reminders sent to the caregiver?", a ? "لسه. الإشعارات بتظهر على نفس الجهاز طالما التطبيق مفتوح. الإرسال لهاتف مقدم الرعاية والتنبيه والتطبيق مقفول محتاجين خادم إشعارات لسه مش موجود." : "Not yet. Notifications appear on the same device while the app is open. Sending to a caregiver's phone, or alerting when the app is closed, needs a push server that is not built yet."],
             [a ? "الأدوية دي مصرية؟" : "Are these medicines sold in Egypt?", a ? "المكتبة مبنية على أسماء تجارية متداولة في مصر." : "The library is built on brand names sold in Egypt."],
             [a ? "محتاج حساب؟" : "Do I need an account?", a ? "أيوه. بتسجل ببريدك وبتختار إنك لنفسك أو مقدم رعاية، وبيوصلك كود تفعيل. كل حساب بيحفظ بياناته لوحده." : "Yes. You sign up with your email, choose for yourself or caregiver, and get an activation code. Each account keeps its own data."]

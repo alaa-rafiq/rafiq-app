@@ -316,7 +316,7 @@ function NotifyCard() {
             {phone ? (a ? "شغّال. هيوصلك إشعار على الموبايل ده لما جرعة تعدّي ساعة من غير ما تتسجل، حتى لو التطبيق مقفول." : "On. This phone gets an alert when a dose is an hour late and not logged, even when the app is closed.")
               : (a ? "ابعتلك إشعار على الموبايل لما جرعة تعدّي ساعة من غير ما تتسجل، حتى لو التطبيق مقفول." : "Get an alert on this phone when a dose is an hour late and not logged, even when the app is closed.")}
           </p>
-          {needsHome && !phone && <p className="muted" style={{ marginBottom: 10 }}><Icon name="info" size={16} /> {a ? "على الآيفون: افتح الموقع في Safari، دوس على زر المشاركة، واختار «إضافة إلى الشاشة الرئيسية». بعدها افتح رفيق من الأيقونة وفعّل التنبيه من هنا." : "On iPhone: open the site in Safari, tap Share, choose Add to Home Screen, then open RAFIQ from the icon and turn this on."}</p>}
+          {needsHome && !phone && <p className="muted" style={{ marginBottom: 10 }}><Icon name="info" size={16} /> {a ? "على الآيفون: افتح الموقع في Safari، دوس على زر المشاركة، واختار «إضافة إلى الشاشة الرئيسية». بعدها افتح رَفِيق من الأيقونة وفعّل التنبيه من هنا." : "On iPhone: open the site in Safari, tap Share, choose Add to Home Screen, then open RAFIQ from the icon and turn this on."}</p>}
           <div className="actions">
             {!phone && pushSupported() && !needsHome && (
               <Btn disabled={phoneBusy} onClick={async () => {

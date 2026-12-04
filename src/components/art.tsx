@@ -14,7 +14,8 @@ export function MoonArt() {
     <svg viewBox="0 0 200 200" className="sun-art" aria-hidden="true" focusable="false">
       <circle cx="100" cy="100" r="98" fill="#FFFFFF" opacity=".06" />
       <circle cx="100" cy="100" r="70" fill="#FFFFFF" opacity=".09" />
-      <path d="M 100 58 A 42 42 0 1 0 100 142 A 48 48 0 1 1 100 58 Z" fill="#E8B8A4" />
+      <circle cx="100" cy="100" r="54" fill="#F3E7BF" opacity=".16" />
+      <path d="M 100 58 A 42 42 0 1 0 100 142 A 48 48 0 1 1 100 58 Z" fill="#F3E7BF" />
       <path d="M 140 52 l 3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3 z" fill="#FFFFFF" opacity=".85" />
       <path d="M 152 96 l 2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2 z" fill="#FFFFFF" opacity=".6" />
     </svg>

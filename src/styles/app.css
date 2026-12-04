@@ -2083,6 +2083,8 @@ h1,
   font-family: 'Cairo', sans-serif;
   font-weight: 800;
   letter-spacing: 0;
+  line-height: 1.5;
+  padding-block: 1px;
 }
 
 /* 6) Time-of-day theme as a cross-fade of colors */
