@@ -2389,3 +2389,8 @@ textarea.input { width: 100%; padding: 14px 16px; border-radius: var(--radius-md
 .pack-flag { position: absolute; top: 2px; inset-inline-start: 2px; font-style: normal; font-size: 0.6rem; font-weight: 600; padding: 1px 5px; border-radius: 999px; background: var(--gold-bg); color: var(--warn-fg); border: 1px solid #EBD9B6; }
 .pkg-placeholder { position: relative; }
 .pack-art { object-fit: contain; }
+
+/* A record with no verified photo must not look like a product shot. */
+.pack-wrap.no-photo { background: transparent; border: 1px dashed var(--line-strong); border-radius: var(--radius-md); color: var(--taupe-text); padding: 8px; text-align: center; }
+.no-photo-note { font-size: 0.72rem; line-height: 1.45; }
+.druglink .drug-en { font-size: 0.9rem; color: var(--taupe-text); }

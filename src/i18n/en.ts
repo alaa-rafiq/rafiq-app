@@ -293,6 +293,7 @@ export const en: typeof import("./ar").ar = {
     "image": "Package image (placeholder)",
     "imageNote": "No verified photo for this package yet.",
     "imageDraft": "Draft",
+    "noPhoto": "No verified photo",
     "draft": "For guidance only. Ask a pharmacist or doctor.",
     "disclaimer": "Reference information taken from the official labels and sources listed below. It is in English only and does not replace advice from a doctor or pharmacist.",
     "error": "Could not load the library. Check your connection and try again.",

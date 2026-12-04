@@ -2,6 +2,97 @@ import { db } from "../data/db";
 
 // Data fetchers. These call the supabase-style client interface, so M2 keeps them unchanged.
 
+type BrandRow = { drug_id?: string; brand_name: string; brand_name_ar?: string | null; region?: string | null };
+
+/** The trade name each record leads with. Every entry below is a real brand row already
+ *  stored for that product (Egyptian listing where one exists), never a name we made up. */
+const PRIMARY_BRAND: Record<string, string> = {
+  donepezil: "Aricept",
+  rivastigmine: "Exelon",
+  galantamine: "Reminyl",
+  memantine: "Ebixa",
+  lecanemab: "Leqembi",
+  donanemab: "Kisunla",
+};
+
+const nameTokens = (s: string): string[] => {
+  const inner = (s.match(/\(([^)]*)\)/g) ?? []).map((x) => x.slice(1, -1));
+  return [s.replace(/\(.*?\)/g, " "), ...inner]
+    .map((x) => x.toLowerCase().replace(/[^a-z0-9]+/g, ""))
+    .filter(Boolean);
+};
+
+/** The brand whose pack we show. The heading follows the photographed box, so the name a
+ *  patient reads matches the box in their hand. Both are real Egyptian listings. */
+const PHOTO_BRAND: Record<string, string> = {
+  donepezil: "Donhimer",
+  galantamine: "Famalzyl",
+  rivastigmine: "Rivamash",
+  memantine: "Mantine",
+};
+
+/** The brand row to lead with: the photographed brand when we show its pack, otherwise the
+ *  pinned trade name, otherwise an Egyptian listing, otherwise any verified brand. */
+export function primaryBrandRow(rows: BrandRow[] | undefined, drugId: string): BrandRow | undefined {
+  if (!rows?.length) return undefined;
+  const eg = rows.filter((r) => r.region === "EG");
+  const byName = (name: string) =>
+    [...eg, ...rows].find((r) => nameTokens(r.brand_name).includes(nameTokens(name)[0]));
+  const photo = PHOTO_BRAND[drugId];
+  if (photo) {
+    const hit = byName(photo);
+    if (hit) return hit;
+  }
+  const pinned = PRIMARY_BRAND[drugId];
+  if (pinned) {
+    const hit = byName(pinned);
+    if (hit) return hit;
+  }
+  const intl = new Set(rows.filter((r) => r.region !== "EG").flatMap((r) => nameTokens(r.brand_name)));
+  const anchored = eg.find((r) => nameTokens(r.brand_name).some((t) => intl.has(t)));
+  return anchored ?? eg[0] ?? rows[0];
+}
+
+const paren = (s: string) => (s.match(/\(([^)]*)\)/) ?? [])[1];
+const hasArabic = (s: string) => /[\u0600-\u06FF]/.test(s);
+const stripParen = (s: string) => s.replace(/\s*\([^)]*\)\s*/g, " ").trim();
+
+/** How that brand is written in the current language. Records often store the Egyptian
+ *  brand as "أريسبت (Aricept)"; each language shows its own half, never a mangled mix. */
+export function brandLabel(row: BrandRow | undefined, lang: string): string | undefined {
+  if (!row) return undefined;
+  const name = row.brand_name;
+  if (lang === "ar") {
+    return row.brand_name_ar || (hasArabic(name) ? stripParen(name) : stripParen(name) || name) || name;
+  }
+  return hasArabic(name) ? (paren(name) ?? stripParen(name) ?? name) : name;
+}
+
+const latinTokens = (s: string) => nameTokens(s).filter((t) => /^[a-z0-9]+$/.test(t));
+
+/** Letters and digits only, with the Arabic letters unified, so the same trade name
+ *  written two ways (فامالزيل / Famalzyl / فامالزيل (Famalzyl)) compares equal. */
+const brandKey = (s: string) =>
+  String(s || "")
+    .toLowerCase()
+    .replace(/[\u064B-\u0652\u0640]/g, "")
+    .replace(/[أإآ]/g, "ا")
+    .replace(/ى/g, "ي")
+    .replace(/ة/g, "ه")
+    .replace(/[^a-z0-9\u0600-\u06FF]+/g, "");
+
+const keysOf = (row: BrandRow) =>
+  Array.from(new Set([brandKey(row.brand_name), brandKey(row.brand_name_ar || ""), ...latinTokens(row.brand_name)].filter(Boolean)));
+
+/** True when two rows are the same trade name, or one is a variant of it. */
+function sameBrand(a: BrandRow, b: BrandRow): boolean {
+  const ta = keysOf(a);
+  const tb = keysOf(b);
+  return ta.some((x) => tb.some((y) => x === y || x.startsWith(y) || y.startsWith(x)));
+}
+
+
+
 export async function searchDrugs(q: string) {
   const res = q.trim()
     ? await db.rpc("search_drugs", { q: q.trim() })
@@ -16,11 +107,13 @@ export async function searchDrugs(q: string) {
   const brands: Record<string, string[]> = {};
   const egFirst = (a: any, b: any) => (a.region === "EG" ? -1 : 0) - (b.region === "EG" ? -1 : 0);
   const brandsAr: Record<string, string[]> = {};
+  const brandRows: Record<string, BrandRow[]> = {};
   for (const b of (brandRes.data ?? []).sort(egFirst)) {
     (brands[b.drug_id] ??= []).push(b.brand_name);
+    (brandRows[b.drug_id] ??= []).push(b);
     if (b.brand_name_ar) (brandsAr[b.drug_id] ??= []).push(b.brand_name_ar);
   }
-  return { drugs, brands, brandsAr };
+  return { drugs, brands, brandsAr, brandRows };
 }
 
 export async function getDrug(id: string) {
