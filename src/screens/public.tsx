@@ -113,7 +113,7 @@ export function Landing() {
             {([
               ["bell", a ? "تذكير بالجرعات" : "Dose reminders", a ? "إشعار على الجهاز بموعد الجرعة وتنبيه لو فاتت، طالما التطبيق مفتوح. بتحتاجي تسمحي بالإشعارات." : "Device notifications for a dose and a missed-dose alert while the app is open. You need to allow notifications."],
               ["check", a ? "سجل يومي" : "Daily log", a ? "تأكيد بسيط لكل جرعة، وملخص لليوم." : "A simple confirmation for each dose and a summary of the day."],
-              ["book", a ? "مكتبة أدوية مصرية" : "Egyptian drug library", a ? "أسماء تجارية متداولة في مصر وصور علب من مواقع الشركات. نسخة أولية." : "Brand names sold in Egypt with pack photos from manufacturer pages. Early draft."],
+              ["book", a ? "مكتبة أدوية مصرية" : "Egyptian drug library", a ? "أسماء تجارية متداولة في مصر وصور علب من مواقع الشركات." : "Brand names sold in Egypt with pack photos from manufacturer pages."],
               ["alert", a ? "تنبيهات التداخل" : "Interaction flags", a ? "أزواج غير مغطاة تظهر \"غير مقيّمة\" ولا تظهر كآمنة." : "Pairs we do not cover show as \"unassessed\", never as safe."],
               ["globe", a ? "عربي وإنجليزي" : "Arabic and English", a ? "واجهة عربية أولًا، بخط واضح وأزرار كبيرة، وثيمات مريحة للعين." : "Arabic-first, clear type, large buttons and eye-friendly themes."]
             ] as [string, string, string][]).map(([ic, ti, de]) => (
