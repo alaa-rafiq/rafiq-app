@@ -105,7 +105,6 @@ export function Landing() {
           <p className="muted">{a ? "صور من داخل التطبيق." : "Screens from inside the app."}</p>
           <div className="preview-grid">
             <figure><div className="phone-preview"><img src="/previews/today-v3.webp?v=3" width="390" height="775" loading="lazy" alt={a ? "الشاشة الرئيسية الشخصية في رَفِيق" : "RAFIQ personal home screen"}/></div><figcaption><h3>{a ? "يومك واضح قدامك" : "Your day at a glance"}</h3><p>{a ? "الجرعات والتقدم اليومي في مكان واحد." : "Doses and daily progress in one place."}</p></figcaption></figure>
-            <figure><div className="phone-preview"><img src="/previews/care-v3.webp?v=3" width="390" height="775" loading="lazy" alt={a ? "لوحة متابعة مقدم الرعاية" : "Caregiver overview"}/></div><figcaption><h3>{a ? "متابعة من غير لخبطة" : "A clearer overview"}</h3><p>{a ? "ملخص لكل شخص، وسجل للجرعات اللي اتسجلت." : "A separate overview and dose history for each person."}</p></figcaption></figure>
           </div>
           <p className="preview-note">{a ? "الإشعارات حاليًا على نفس الجهاز طالما التطبيق مفتوح. معلومات الأدوية إرشادية، اسأل الصيدلي أو الطبيب." : "Notifications work on the same device while the app is open. Medicine information is for guidance only. Ask a pharmacist or doctor."}</p>
         </section>
@@ -115,7 +114,6 @@ export function Landing() {
             {([
               ["bell", a ? "تذكير بالجرعات" : "Dose reminders", a ? "إشعار على الجهاز بموعد الجرعة وتنبيه لو فاتت، طالما التطبيق مفتوح. بتحتاجي تسمحي بالإشعارات." : "Device notifications for a dose and a missed-dose alert while the app is open. You need to allow notifications."],
               ["check", a ? "سجل يومي" : "Daily log", a ? "تأكيد بسيط لكل جرعة، وملخص لليوم." : "A simple confirmation for each dose and a summary of the day."],
-              ["users", a ? "متابعة مقدم الرعاية" : "Caregiver overview", a ? "صفحة لكل شخص فيها الجرعات والملاحظات والتنبيهات." : "A page per person with doses, notes and flags."],
               ["book", a ? "مكتبة أدوية مصرية" : "Egyptian drug library", a ? "أسماء تجارية متداولة في مصر وصور علب من مواقع الشركات. نسخة أولية." : "Brand names sold in Egypt with pack photos from manufacturer pages. Early draft."],
               ["alert", a ? "تنبيهات التداخل" : "Interaction flags", a ? "أزواج غير مغطاة تظهر \"غير مقيّمة\" ولا تظهر كآمنة." : "Pairs we do not cover show as \"unassessed\", never as safe."],
               ["globe", a ? "عربي وإنجليزي" : "Arabic and English", a ? "واجهة عربية أولًا، بخط واضح وأزرار كبيرة، وثيمات مريحة للعين." : "Arabic-first, clear type, large buttons and eye-friendly themes."]
@@ -146,7 +144,6 @@ export function Landing() {
           <h2 id="faq-title">{a ? "أسئلة شائعة" : "Common questions"}</h2>
           {[
             [a ? "هل رَفِيق بيدي نصايح علاجية؟" : "Does RAFIQ give medical advice?", a ? "لا. رَفِيق بينظم المواعيد ويعرض معلومات مسودة، والقرار العلاجي دايمًا للطبيب أو الصيدلي." : "No. RAFIQ organizes routines and shows draft information. Treatment decisions stay with the doctor or pharmacist."],
-            [a ? "هل التذكير بيوصل لمقدم الرعاية؟" : "Are reminders sent to the caregiver?", a ? "لسه. الإشعارات بتظهر على نفس الجهاز طالما التطبيق مفتوح. الإرسال لهاتف مقدم الرعاية والتنبيه والتطبيق مقفول محتاجين خادم إشعارات لسه مش موجود." : "Not yet. Notifications appear on the same device while the app is open. Sending to a caregiver's phone, or alerting when the app is closed, needs a push server that is not built yet."],
             [a ? "الأدوية دي مصرية؟" : "Are these medicines sold in Egypt?", a ? "المكتبة مبنية على أسماء تجارية متداولة في مصر." : "The library is built on brand names sold in Egypt."],
             [a ? "محتاج حساب؟" : "Do I need an account?", a ? "أيوه. بتسجل ببريدك وبتختار إنك لنفسك أو مقدم رعاية، وبيوصلك كود تفعيل. كل حساب بيحفظ بياناته لوحده." : "Yes. You sign up with your email, choose for yourself or caregiver, and get an activation code. Each account keeps its own data."]
           ].map(([q, ans]) => (
@@ -168,7 +165,6 @@ export function Role() {
   const { t } = useLang();
   const roles: [string, string, string][] = [
     ["patient", "user", "yellow"],
-    ["caregiver", "users", "teal"],
   ];
   return (
     <>

@@ -35,7 +35,7 @@ export const en: typeof import("./ar").ar = {
   },
   "landing": {
     "hero": "Your Companion in Every Step",
-    "sub": "An app designed to calmly and clearly support people living with dementia and their caregivers.",
+    "sub": "An app that helps you follow your medicines and appointments, calmly and clearly.",
     "start": "Get started",
     "haveAccount": "Already have an account?",
     "login": "Sign in",
@@ -59,7 +59,7 @@ export const en: typeof import("./ar").ar = {
     "f3b1": "Everyone sees only what they are allowed to",
     "f3b2": "Each account is separate and protected by an email code",
     "f3b3": "You can delete your account and data at any time",
-    "footerAbout": "RAFIQ: a daily medication and care companion for people living with dementia and their caregivers.",
+    "footerAbout": "RAFIQ: a daily medication and care companion.",
     "footerNote": "RAFIQ helps organise daily routines and does not replace advice from a doctor or pharmacist.",
     "footerRights": "© 2026 RAFIQ. Early preview."
   },
