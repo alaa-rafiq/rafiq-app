@@ -45,6 +45,7 @@ const PHOTO_BRAND: Record<string, string> = {
   galantamine: "Famalzyl",
   rivastigmine: "Rivamash",
   memantine: "Mantine",
+  diclofenac: "Actifast",
 };
 
 /** The brand row to lead with: the photographed brand when we show its pack, otherwise the

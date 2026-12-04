@@ -36,6 +36,15 @@
       "source_image_url": "https://mashpremiere.net/wp-content/uploads/2021/06/Rivamash-3.png",
       "fetched_on": "2026-11-29",
       "rights": "manufacturer product page render; prototype use only"
+    },
+    {
+      "drug_id": "diclofenac",
+      "brand": "Actifast 50 mg film-coated tablets (October Pharma, Egypt)",
+      "file": "/packs/diclofenac-actifast-50mg-october-v1.webp",
+      "source_url": "https://ocph.egitdns.net/products/index.html",
+      "source_image_url": "https://ocph.egitdns.net/images/p003.jpg",
+      "fetched_on": "2026-12-04",
+      "rights": "manufacturer product page render; prototype use only"
     }
   ],
   "no_official_image_found": [
