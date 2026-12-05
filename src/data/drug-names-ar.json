@@ -1,0 +1,11 @@
+{
+  "_note": "Arabic transliterations of the verified generic names and active ingredients already in the library. Not brand names, not market availability: only the verified generic spelled in Arabic, so Arabic reading and Arabic search work. Keyed by drug id.",
+  "names": {
+    "donepezil": { "generic_ar": "دونيبيزيل", "ingredient_ar": "دونيبيزيل هيدروكلوريد" },
+    "rivastigmine": { "generic_ar": "ريفاستيجمين", "ingredient_ar": "ريفاستيجمين" },
+    "galantamine": { "generic_ar": "جالانتامين", "ingredient_ar": "جالانتامين هيدروبروميد" },
+    "memantine": { "generic_ar": "ميمانتين", "ingredient_ar": "ميمانتين هيدروكلوريد" },
+    "lecanemab": { "generic_ar": "ليكانيماب", "ingredient_ar": "ليكانيماب" },
+    "donanemab": { "generic_ar": "دونانيماب", "ingredient_ar": "دونانيماب" }
+  }
+}
