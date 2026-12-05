@@ -2,6 +2,7 @@
 # Runs on the server, so nothing depends on the visitor's phone, browser or installed voices.
 import asyncio
 import json
+import re
 from http.server import BaseHTTPRequestHandler
 
 import edge_tts
@@ -11,6 +12,8 @@ MAX_CHARS = 400
 
 
 def clean(text: str) -> str:
+    # Diacritics make the engine read in formal Arabic and blur the words; plain text is clearer (tested by round-trip transcription).
+    text = re.sub("[\u064b-\u0652\u0640]", "", text)
     # The voice service drops the connection on a colon or on markup characters; a comma reads the same aloud.
     for ch in ":;\"<>&*_#":
         text = text.replace(ch, "،" if ch in ":;" else " ")
@@ -19,7 +22,7 @@ def clean(text: str) -> str:
 
 async def synth(text: str, lang: str) -> bytes:
     text = clean(text)
-    com = edge_tts.Communicate(text, VOICES.get(lang, VOICES["ar"]), rate="-6%")
+    com = edge_tts.Communicate(text, VOICES.get(lang, VOICES["ar"]), rate="-12%")
     out = bytearray()
     async for chunk in com.stream():
         if chunk["type"] == "audio":
