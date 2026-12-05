@@ -22,6 +22,7 @@ export function Talk() {
   const [phase, setPhase] = useState<Phase>("idle");
   const [heard, setHeard] = useState("");
   const [reply, setReply] = useState("");
+  const [replySpeak, setReplySpeak] = useState("");
   const [typed, setTyped] = useState("");
   const [pending, setPending] = useState<any | null>(null);
   const [emergency, setEmergency] = useState(false);
@@ -43,6 +44,18 @@ export function Talk() {
     if (m === 15) return h12 + " وربع " + part;
     if (m === 45) return (h12 === 12 ? 1 : h12 + 1) + " إلا ربع " + part;
     return h12 + " و" + m + " " + part;
+  };
+
+  const spokenMsa = (d: Date) => {
+    const h = d.getHours();
+    const m = d.getMinutes();
+    const part = h < 12 ? "صباحا" : h < 17 ? "بعد الظهر" : "مساء";
+    const h12 = h % 12 || 12;
+    if (m === 0) return h12 + " " + part;
+    if (m === 30) return h12 + " والنصف " + part;
+    if (m === 15) return h12 + " والربع " + part;
+    if (m === 45) return (h12 === 12 ? 1 : h12 + 1) + " إلا ربعا " + part;
+    return h12 + " و" + m + " دقيقة " + part;
   };
 
   const audioEl = useRef<HTMLAudioElement | null>(null);
@@ -68,8 +81,11 @@ export function Talk() {
     }
   };
 
-  const say = (text: string) => {
+  // What is shown stays as designed; what is spoken is plain modern standard Arabic with no diacritics (see msa below).
+  const say = (text: string, speak?: string) => {
     setReply(text);
+    setReplySpeak(speak ?? text);
+    if (ar && speak) text = speak;
     // The same server voice for every visitor; the phone's own voice is only the fallback if the server is unreachable.
     setPhase("thinking");
     sayCloud(text).then((ok) => { if (!ok) sayLocal(text); });
@@ -118,75 +134,77 @@ export function Talk() {
     if (intent === "emergency") {
       setPending(null);
       setEmergency(true);
-      say(T("لو ده طارئ، اتصل بالإسعاف على 123 دلوقتي، أو روح أقرب طوارئ. وكلّم الدكتور أو الصيدلي. أنا مش هقدر أساعد في الحالة دي.", "If this is an emergency, call the ambulance on 123 now, or go to the nearest emergency room. Then contact your doctor or pharmacist. I cannot help with this."));
+      say(T("لو ده طارئ، اتصل بالإسعاف على 123 دلوقتي، أو روح أقرب طوارئ. وكلّم الدكتور أو الصيدلي. أنا مش هقدر أساعد في الحالة دي.", "If this is an emergency, call the ambulance on 123 now, or go to the nearest emergency room. Then contact your doctor or pharmacist. I cannot help with this."), ar ? "إذا كانت الحالة طارئة، فاتصل بالإسعاف على الرقم 123 الآن، أو توجه إلى أقرب قسم طوارئ. ثم تحدث إلى الطبيب أو الصيدلي. لا أستطيع المساعدة في هذه الحالة." : undefined);
       return;
     }
     if (intent === "yes" || intent === "no") {
       if (!pending) {
-        say(T("مفيش حاجة مستنية منك دلوقتي. تقدر تسألني عن أدويتك.", "Nothing is waiting for you right now. You can ask me about your medicines."));
+        say(T("مفيش حاجة مستنية منك دلوقتي. تقدر تسألني عن أدويتك.", "Nothing is waiting for you right now. You can ask me about your medicines."), "لا يوجد شيء ينتظر منك الآن. يمكنك أن تسألني عن أدويتك.");
         return;
       }
       const p = pending;
       setPending(null);
       if (intent === "no") {
-        say(T("ماشي، مسجلتش حاجة.", "Okay, I did not record anything."));
+        say(T("ماشي، مسجلتش حاجة.", "Okay, I did not record anything."), "حسنا، لم أسجل شيئا.");
         return;
       }
-      logger.record(p, "taken").then(() => say(T("سجلت إنك أخدت " + view.nameOf(p.medId) + ".", "I recorded that you took " + view.nameOf(p.medId) + ".")));
+      logger.record(p, "taken").then(() => say(T("سجلت إنك أخدت " + view.nameOf(p.medId) + ".", "I recorded that you took " + view.nameOf(p.medId) + "."), "سجلت أنك تناولت " + view.nameOf(p.medId) + "."));
       return;
     }
     if (looksLikeInteractionQuestion(text) && (intent === "help" || drugsIn(text).length > 0)) {
       setPending(null);
-      say(answerInteraction(text, drugLabel).text);
+      { const ix = answerInteraction(text, drugLabel); say(ix.text, ix.speak); }
       return;
     }
     if (view.loading || !view.hasMeds) {
-      say(view.hasMeds === false && !view.loading ? T("مفيش أدوية مسجلة عندك. ضيف أدويتك الأول.", "You have no medicines saved. Add your medicines first.") : T("ثانية واحدة، بجيب أدويتك.", "One second, getting your medicines."));
+      say(view.hasMeds === false && !view.loading ? T("مفيش أدوية مسجلة عندك. ضيف أدويتك الأول.", "You have no medicines saved. Add your medicines first.") : T("ثانية واحدة، بجيب أدويتك.", "One second, getting your medicines."), view.hasMeds === false && !view.loading ? "لا توجد أدوية مسجلة لديك. أضف أدويتك أولا." : "لحظة واحدة، أحضر أدويتك.");
       return;
     }
     const focus = view.overdue[0] ?? view.next;
     if (intent === "log") {
       const target = view.overdue[0];
       if (!target) {
-        say(T("مفيش جرعة مستنية تتسجل دلوقتي. لو أخدت دواء مش عندي، اسأل الصيدلي أو الدكتور.", "There is no dose waiting to be recorded now. If you took a medicine I do not have, ask your pharmacist or doctor."));
+        say(T("مفيش جرعة مستنية تتسجل دلوقتي. لو أخدت دواء مش عندي، اسأل الصيدلي أو الدكتور.", "There is no dose waiting to be recorded now. If you took a medicine I do not have, ask your pharmacist or doctor."), "لا توجد جرعة تنتظر التسجيل الآن. إذا تناولت دواء ليس لدي، فاسأل الصيدلي أو الطبيب.");
         return;
       }
       setPending(target);
-      say(T("تسجل إنك أخدت " + view.nameOf(target.medId) + " الساعة " + spoken(target.at) + "؟", "Record that you took " + view.nameOf(target.medId) + " at " + spoken(target.at) + "?"));
+      say(T("تسجل إنك أخدت " + view.nameOf(target.medId) + " الساعة " + spoken(target.at) + "؟", "Record that you took " + view.nameOf(target.medId) + " at " + spoken(target.at) + "?"), "هل تريد تسجيل أنك تناولت " + view.nameOf(target.medId) + " في الساعة " + spokenMsa(target.at) + "؟");
       return;
     }
     if (intent === "now") {
       if (view.overdue[0]) {
         const o = view.overdue[0];
-        say(T(view.nameOf(o.medId) + " كان ميعادها " + spoken(o.at) + "، ولسه مسجلتش. الجرعة المكتوبة عندك: " + (view.doseOf(o.medId) || "مش مسجلة") + ". لو مش متأكد إنك أخدتها، اسأل الصيدلي أو الدكتور.", view.nameOf(o.medId) + " was due at " + spoken(o.at) + " and is not recorded. Your written dose: " + (view.doseOf(o.medId) || "not saved") + ". If you are not sure you took it, ask your pharmacist or doctor."));
+        say(T(view.nameOf(o.medId) + " كان ميعادها " + spoken(o.at) + "، ولسه مسجلتش. الجرعة المكتوبة عندك: " + (view.doseOf(o.medId) || "مش مسجلة") + ". لو مش متأكد إنك أخدتها، اسأل الصيدلي أو الدكتور.", view.nameOf(o.medId) + " was due at " + spoken(o.at) + " and is not recorded. Your written dose: " + (view.doseOf(o.medId) || "not saved") + ". If you are not sure you took it, ask your pharmacist or doctor."), "موعد " + view.nameOf(o.medId) + " كان في الساعة " + spokenMsa(o.at) + " ولم يسجل بعد. الجرعة المكتوبة لديك " + (view.doseOf(o.medId) || "غير مسجلة") + ". إذا لم تكن متأكدا من أنك تناولته، فاسأل الصيدلي أو الطبيب.");
       } else if (view.next) {
         const n = view.next;
-        say(T("مفيش جرعة متأخرة. الجرعة الجاية " + view.nameOf(n.medId) + " الساعة " + spoken(n.at) + ". الجرعة المكتوبة: " + (view.doseOf(n.medId) || "مش مسجلة") + ".", "No dose is late. Your next is " + view.nameOf(n.medId) + " at " + spoken(n.at) + ". Your written dose: " + (view.doseOf(n.medId) || "not saved") + "."));
-      } else say(T("مفيش جرعات كمان النهارده.", "No more doses today."));
+        say(T("مفيش جرعة متأخرة. الجرعة الجاية " + view.nameOf(n.medId) + " الساعة " + spoken(n.at) + ". الجرعة المكتوبة: " + (view.doseOf(n.medId) || "مش مسجلة") + ".", "No dose is late. Your next is " + view.nameOf(n.medId) + " at " + spoken(n.at) + ". Your written dose: " + (view.doseOf(n.medId) || "not saved") + "."), "لا توجد جرعة متأخرة. الجرعة القادمة " + view.nameOf(n.medId) + " في الساعة " + spokenMsa(n.at) + ". الجرعة المكتوبة " + (view.doseOf(n.medId) || "غير مسجلة") + ".");
+      } else say(T("مفيش جرعات كمان النهارده.", "No more doses today."), "لا توجد جرعات أخرى اليوم.");
       return;
     }
     if (intent === "remaining") {
       if (!focus || view.overdue[0]) {
-        say(view.overdue[0] ? T("عندك جرعة متأخرة مش مسجلة. تقدر تسألني: آخد إيه دلوقتي؟", "You have a late dose not recorded. You can ask me: what do I take now?") : T("مفيش جرعات كمان النهارده.", "No more doses today."));
+        say(view.overdue[0] ? T("عندك جرعة متأخرة مش مسجلة. تقدر تسألني: آخد إيه دلوقتي؟", "You have a late dose not recorded. You can ask me: what do I take now?") : T("مفيش جرعات كمان النهارده.", "No more doses today."), view.overdue[0] ? "لديك جرعة متأخرة لم تسجل. يمكنك أن تسألني: ماذا آخذ الآن؟" : "لا توجد جرعات أخرى اليوم.");
         return;
       }
       const mins = Math.max(0, Math.round((focus.at.getTime() - Date.now()) / 60000));
       const h = Math.floor(mins / 60), m = mins % 60;
       const span = ar ? (h ? h + " ساعة و" : "") + m + " دقيقة" : (h ? h + " h " : "") + m + " min";
-      say(T("فاضل " + span + " على " + view.nameOf(focus.medId) + "، الساعة " + spoken(focus.at) + ".", span + " until " + view.nameOf(focus.medId) + ", at " + spoken(focus.at) + "."));
+      const spanMsa = (h ? h + " ساعة و" : "") + m + " دقيقة";
+      say(T("فاضل " + span + " على " + view.nameOf(focus.medId) + "، الساعة " + spoken(focus.at) + ".", span + " until " + view.nameOf(focus.medId) + ", at " + spoken(focus.at) + "."), "بقي " + spanMsa + " على " + view.nameOf(focus.medId) + "، في الساعة " + spokenMsa(focus.at) + ".");
       return;
     }
     if (intent === "today") {
       const rows = dosesNow();
       if (!rows.length) {
-        say(T("مفيش جرعات النهارده.", "No doses today."));
+        say(T("مفيش جرعات النهارده.", "No doses today."), "لا توجد جرعات اليوم.");
         return;
       }
       const lab = (s: string) => (s === "taken" ? T("اتاخدت", "taken") : s === "overdue" ? T("متأخرة ولسه مسجلتش", "late, not recorded") : s === "missed" ? T("مسجلة إنها فاتت", "recorded as missed") : s === "skipped" ? T("مسجلة إنها اتخطت", "recorded as skipped") : T("لسه", "upcoming"));
-      say(rows.map(({ d, s }) => view.nameOf(d.medId) + " " + spoken(d.at) + "، " + lab(s)).join(". ") + ".");
+      const labMsa = (s: string) => (s === "taken" ? "تم تناولها" : s === "overdue" ? "متأخرة ولم تسجل" : s === "missed" ? "سجلت على أنها فائتة" : s === "skipped" ? "سجلت على أنها متروكة" : "لم يحن موعدها");
+      say(rows.map(({ d, s }) => view.nameOf(d.medId) + " " + spoken(d.at) + "، " + lab(s)).join(". ") + ".", rows.map(({ d, s }) => view.nameOf(d.medId) + " " + spokenMsa(d.at) + "، " + labMsa(s)).join(". ") + ".");
       return;
     }
-    say(T("مش فاهم السؤال. تقدر تسألني: آخد إيه دلوقتي؟ أو: إيه أدويتي النهارده؟ أو: فاضل قد إيه على الدوا الجاي؟", "I did not understand the question. You can ask me: what do I take now? Or: what are my medicines today? Or: how long until the next dose?"));
+    say(T("مش فاهم السؤال. تقدر تسألني: آخد إيه دلوقتي؟ أو: إيه أدويتي النهارده؟ أو: فاضل قد إيه على الدوا الجاي؟", "I did not understand the question. You can ask me: what do I take now? Or: what are my medicines today? Or: how long until the next dose?"), "لم أفهم السؤال. يمكنك أن تسأل: ماذا آخذ الآن؟ أو: ما أدويتي اليوم؟ أو: كم بقي على الجرعة القادمة؟");
   };
 
   const cloudStream = useRef<MediaStream | null>(null);
@@ -389,7 +407,7 @@ export function Talk() {
             </div>
           )}
           <div className="memory-actions">
-            <Btn variant="secondary" onClick={() => say(reply)}>
+            <Btn variant="secondary" onClick={() => say(reply, replySpeak)}>
               <Icon name="play" size={20} /> {T("كرر", "Repeat")}
             </Btn>
             <Btn variant="ghost" onClick={stopSpeech}>
