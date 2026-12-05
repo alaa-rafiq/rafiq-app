@@ -319,6 +319,7 @@ export const en: typeof import("./ar").ar = {
     "markPending": "Not yet",
     "listen": "Listen",
     "listenStop": "Stop",
+    "listenLoading": "Getting the voice ready...",
     "photoTake": "Take a photo of the box",
     "photoRetake": "Retake the photo",
     "photoHint": "Photograph the box first, then pick the medicine name from the list.",

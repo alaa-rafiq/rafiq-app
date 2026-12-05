@@ -319,6 +319,7 @@ export const ar = {
     "markPending": "لسه",
     "listen": "اسمع",
     "listenStop": "إيقاف الصوت",
+    "listenLoading": "لحظة، بجهّز الصوت...",
     "photoTake": "صوّر علبة الدوا",
     "photoRetake": "صوّر العلبة من جديد",
     "photoHint": "صوّر العلبة الأول، وبعدها اختار اسم الدوا من القايمة.",

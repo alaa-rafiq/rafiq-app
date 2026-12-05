@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { playSegments, sentences, type Playback } from "../lib/voice";
 import { Link, useNavigate } from "react-router-dom";
 import { useLang } from "../i18n";
 import { useAuth } from "../auth";
@@ -58,27 +59,16 @@ export function Talk() {
     return h12 + " و" + m + " دقيقة " + part;
   };
 
-  const audioEl = useRef<HTMLAudioElement | null>(null);
-  const sayCloud = async (text: string) => {
-    try {
-      const res = await fetch("/api/speak", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ text, lang: ar ? "ar" : "en" }),
-      });
-      if (!res.ok) return false;
-      const url = URL.createObjectURL(await res.blob());
-      audioEl.current?.pause();
-      const a = new Audio(url);
-      audioEl.current = a;
-      a.onended = () => { URL.revokeObjectURL(url); setPhase("idle"); };
-      a.onerror = () => setPhase("idle");
-      setPhase("speaking");
-      await a.play();
-      return true;
-    } catch {
-      return false;
-    }
+  const pb = useRef<Playback | null>(null);
+  const sayCloud = (text: string) => {
+    pb.current?.stop();
+    const p = playSegments(ar ? sentences(text) : [text], ar ? "ar" : "en", () => setPhase("speaking"));
+    pb.current = p;
+    return p.done.then((ok) => {
+      if (pb.current !== p) return true;
+      if (ok || p.played()) setPhase("idle");
+      return ok || p.played();
+    });
   };
 
   // What is shown stays as designed; what is spoken is plain modern standard Arabic with no diacritics (see msa below).
@@ -114,11 +104,12 @@ export function Talk() {
     ss.speak(u);
   };
   const stopSpeech = () => {
-    audioEl.current?.pause();
+    pb.current?.stop();
+    pb.current = null;
     window.speechSynthesis?.cancel();
     setPhase("idle");
   };
-  useEffect(() => () => { window.speechSynthesis?.cancel(); try { rec.current?.abort(); } catch { /* not started */ } }, []);
+  useEffect(() => () => { pb.current?.stop(); window.speechSynthesis?.cancel(); try { rec.current?.abort(); } catch { /* not started */ } }, []);
 
   const T = (a: string, e: string) => (ar ? a : e);
   const dosesNow = () => {
