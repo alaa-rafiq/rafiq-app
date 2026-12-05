@@ -79,7 +79,7 @@ function Chart({ rows, scores, a }: { rows: { checkin_date: string; answers: Rec
   const pad = { l: 40, r: 44, t: 14, b: 30 };
   const iw = W - pad.l - pad.r;
   const ih = H - pad.t - pad.b;
-  const colors = ["#4F6A5B", "#B97F68", "#7A7264"];
+  const colors = ["#17666A", "#D9A400", "#81796B"];
   const tm = (d: string) => new Date(d).getTime();
   const all = [...rows.map((r) => tm(r.checkin_date)), ...scores.map((r) => tm(r.test_date))];
   const lo = Math.min(...all);
@@ -97,7 +97,7 @@ function Chart({ rows, scores, a }: { rows: { checkin_date: string; answers: Rec
             <g key={p}>
               <line x1={pad.l} x2={W - pad.r} y1={y} y2={y} stroke="#D8C9A9" />
               {rows.length > 0 && (
-                <text x={pad.l - 6} y={y + 4} fontSize="11" textAnchor="end" fill="#5A5548">
+                <text x={pad.l - 6} y={y + 4} fontSize="11" textAnchor="end" fill="#645E52">
                   {p}%
                 </text>
               )}
@@ -130,7 +130,7 @@ function Chart({ rows, scores, a }: { rows: { checkin_date: string; answers: Rec
           </g>
         )}
         {ticks.map((d) => (
-          <text key={d} x={Math.min(Math.max(x(new Date(d).toISOString().slice(0, 10)), pad.l), W - pad.r)} y={H - 8} fontSize="11" textAnchor="middle" fill="#5A5548">
+          <text key={d} x={Math.min(Math.max(x(new Date(d).toISOString().slice(0, 10)), pad.l), W - pad.r)} y={H - 8} fontSize="11" textAnchor="middle" fill="#645E52">
             {fmt(d)}
           </text>
         ))}
