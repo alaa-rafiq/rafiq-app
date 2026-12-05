@@ -15,6 +15,9 @@ def clean(text: str) -> str:
     # Diacritics make the engine read in formal Arabic and blur the words; plain text is clearer (tested by round-trip transcription).
     text = re.sub("[\u064b-\u0652\u0640]", "", text)
     # The voice service drops the connection on a colon or on markup characters; a comma reads the same aloud.
+    # Units are written in Latin letters; an Arabic voice would spell them out.
+    for pat, word in ((r"(?i)\bmcg\b", "ميكروجرام"), (r"(?i)\bmg\b", "ملليجرام"), (r"(?i)\bml\b", "ملليلتر")):
+        text = re.sub(pat, word, text)
     for ch in ":;\"<>&*_#":
         text = text.replace(ch, "،" if ch in ":;" else " ")
     return " ".join(text.split())

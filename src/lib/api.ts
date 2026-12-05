@@ -235,9 +235,13 @@ export async function getPatientMeds(patientId: string, includeInactive = false)
   const forms = fIds.length ? (await db.from("drug_formulations").select("id, dosage_form, strength").in("id", fIds)).data ?? [] : [];
   const packRes = rows.length ? await db.from("drugs").select("id, pack").in("id", Array.from(new Set(rows.map((m) => m.drug_id)))) : { data: [] as any[] };
   const packs: Record<string, any> = Object.fromEntries(((packRes as any).data ?? []).map((d: any) => [d.id, d.pack]));
-  const brandRes = rows.length ? await db.from("drug_brand_names").select("drug_id, brand_name, brand_name_ar, region").in("drug_id", Array.from(new Set(rows.map((m) => m.drug_id)))) : { data: [] as any[] };
-  const brandOf: Record<string, string> = {};
-  for (const b of ((brandRes as any).data ?? []).filter((b: any) => b.region === "EG")) brandOf[b.drug_id] ??= b.brand_name_ar || b.brand_name;
+  const brandRes = rows.length ? await db.from("drug_brand_names").select("drug_id, brand_name, brand_name_ar, region, source_id").in("drug_id", Array.from(new Set(rows.map((m) => m.drug_id)))) : { data: [] as any[] };
+  // The brand a card names must be the brand whose pack photo it shows: same pick as the drug library
+  // (primaryBrandRow follows the photographed box), never just the first Egyptian row stored.
+  const brandRows: Record<string, any[]> = {};
+  for (const b of ((brandRes as any).data ?? []).filter((b: any) => b.source_id)) (brandRows[b.drug_id] ??= []).push(b);
+  const brandOf: Record<string, any> = {};
+  for (const id of Object.keys(brandRows)) brandOf[id] = primaryBrandRow(brandRows[id], id);
   const photoUrl: Record<string, string> = {};
   await Promise.all(rows.filter((m) => m.photo_path).map(async (m) => {
     try {
@@ -248,7 +252,7 @@ export async function getPatientMeds(patientId: string, includeInactive = false)
   return rows.map((m) => ({
     ...m,
     photo_url: photoUrl[m.id] ?? null,
-    drugs: { generic_name: names[m.drug_id] ?? plainName(m.drug_id), pack: packs[m.drug_id] ?? null, brand: brandOf[m.drug_id] ?? null },
+    drugs: { generic_name: names[m.drug_id] ?? plainName(m.drug_id), pack: packs[m.drug_id] ?? null, brand: brandLabel(brandOf[m.drug_id], "ar") ?? null, brandRow: brandOf[m.drug_id] ?? null },
     drug_formulations: forms.find((f: any) => f.id === m.formulation_id) ?? null,
     medication_schedules: [...(m.medication_schedules ?? [])].sort((x: any, y: any) => String(x.time_of_day).localeCompare(String(y.time_of_day))),
   }));

@@ -1,11 +1,11 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import { useLang } from "../i18n";
 import { useAuth } from "../auth";
 import { db } from "../data/db";
 import { Notifier } from "../components/Notifier";
 import { currentDaypart, useAsync, useFmt, useLogDose, useToday, Time } from "../lib/hooks";
-import { getDoseHistory, searchDrugs } from "../lib/api";
+import { brandLabel, getDoseHistory, searchDrugs } from "../lib/api";
 import { drugNameCandidates, matchesAllergy } from "../lib/safety";
 import { Avatar, Badge, Btn, BtnLink, Card, Empty, Icon, LangSwitch, EasyToggle, Logo, PageHead, ProgressRing, Skel, StatusBadge } from "../components/ui";
 import { DoneArt, MoonArt, PackArt, SunArt } from "../components/art";
@@ -719,24 +719,30 @@ function SpacingCard({ meds }: { meds: any[] }) {
 }
 
 function speakTimes(times: string[]) {
+  // Spoken in plain modern standard Arabic: the voice engine reads colloquial words with formal rules and garbles them.
   return times
     .map((tm) => {
       const h = Number(tm.slice(0, 2)), m = Number(tm.slice(3, 5));
       const h12 = h % 12 === 0 ? 12 : h % 12;
-      return `الساعة ${h12}${m ? " و" + m + " دقيقة" : ""} ${h < 12 ? "الصبح" : h < 17 ? "الظهر" : "بالليل"}`;
+      return `الساعة ${h12}${m ? " و" + m + " دقيقة" : ""} ${h < 12 ? "صباحا" : h < 17 ? "بعد الظهر" : "مساء"}`;
     })
     .join("، ");
 }
 function SpeakBtn({ med, name }: { med: any; name: string }) {
-  const { t, lang } = useLang();
+  const { t } = useLang();
   const [on, setOn] = useState(false);
-  if (typeof window === "undefined" || !("speechSynthesis" in window)) return null;
-  const go = () => {
+  const audio = useRef<HTMLAudioElement | null>(null);
+  const stop = () => {
+    audio.current?.pause();
+    audio.current = null;
+    window.speechSynthesis?.cancel();
+    setOn(false);
+  };
+  useEffect(() => () => { audio.current?.pause(); window.speechSynthesis?.cancel(); }, []);
+  const local = (text: string) => {
+    if (typeof window === "undefined" || !("speechSynthesis" in window)) { setOn(false); return; }
     const ss = window.speechSynthesis;
-    if (on) { ss.cancel(); setOn(false); return; }
-    const times = (med.medication_schedules ?? []).map((x: any) => String(x.time_of_day).slice(0, 5)).sort();
-    const parts = [name, med.prescribed_dose ? `الجرعة: ${med.prescribed_dose}` : "", times.length ? `المواعيد: ${speakTimes(times)}` : "", med.instructions ?? ""].filter(Boolean);
-    const u = new SpeechSynthesisUtterance(parts.join(". "));
+    const u = new SpeechSynthesisUtterance(text);
     u.lang = "ar-EG";
     const v = ss.getVoices().find((x) => x.lang.toLowerCase().startsWith("ar"));
     if (v) u.voice = v;
@@ -745,9 +751,29 @@ function SpeakBtn({ med, name }: { med: any; name: string }) {
     u.onerror = () => setOn(false);
     ss.cancel();
     ss.speak(u);
-    setOn(true);
   };
-  void lang;
+  const go = async () => {
+    if (on) { stop(); return; }
+    const times = (med.medication_schedules ?? []).map((x: any) => String(x.time_of_day).slice(0, 5)).sort();
+    const arName = String(name).replace(/\s*\([A-Za-z0-9 .\-]+\)/g, "").trim() || name; // "(Aricept)" is read letter by letter by an Arabic voice
+    const parts = [arName, med.prescribed_dose ? `الجرعة المكتوبة: ${med.prescribed_dose}` : "", times.length ? `المواعيد: ${speakTimes(times)}` : "", med.instructions ?? ""].filter(Boolean);
+    const text = parts.join(". ");
+    setOn(true);
+    // Same server voice as the talk screen; the phone's own voice is only the fallback.
+    try {
+      const res = await fetch("/api/speak", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text, lang: "ar" }) });
+      if (!res.ok) throw new Error("speak");
+      const url = URL.createObjectURL(await res.blob());
+      audio.current?.pause();
+      const a = new Audio(url);
+      audio.current = a;
+      a.onended = () => { URL.revokeObjectURL(url); setOn(false); };
+      a.onerror = () => setOn(false);
+      await a.play();
+    } catch {
+      local(text);
+    }
+  };
   return (
     <Btn size="sm" variant="secondary" onClick={go}>
       <Icon name={on ? "check" : "clock"} size={18} />
@@ -757,7 +783,7 @@ function SpeakBtn({ med, name }: { med: any; name: string }) {
 }
 
 export function MedsManager({ patientId, canManage }: { patientId: string; canManage: boolean }) {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const { role } = useAuth();
   const { data: meds, error, loading, reload } = useAsync(async () => {
     const { getPatientMeds } = await import("../lib/api");
@@ -853,11 +879,11 @@ export function MedsManager({ patientId, canManage }: { patientId: string; canMa
                   </span>
                   <div>
                     <h2>
-                      <bdi>{role === "patient" ? med.drugs?.brand || med.drugs?.generic_name : med.drugs?.generic_name}</bdi>
+                      <bdi>{role === "patient" ? brandLabel(med.drugs?.brandRow, lang) || med.drugs?.brand || med.drugs?.generic_name : med.drugs?.generic_name}</bdi>
                     </h2>
                     {role !== "patient" && med.drugs?.brand && (
                       <p className="muted" style={{ margin: 0 }}>
-                        <bdi>{med.drugs.brand}</bdi>
+                        <bdi>{brandLabel(med.drugs.brandRow, lang) || med.drugs.brand}</bdi>
                       </p>
                     )}
                     {(() => {
@@ -910,7 +936,7 @@ export function MedsManager({ patientId, canManage }: { patientId: string; canMa
                   );
                 })()}
                 {med.instructions && <p style={{ margin: 0 }}>{med.instructions}</p>}
-                <div className="actions"><SpeakBtn med={med} name={role === "patient" ? med.drugs?.brand || med.drugs?.generic_name : med.drugs?.generic_name} /></div>
+                <div className="actions"><SpeakBtn med={med} name={role === "patient" ? brandLabel(med.drugs?.brandRow, lang) || med.drugs?.brand || med.drugs?.generic_name : med.drugs?.generic_name} /></div>
                 {!isCustom(med.drug_id) && (<Link className="inline-link" to={`/${role}/library/${med.drug_id}`}>
                   <Icon name="book" size={18} />
                   {t("meds.about")}
