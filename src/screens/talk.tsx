@@ -4,6 +4,7 @@ import { useLang } from "../i18n";
 import { useAuth } from "../auth";
 import { useToday, useLogDose, useFmt } from "../lib/hooks";
 import { detect, type Intent } from "../lib/talk";
+import { answerInteraction, drugLabel, drugsIn, looksLikeInteractionQuestion } from "../lib/ixvoice";
 import { db } from "../data/db";
 import { Btn, Card, Icon, PageHead } from "../components/ui";
 
@@ -26,6 +27,8 @@ export function Talk() {
   const [emergency, setEmergency] = useState(false);
   const [micErr, setMicErr] = useState("");
   const rec = useRef<any>(null);
+  // Server voice (Whisper in, Gemini voice out) is switched on per build once the functions are deployed.
+  const canCloud = import.meta.env.VITE_CLOUD_VOICE === "1";
 
   // Times are spoken, not read as clock glyphs: "8:00 م" comes out as gibberish in most
   // Arabic voices, "8 بالليل" comes out as a sentence.
@@ -42,8 +45,36 @@ export function Talk() {
     return h12 + " و" + m + " " + part;
   };
 
+  const audioEl = useRef<HTMLAudioElement | null>(null);
+  const sayCloud = async (text: string) => {
+    try {
+      const res = await fetch("/api/speak", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text, lang: ar ? "ar" : "en" }),
+      });
+      if (!res.ok) return false;
+      const url = URL.createObjectURL(await res.blob());
+      audioEl.current?.pause();
+      const a = new Audio(url);
+      audioEl.current = a;
+      a.onended = () => { URL.revokeObjectURL(url); setPhase("idle"); };
+      a.onerror = () => setPhase("idle");
+      setPhase("speaking");
+      await a.play();
+      return true;
+    } catch {
+      return false;
+    }
+  };
+
   const say = (text: string) => {
     setReply(text);
+    // The same server voice for every visitor; the phone's own voice is only the fallback if the server is unreachable.
+    setPhase("thinking");
+    sayCloud(text).then((ok) => { if (!ok) sayLocal(text); });
+  };
+  const sayLocal = (text: string) => {
     if (!("speechSynthesis" in window)) {
       setPhase("idle");
       return;
@@ -67,6 +98,7 @@ export function Talk() {
     ss.speak(u);
   };
   const stopSpeech = () => {
+    audioEl.current?.pause();
     window.speechSynthesis?.cancel();
     setPhase("idle");
   };
@@ -101,6 +133,11 @@ export function Talk() {
         return;
       }
       logger.record(p, "taken").then(() => say(T("سجلت إنك أخدت " + view.nameOf(p.medId) + ".", "I recorded that you took " + view.nameOf(p.medId) + ".")));
+      return;
+    }
+    if (looksLikeInteractionQuestion(text) && (intent === "help" || drugsIn(text).length > 0)) {
+      setPending(null);
+      say(answerInteraction(text, drugLabel).text);
       return;
     }
     if (view.loading || !view.hasMeds) {
@@ -154,8 +191,7 @@ export function Talk() {
 
   const cloudStream = useRef<MediaStream | null>(null);
   const cloudRec = useRef<MediaRecorder | null>(null);
-  const canCloud = false; // voice runs on the browser's own speech recognition only; no server key involved
-
+  
   const listenCloud = async () => {
     try {
       stopSpeech();
@@ -186,7 +222,21 @@ export function Talk() {
           });
           const j = await res.json().catch(() => ({}));
           if (!res.ok || !j.text) throw new Error(j.error || "fail");
-          answer(j.text);
+          // The model only reads the sentence (intent + spoken names). The answer itself is built from our own tables.
+          let said: string = j.text;
+          try {
+            const u = await fetch(`${import.meta.env.VITE_SUPABASE_URL}/functions/v1/understand`, {
+              method: "POST",
+              headers: { Authorization: `Bearer ${s.session?.access_token ?? ""}`, apikey: import.meta.env.VITE_SUPABASE_KEY as string, "Content-Type": "application/json" },
+              body: JSON.stringify({ text: j.text }),
+            });
+            if (u.ok) {
+              const o = await u.json();
+              if (o.intent === "interaction" && Array.isArray(o.drugs)) said = j.text + " مع " + o.drugs.join(" ");
+              else if (o.intent === "emergency") said = j.text + " طوارئ";
+            }
+          } catch { /* the plain transcript still works */ }
+          answer(said);
         } catch {
           setPhase("idle");
           setMicErr(T("مقدرتش أفهم الصوت دلوقتي. اكتب سؤالك تحت.", "I could not process the voice right now. Type your question below."));
@@ -228,7 +278,7 @@ export function Talk() {
       return;
     }
     const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-    if ((!SR || ios) && canCloud) {
+    if (canCloud) {
       listenCloud();
       return;
     }
