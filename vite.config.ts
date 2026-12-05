@@ -19,9 +19,9 @@ export default defineConfig({
         background_color: "#F8F7F1",
         theme_color: "#17666A",
         icons: [
-          { src: "/icons/icon-192.png?v=7", sizes: "192x192", type: "image/png" },
-          { src: "/icons/icon-512.png?v=7", sizes: "512x512", type: "image/png" },
-          { src: "/icons/icon-maskable-512.png?v=7", sizes: "512x512", type: "image/png", purpose: "maskable" }
+          { src: "/icons/icon-192.png?v=8", sizes: "192x192", type: "image/png" },
+          { src: "/icons/icon-512.png?v=8", sizes: "512x512", type: "image/png" },
+          { src: "/icons/icon-maskable-512.png?v=8", sizes: "512x512", type: "image/png", purpose: "maskable" }
         ]
       },
       workbox: {

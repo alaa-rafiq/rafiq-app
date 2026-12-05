@@ -96,7 +96,7 @@ export function Logo({ to = "/", light = false, brain = true }: { to?: string; l
   return (
     <Link to={to} className={`logo${light ? " logo-light" : ""}`} aria-label={t("brand.name")}>
       {brain ? (
-        <img className="logo-brain" src={light ? "/logo-brain-light.svg?v=3" : "/logo-brain.svg?v=3"} width="44" height="46" alt="" />
+        <img className="logo-brain" src={light ? "/logo-brain-light.svg?v=4" : "/logo-brain.svg?v=4"} width="44" height="46" alt="" />
       ) : (
         <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true">
           <circle cx="20" cy="20" r="19" fill="var(--mint)" />
