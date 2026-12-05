@@ -47,7 +47,7 @@ export const drugLabel = (id: string) => arNames[id]?.generic_ar ?? drugs.find((
 
 export type IxAnswer = { kind: "need_two" | "recorded" | "not_assessed"; a?: string; b?: string; text: string };
 
-const PHARMA_AR = "ده معلومات إرشادية ومحتاجة مراجعة صيدلي. اسأل الصيدلي أو الدكتور قبل ما تاخدهم مع بعض.";
+const PHARMA_AR = "ده معلومات إرشادية بس. اسأل الصيدلي أو الدكتور قبل ما تاخدهم مع بعض.";
 
 export function answerInteraction(text: string, nameOf: (id: string) => string): IxAnswer {
   const ids = drugsIn(text);
