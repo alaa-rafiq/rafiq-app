@@ -5,6 +5,7 @@ import { useAuth } from "../auth";
 import { db } from "../data/db";
 import { Notifier } from "../components/Notifier";
 import { currentDaypart, useAsync, useFmt, useLogDose, useToday, Time } from "../lib/hooks";
+import { nameSeg, doseSeg, timeSeg, sentences, playSegments, TIMES_WORD, type Playback } from "../lib/voice";
 import { brandLabel, getDoseHistory, searchDrugs } from "../lib/api";
 import { drugNameCandidates, matchesAllergy } from "../lib/safety";
 import { Avatar, Badge, Btn, BtnLink, Card, Empty, Icon, LangSwitch, EasyToggle, Logo, PageHead, ProgressRing, Skel, StatusBadge } from "../components/ui";
@@ -718,66 +719,54 @@ function SpacingCard({ meds }: { meds: any[] }) {
   );
 }
 
-function speakTimes(times: string[]) {
-  // Spoken in plain modern standard Arabic: the voice engine reads colloquial words with formal rules and garbles them.
-  return times
-    .map((tm) => {
-      const h = Number(tm.slice(0, 2)), m = Number(tm.slice(3, 5));
-      const h12 = h % 12 === 0 ? 12 : h % 12;
-      return `الساعة ${h12}${m ? " و" + m + " دقيقة" : ""} ${h < 12 ? "صباحا" : h < 17 ? "بعد الظهر" : "مساء"}`;
-    })
-    .join("، ");
-}
 function SpeakBtn({ med, name }: { med: any; name: string }) {
   const { t } = useLang();
-  const [on, setOn] = useState(false);
-  const audio = useRef<HTMLAudioElement | null>(null);
+  const [phase, setPhase] = useState<"idle" | "loading" | "playing">("idle");
+  const pb = useRef<Playback | null>(null);
   const stop = () => {
-    audio.current?.pause();
-    audio.current = null;
+    pb.current?.stop();
+    pb.current = null;
     window.speechSynthesis?.cancel();
-    setOn(false);
+    setPhase("idle");
   };
-  useEffect(() => () => { audio.current?.pause(); window.speechSynthesis?.cancel(); }, []);
+  useEffect(() => () => { pb.current?.stop(); window.speechSynthesis?.cancel(); }, []);
   const local = (text: string) => {
-    if (typeof window === "undefined" || !("speechSynthesis" in window)) { setOn(false); return; }
+    if (typeof window === "undefined" || !("speechSynthesis" in window)) { setPhase("idle"); return; }
     const ss = window.speechSynthesis;
     const u = new SpeechSynthesisUtterance(text);
     u.lang = "ar-EG";
     const v = ss.getVoices().find((x) => x.lang.toLowerCase().startsWith("ar"));
     if (v) u.voice = v;
     u.rate = 0.85;
-    u.onend = () => setOn(false);
-    u.onerror = () => setOn(false);
+    u.onend = () => setPhase("idle");
+    u.onerror = () => setPhase("idle");
     ss.cancel();
+    setPhase("playing");
     ss.speak(u);
   };
-  const go = async () => {
-    if (on) { stop(); return; }
+  const go = () => {
+    if (phase !== "idle") { stop(); return; }
     const times = (med.medication_schedules ?? []).map((x: any) => String(x.time_of_day).slice(0, 5)).sort();
-    const arName = String(name).replace(/\s*\([A-Za-z0-9 .\-]+\)/g, "").trim() || name; // "(Aricept)" is read letter by letter by an Arabic voice
-    const parts = [arName, med.prescribed_dose ? `الجرعة المكتوبة: ${med.prescribed_dose}` : "", times.length ? `المواعيد: ${speakTimes(times)}` : "", med.instructions ?? ""].filter(Boolean);
-    const text = parts.join(". ");
-    setOn(true);
-    // Same server voice as the talk screen; the phone's own voice is only the fallback.
-    try {
-      const res = await fetch("/api/speak", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text, lang: "ar" }) });
-      if (!res.ok) throw new Error("speak");
-      const url = URL.createObjectURL(await res.blob());
-      audio.current?.pause();
-      const a = new Audio(url);
-      audio.current = a;
-      a.onended = () => { URL.revokeObjectURL(url); setOn(false); };
-      a.onerror = () => setOn(false);
-      await a.play();
-    } catch {
-      local(text);
-    }
+    const segs = [
+      nameSeg(name),
+      med.prescribed_dose ? doseSeg(med.prescribed_dose) : "",
+      ...(times.length ? [TIMES_WORD, ...times.map(timeSeg)] : []),
+      ...sentences(med.instructions ?? ""),
+    ].filter(Boolean);
+    setPhase("loading");
+    const p = playSegments(segs, "ar", () => setPhase("playing"));
+    pb.current = p;
+    p.done.then((ok) => {
+      if (pb.current !== p) return;
+      pb.current = null;
+      if (!ok && !p.played()) local(segs.join(". "));
+      else setPhase("idle");
+    });
   };
   return (
-    <Btn size="sm" variant="secondary" onClick={go}>
-      <Icon name={on ? "check" : "clock"} size={18} />
-      {t(on ? "meds.listenStop" : "meds.listen")}
+    <Btn size="sm" variant="secondary" onClick={go} aria-busy={phase === "loading"}>
+      <Icon name={phase === "playing" ? "check" : "clock"} size={18} />
+      {t(phase === "loading" ? "meds.listenLoading" : phase === "playing" ? "meds.listenStop" : "meds.listen")}
     </Btn>
   );
 }
