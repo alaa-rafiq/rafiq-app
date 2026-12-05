@@ -45,18 +45,20 @@ export const looksLikeInteractionQuestion = (text: string) => /(^| )(مع|تفا
 
 export const drugLabel = (id: string) => arNames[id]?.generic_ar ?? drugs.find((d) => d.id === id)?.generic_name ?? id;
 
-export type IxAnswer = { kind: "need_two" | "recorded" | "not_assessed"; a?: string; b?: string; text: string };
+export type IxAnswer = { kind: "need_two" | "recorded" | "not_assessed"; a?: string; b?: string; text: string; speak: string };
 
+const PHARMA_MSA = "هذه معلومات إرشادية فقط. اسأل الصيدلي أو الطبيب قبل أن تتناولهما معا.";
 const PHARMA_AR = "ده معلومات إرشادية بس. اسأل الصيدلي أو الدكتور قبل ما تاخدهم مع بعض.";
 
 export function answerInteraction(text: string, nameOf: (id: string) => string): IxAnswer {
   const ids = drugsIn(text);
-  if (ids.length < 2) return { kind: "need_two", text: ids.length === 1 ? `سمعت ${nameOf(ids[0])} بس. والتاني مش عندي في القايمة، فالتفاعل لم يُقيَّم. ${PHARMA_AR}` : `الأسماء دي مش عندي في القايمة، فالتفاعل لم يُقيَّم. ${PHARMA_AR}` };
+  if (ids.length < 2) return { kind: "need_two", text: ids.length === 1 ? `سمعت ${nameOf(ids[0])} بس. والتاني مش عندي في القايمة، فالتفاعل لم يُقيَّم. ${PHARMA_AR}` : `الأسماء دي مش عندي في القايمة، فالتفاعل لم يُقيَّم. ${PHARMA_AR}`, speak: ids.length === 1 ? `سمعت ${nameOf(ids[0])} فقط. والدواء الآخر ليس في قائمتي، لذلك لا يوجد تقييم للتفاعل. ${PHARMA_MSA}` : `هذه الأسماء ليست في قائمتي، لذلك لا يوجد تقييم للتفاعل. ${PHARMA_MSA}` };
   const [a, b] = ids;
   const hit = pairs.find((p) => (p.drug_a_id === a && p.drug_b_id === b) || (p.drug_a_id === b && p.drug_b_id === a));
   const na = nameOf(a), nb = nameOf(b);
   if (!hit)
-    return { kind: "not_assessed", a, b, text: `${na} مع ${nb}: التفاعل بينهم لم يُقيَّم عندي. ${PHARMA_AR}` };
+    return { kind: "not_assessed", a, b, text: `${na} مع ${nb}: التفاعل بينهم لم يُقيَّم عندي. ${PHARMA_AR}`, speak: `${na} مع ${nb}: لا يوجد تقييم للتفاعل بينهما لدي. ${PHARMA_MSA}` };
+  const sevMsa = hit.severity === "major" ? "يوجد تفاعل مسجل ومهم بينهما" : "توجد معلومة مسجلة عن التفاعل بينهما";
   const sev = hit.severity === "major" ? "فيه تفاعل مسجل ومهم" : "فيه معلومة مسجلة عن الاتنين";
-  return { kind: "recorded", a, b, text: `${na} مع ${nb}: ${sev}. ${PHARMA_AR}` };
+  return { kind: "recorded", a, b, text: `${na} مع ${nb}: ${sev}. ${PHARMA_AR}`, speak: `${na} مع ${nb}: ${sevMsa}. ${PHARMA_MSA}` };
 }
