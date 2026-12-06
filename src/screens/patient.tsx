@@ -1193,7 +1193,16 @@ export function Interactions({ patientId }: { patientId?: string }) {
                       {t("ix.draftBadge")}
                     </Badge>
                   </p>
-                  <p>
+                  {lang === "ar" &&
+                    (row.description_ar ? (
+                      <p>
+                        <bdi>{row.description_ar}</bdi>
+                      </p>
+                    ) : (
+                      <p className="muted">{t("ix.descArabicMissing")}</p>
+                    ))}
+                  <p className={lang === "ar" ? "muted" : undefined}>
+                    {lang === "ar" && <strong>{t("ix.originalText")}: </strong>}
                     <bdi>{row.description}</bdi>
                   </p>
                   {row.management &&
