@@ -1,0 +1,23 @@
+{
+  "_note": "Speech-recognition aliases only. Trade-name aliases help users ask about medicines; they do not establish Egyptian registration or availability. Confirm each trade name in the EDA database before presenting it as an Egyptian-market brand.",
+  "aliases": [
+    {
+      "alias": "Plavix",
+      "alias_ar": "بلافيكس",
+      "drug_id": "clopidogrel",
+      "market_status": "egypt_registration_not_verified"
+    },
+    {
+      "alias": "Nexium",
+      "alias_ar": "نيكسيوم",
+      "drug_id": "esomeprazole",
+      "market_status": "egypt_registration_not_verified"
+    },
+    {
+      "alias": "Eliquis",
+      "alias_ar": "إيليكويس",
+      "drug_id": "apixaban",
+      "market_status": "egypt_registration_not_verified"
+    }
+  ]
+}
