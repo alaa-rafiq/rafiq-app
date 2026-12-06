@@ -290,6 +290,20 @@ export const en: typeof import("./ar").ar = {
     "boxedPatientNote": "This is a general warning from the medicine label. Ask your doctor or pharmacist if you have any questions about it.",
     "sources": "Sources",
     "accessed": "Accessed",
+    categories: {
+      dementia: "Dementia and Alzheimer’s medicines",
+      heart: "Heart and blood-pressure medicines",
+      blood: "Anticoagulants and antiplatelets",
+      nervous: "Neurology, mood and sleep medicines",
+      urinary: "Bladder and cholinergic medicines",
+      pain: "Painkillers and anti-inflammatory medicines",
+      infection: "Antibiotics and antifungals",
+      digestive: "Digestive-system medicines",
+      metabolic: "Diabetes and metabolic medicines",
+      respiratory: "Respiratory medicines",
+      hormones: "Hormone and thyroid medicines",
+      other: "Other medicines"
+    },
     "image": "Package image (placeholder)",
     "imageNote": "No verified photo for this package yet.",
     "imageDraft": "Draft",
@@ -297,7 +311,9 @@ export const en: typeof import("./ar").ar = {
     "draft": "For guidance only. Ask a pharmacist or doctor.",
     "disclaimer": "Reference information taken from the official labels and sources listed below. It is in English only and does not replace advice from a doctor or pharmacist.",
     "error": "Could not load the library. Check your connection and try again.",
-    "count": "{n} drugs"
+    "count": "{n} medicines in the current library",
+    "coverageNote": "This library is an initial dataset, not a complete catalogue of medicines in Egypt. Some categories are still incomplete, and all clinical content requires pharmacist review.",
+    "intlRef": "International reference",
   },
   "meds": {
     "nameLabel": "Medicine name",
