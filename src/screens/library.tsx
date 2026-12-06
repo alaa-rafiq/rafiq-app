@@ -277,6 +277,9 @@ export function DrugDetail() {
                 {t(`library.${category}`)}
               </h2>
             </summary>
+            {lang === "ar" && rows.some((f: any) => !(contraAr as Record<string, string>)[f.fact_text]) && (
+              <p className="muted">{t("library.translationMissing")}</p>
+            )}
             <ul>
               {rows.map((f: any) => (
                 <li key={f.fact_text}>
@@ -291,7 +294,8 @@ export function DrugDetail() {
                     </>
                   ) : (
                     <>
-                      <bdi>{f.fact_text}</bdi>
+                      {lang === "ar" && <span className="muted">{t("library.originalText")}: </span>}
+                      <bdi dir={lang === "ar" ? "ltr" : undefined}>{f.fact_text}</bdi>
                       {sup(f.source_id)}
                     </>
                   )}

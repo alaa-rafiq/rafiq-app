@@ -313,6 +313,8 @@ export const en: typeof import("./ar").ar = {
     "error": "Could not load the library. Check your connection and try again.",
     "count": "{n} medicines in the current library",
     "coverageNote": "This library is an initial dataset, not a complete catalogue of medicines in Egypt. Some categories are still incomplete, and all clinical content requires pharmacist review.",
+    "translationMissing": "Some scientific statements in this section are available in English only. The original text is shown under each statement.",
+    "originalText": "Original text",
     "intlRef": "International reference",
   },
   "meds": {
@@ -420,6 +422,8 @@ export const en: typeof import("./ar").ar = {
     "unassessedNote": "This combination has not been assessed in our dataset yet. Missing information does NOT mean the combination is safe, ask a pharmacist or doctor.",
     "draftBanner": "For guidance only. Ask a pharmacist or doctor.",
     "draftBadge": "For guidance only. Ask a pharmacist or doctor.",
+    "descArabicMissing": "The scientific explanation for this interaction is in the source in English. The original text is below.",
+    "originalText": "Original text",
     "managementHidden": "Treatment recommendations will appear here only after pharmacist sign-off. Ask a pharmacist or doctor.",
     "noDb": "No approved interaction database is connected yet, so no pair has verified results.",
     "severity": "Severity",
