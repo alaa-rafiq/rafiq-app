@@ -646,6 +646,366 @@
         "photo_url": null
       },
       "library_group": "related_safety_medicines"
+    },
+    {
+      "id": "clopidogrel",
+      "generic_name": "Clopidogrel",
+      "active_ingredient": "Clopidogrel bisulfate",
+      "drug_class": "P2Y12 antiplatelet agent",
+      "review_status": "draft_unreviewed",
+      "group": "blood",
+      "pack": {
+        "color": "#55708a",
+        "form": "",
+        "photo_url": null
+      },
+      "library_group": "related_safety_medicines",
+      "market_status": "not_verified_egypt"
+    },
+    {
+      "id": "esomeprazole",
+      "generic_name": "Esomeprazole",
+      "active_ingredient": "Esomeprazole magnesium",
+      "drug_class": "Proton pump inhibitor",
+      "review_status": "draft_unreviewed",
+      "group": "digestive",
+      "pack": {
+        "color": "#668a8a",
+        "form": "",
+        "photo_url": null
+      },
+      "library_group": "related_safety_medicines",
+      "market_status": "not_verified_egypt"
+    },
+    {
+      "id": "omeprazole",
+      "generic_name": "Omeprazole",
+      "active_ingredient": "Omeprazole",
+      "drug_class": "Proton pump inhibitor",
+      "review_status": "draft_unreviewed",
+      "group": "digestive",
+      "pack": {
+        "color": "#7c6d91",
+        "form": "",
+        "photo_url": null
+      },
+      "library_group": "related_safety_medicines",
+      "market_status": "not_verified_egypt"
+    },
+    {
+      "id": "pantoprazole",
+      "generic_name": "Pantoprazole",
+      "active_ingredient": "Pantoprazole sodium",
+      "drug_class": "Proton pump inhibitor",
+      "review_status": "draft_unreviewed",
+      "group": "digestive",
+      "pack": {
+        "color": "#8a755d",
+        "form": "",
+        "photo_url": null
+      },
+      "library_group": "related_safety_medicines",
+      "market_status": "not_verified_egypt"
+    },
+    {
+      "id": "aspirin",
+      "generic_name": "Aspirin",
+      "active_ingredient": "Acetylsalicylic acid",
+      "drug_class": "Antiplatelet; salicylate NSAID",
+      "review_status": "draft_unreviewed",
+      "group": "blood",
+      "pack": {
+        "color": "#557c6b",
+        "form": "",
+        "photo_url": null
+      },
+      "library_group": "related_safety_medicines",
+      "market_status": "not_verified_egypt"
+    },
+    {
+      "id": "warfarin",
+      "generic_name": "Warfarin",
+      "active_ingredient": "Warfarin sodium",
+      "drug_class": "Vitamin K antagonist anticoagulant",
+      "review_status": "draft_unreviewed",
+      "group": "blood",
+      "pack": {
+        "color": "#7d6572",
+        "form": "",
+        "photo_url": null
+      },
+      "library_group": "related_safety_medicines",
+      "market_status": "not_verified_egypt"
+    },
+    {
+      "id": "apixaban",
+      "generic_name": "Apixaban",
+      "active_ingredient": "Apixaban",
+      "drug_class": "Direct factor Xa inhibitor anticoagulant",
+      "review_status": "draft_unreviewed",
+      "group": "blood",
+      "pack": {
+        "color": "#55708a",
+        "form": "",
+        "photo_url": null
+      },
+      "library_group": "related_safety_medicines",
+      "market_status": "not_verified_egypt"
+    },
+    {
+      "id": "rivaroxaban",
+      "generic_name": "Rivaroxaban",
+      "active_ingredient": "Rivaroxaban",
+      "drug_class": "Direct factor Xa inhibitor anticoagulant",
+      "review_status": "draft_unreviewed",
+      "group": "blood",
+      "pack": {
+        "color": "#668a8a",
+        "form": "",
+        "photo_url": null
+      },
+      "library_group": "related_safety_medicines",
+      "market_status": "not_verified_egypt"
+    },
+    {
+      "id": "amlodipine",
+      "generic_name": "Amlodipine",
+      "active_ingredient": "Amlodipine besylate",
+      "drug_class": "Dihydropyridine calcium channel blocker",
+      "review_status": "draft_unreviewed",
+      "group": "cardiovascular",
+      "pack": {
+        "color": "#7c6d91",
+        "form": "",
+        "photo_url": null
+      },
+      "library_group": "related_safety_medicines",
+      "market_status": "not_verified_egypt"
+    },
+    {
+      "id": "ramipril",
+      "generic_name": "Ramipril",
+      "active_ingredient": "Ramipril",
+      "drug_class": "ACE inhibitor",
+      "review_status": "draft_unreviewed",
+      "group": "cardiovascular",
+      "pack": {
+        "color": "#8a755d",
+        "form": "",
+        "photo_url": null
+      },
+      "library_group": "related_safety_medicines",
+      "market_status": "not_verified_egypt"
+    },
+    {
+      "id": "losartan",
+      "generic_name": "Losartan",
+      "active_ingredient": "Losartan potassium",
+      "drug_class": "Angiotensin II receptor blocker (ARB)",
+      "review_status": "draft_unreviewed",
+      "group": "cardiovascular",
+      "pack": {
+        "color": "#557c6b",
+        "form": "",
+        "photo_url": null
+      },
+      "library_group": "related_safety_medicines",
+      "market_status": "not_verified_egypt"
+    },
+    {
+      "id": "furosemide",
+      "generic_name": "Furosemide",
+      "active_ingredient": "Furosemide",
+      "drug_class": "Loop diuretic",
+      "review_status": "draft_unreviewed",
+      "group": "cardiovascular",
+      "pack": {
+        "color": "#7d6572",
+        "form": "",
+        "photo_url": null
+      },
+      "library_group": "related_safety_medicines",
+      "market_status": "not_verified_egypt"
+    },
+    {
+      "id": "hydrochlorothiazide",
+      "generic_name": "Hydrochlorothiazide",
+      "active_ingredient": "Hydrochlorothiazide",
+      "drug_class": "Thiazide diuretic",
+      "review_status": "draft_unreviewed",
+      "group": "cardiovascular",
+      "pack": {
+        "color": "#55708a",
+        "form": "",
+        "photo_url": null
+      },
+      "library_group": "related_safety_medicines",
+      "market_status": "not_verified_egypt"
+    },
+    {
+      "id": "atorvastatin",
+      "generic_name": "Atorvastatin",
+      "active_ingredient": "Atorvastatin calcium",
+      "drug_class": "HMG-CoA reductase inhibitor (statin)",
+      "review_status": "draft_unreviewed",
+      "group": "cardiovascular",
+      "pack": {
+        "color": "#668a8a",
+        "form": "",
+        "photo_url": null
+      },
+      "library_group": "related_safety_medicines",
+      "market_status": "not_verified_egypt"
+    },
+    {
+      "id": "rosuvastatin",
+      "generic_name": "Rosuvastatin",
+      "active_ingredient": "Rosuvastatin calcium",
+      "drug_class": "HMG-CoA reductase inhibitor (statin)",
+      "review_status": "draft_unreviewed",
+      "group": "cardiovascular",
+      "pack": {
+        "color": "#7c6d91",
+        "form": "",
+        "photo_url": null
+      },
+      "library_group": "related_safety_medicines",
+      "market_status": "not_verified_egypt"
+    },
+    {
+      "id": "metformin",
+      "generic_name": "Metformin",
+      "active_ingredient": "Metformin hydrochloride",
+      "drug_class": "Biguanide antidiabetic",
+      "review_status": "draft_unreviewed",
+      "group": "metabolic",
+      "pack": {
+        "color": "#8a755d",
+        "form": "",
+        "photo_url": null
+      },
+      "library_group": "related_safety_medicines",
+      "market_status": "not_verified_egypt"
+    },
+    {
+      "id": "gliclazide",
+      "generic_name": "Gliclazide",
+      "active_ingredient": "Gliclazide",
+      "drug_class": "Sulfonylurea antidiabetic",
+      "review_status": "draft_unreviewed",
+      "group": "metabolic",
+      "pack": {
+        "color": "#557c6b",
+        "form": "",
+        "photo_url": null
+      },
+      "library_group": "related_safety_medicines",
+      "market_status": "not_verified_egypt"
+    },
+    {
+      "id": "insulin_glargine",
+      "generic_name": "Insulin glargine",
+      "active_ingredient": "Insulin glargine",
+      "drug_class": "Long-acting insulin",
+      "review_status": "draft_unreviewed",
+      "group": "metabolic",
+      "pack": {
+        "color": "#7d6572",
+        "form": "",
+        "photo_url": null
+      },
+      "library_group": "related_safety_medicines",
+      "market_status": "not_verified_egypt"
+    },
+    {
+      "id": "paracetamol",
+      "generic_name": "Paracetamol",
+      "active_ingredient": "Paracetamol (acetaminophen)",
+      "drug_class": "Analgesic and antipyretic",
+      "review_status": "draft_unreviewed",
+      "group": "pain",
+      "pack": {
+        "color": "#55708a",
+        "form": "",
+        "photo_url": null
+      },
+      "library_group": "related_safety_medicines",
+      "market_status": "not_verified_egypt"
+    },
+    {
+      "id": "levothyroxine",
+      "generic_name": "Levothyroxine",
+      "active_ingredient": "Levothyroxine sodium",
+      "drug_class": "Thyroid hormone replacement",
+      "review_status": "draft_unreviewed",
+      "group": "hormones",
+      "pack": {
+        "color": "#668a8a",
+        "form": "",
+        "photo_url": null
+      },
+      "library_group": "related_safety_medicines",
+      "market_status": "not_verified_egypt"
+    },
+    {
+      "id": "tamsulosin",
+      "generic_name": "Tamsulosin",
+      "active_ingredient": "Tamsulosin hydrochloride",
+      "drug_class": "Alpha-1 adrenergic antagonist",
+      "review_status": "draft_unreviewed",
+      "group": "urinary",
+      "pack": {
+        "color": "#7c6d91",
+        "form": "",
+        "photo_url": null
+      },
+      "library_group": "related_safety_medicines",
+      "market_status": "not_verified_egypt"
+    },
+    {
+      "id": "gabapentin",
+      "generic_name": "Gabapentin",
+      "active_ingredient": "Gabapentin",
+      "drug_class": "Antiepileptic; neuropathic pain agent",
+      "review_status": "draft_unreviewed",
+      "group": "nervous",
+      "pack": {
+        "color": "#8a755d",
+        "form": "",
+        "photo_url": null
+      },
+      "library_group": "related_safety_medicines",
+      "market_status": "not_verified_egypt"
+    },
+    {
+      "id": "salbutamol",
+      "generic_name": "Salbutamol",
+      "active_ingredient": "Salbutamol (albuterol)",
+      "drug_class": "Short-acting beta-2 agonist bronchodilator",
+      "review_status": "draft_unreviewed",
+      "group": "respiratory",
+      "pack": {
+        "color": "#557c6b",
+        "form": "",
+        "photo_url": null
+      },
+      "library_group": "related_safety_medicines",
+      "market_status": "not_verified_egypt"
+    },
+    {
+      "id": "tiotropium",
+      "generic_name": "Tiotropium",
+      "active_ingredient": "Tiotropium bromide",
+      "drug_class": "Long-acting muscarinic antagonist bronchodilator",
+      "review_status": "draft_unreviewed",
+      "group": "respiratory",
+      "pack": {
+        "color": "#7d6572",
+        "form": "",
+        "photo_url": null
+      },
+      "library_group": "related_safety_medicines",
+      "market_status": "not_verified_egypt"
     }
   ],
   "drug_sources": [
@@ -1260,6 +1620,42 @@
       "doc_type": "regulator_label",
       "label_version": "Label published Nov 23, 2026 on DailyMed",
       "accessed_on": "2026-11-30"
+    },
+    {
+      "id": "dailymed-clopidogrel-2026",
+      "title": "Clopidogrel tablets — prescribing information, drug interactions sections 7.2–7.7",
+      "publisher": "DailyMed, U.S. National Library of Medicine",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=602d4863-a62e-24d8-e063-6394a90a359e",
+      "doc_type": "regulator_label",
+      "label_version": "Revised 11/2026",
+      "accessed_on": "2026-12-06"
+    },
+    {
+      "id": "dailymed-plavix-2025",
+      "title": "PLAVIX (clopidogrel) — DailyMed product information",
+      "publisher": "DailyMed, U.S. National Library of Medicine",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=de8b0b67-eb25-4684-83b5-7ad785314227",
+      "doc_type": "regulator_label",
+      "label_version": "DailyMed record published 2025-05-30; international reference only",
+      "accessed_on": "2026-12-06"
+    },
+    {
+      "id": "fda-nexium-clopidogrel-2018",
+      "title": "NEXIUM (esomeprazole) prescribing information — clopidogrel interaction",
+      "publisher": "U.S. FDA",
+      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2018/021153s053,022101s017,021957s020lbl.pdf",
+      "doc_type": "regulator_label",
+      "label_version": "2018 label; historical label, verify latest local product information",
+      "accessed_on": "2026-12-06"
+    },
+    {
+      "id": "dailymed-eliquis-2026",
+      "title": "ELIQUIS (apixaban) — DailyMed product information",
+      "publisher": "DailyMed, U.S. National Library of Medicine",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9481622-7cc6-418a-acb6-c5450daae9b0",
+      "doc_type": "regulator_label",
+      "label_version": "DailyMed label revised 2026-06-24; international reference only",
+      "accessed_on": "2026-12-06"
     }
   ],
   "drug_brand_names": [
@@ -2371,6 +2767,30 @@
       "brand_name_ar": "فالبام",
       "region": "EG",
       "source_id": "egy-registry"
+    },
+    {
+      "id": "b-plavix-intl",
+      "drug_id": "clopidogrel",
+      "brand_name": "Plavix",
+      "brand_name_ar": "بلافيكس",
+      "region": "International reference — EDA registration unverified",
+      "source_id": "dailymed-plavix-2025"
+    },
+    {
+      "id": "b-nexium-intl",
+      "drug_id": "esomeprazole",
+      "brand_name": "Nexium",
+      "brand_name_ar": "نيكسيوم",
+      "region": "International reference — EDA registration unverified",
+      "source_id": "fda-nexium-clopidogrel-2018"
+    },
+    {
+      "id": "b-eliquis-intl",
+      "drug_id": "apixaban",
+      "brand_name": "Eliquis",
+      "brand_name_ar": "إيليكويس",
+      "region": "International reference — EDA registration unverified",
+      "source_id": "dailymed-eliquis-2026"
     }
   ],
   "drug_formulations": [
@@ -3459,7 +3879,7 @@
       "source_id": "dm-90fedc32"
     },
     {
-      "id": "g4-1",
+      "id": "risperidone-g4-1",
       "drug_id": "risperidone",
       "category": "indication",
       "fact_text": "Risperidone tablets are an atypical antipsychotic indicated for: Treatment of schizophrenia As monotherapy or adjunctive therapy with lithium or valproate, for the treatment of acute manic or mixed episodes associated with Bipolar I Disorder Treatment of irritability associated with autistic disorder Schizophrenia Risperidone tablets are indicated for the treatment of schizophrenia.",
@@ -3467,7 +3887,7 @@
       "source_id": "dm-be388943"
     },
     {
-      "id": "g4-2",
+      "id": "risperidone-g4-2",
       "drug_id": "risperidone",
       "category": "contraindication",
       "fact_text": "Risperidone tablets are contraindicated in patients with a known hypersensitivity to either risperidone or paliperidone, or to any of the excipients in the risperidone tablets formulation. Hypersensitivity reactions, including anaphylactic reactions and angioedema, have been reported in patients treated with risperidone and in patients treated with paliperidone.",
@@ -3475,7 +3895,7 @@
       "source_id": "dm-be388943"
     },
     {
-      "id": "g4-3",
+      "id": "risperidone-g4-3",
       "drug_id": "risperidone",
       "category": "boxed_warning",
       "fact_text": "INCREASED MORTALITY IN ELDERLY PATIENTS WITH DEMENTIA-RELATED PSYCHOSIS Elderly patients with dementia-related psychosis treated with antipsychotic drugs are at an increased risk of death. Risperidone tablets are not approved for the treatment of patients with dementia-related psychosis. WARNING: INCREASED MORTALITY IN ELDERLY PATIENTS WITH DEMENTIA-RELATED PSYCHOSIS See full prescribing information for complete boxed warning Elderly patients with dementia-related psychosis treated with antipsychotic drugs are at an increased risk of death.",
@@ -3483,7 +3903,7 @@
       "source_id": "dm-be388943"
     },
     {
-      "id": "g4-4",
+      "id": "quetiapine-g4-4",
       "drug_id": "quetiapine",
       "category": "indication",
       "fact_text": "Quetiapine tablet USP is an atypical antipsychotic indicated for the treatment of: Schizophrenia Bipolar I disorder manic episodes Bipolar disorder, depressive episodes Schizophrenia Quetiapine tablets USP are indicated for the treatment of schizophrenia.",
@@ -3491,7 +3911,7 @@
       "source_id": "dm-2466a05c"
     },
     {
-      "id": "g4-5",
+      "id": "quetiapine-g4-5",
       "drug_id": "quetiapine",
       "category": "contraindication",
       "fact_text": "Known hypersensitivity to quetiapine or any components in the formulation. Hypersensitivity to quetiapine or to any excipients in the quetiapine tablets formulation. Anaphylactic reactions have been reported in patients treated with quetiapine tablets.",
@@ -3499,7 +3919,7 @@
       "source_id": "dm-2466a05c"
     },
     {
-      "id": "g4-6",
+      "id": "quetiapine-g4-6",
       "drug_id": "quetiapine",
       "category": "boxed_warning",
       "fact_text": "INCREASED MORTALITY IN ELDERLY PATIENTS WITH DEMENTIA-RELATED PSYCHOSIS; and SUICIDAL THOUGHTS AND BEHAVIORS See full prescribing information for complete boxed warning. Increased Mortality in Elderly Patients with Dementia-Related Psychosis Elderly patients with dementia-related psychosis treated with antipsychotic drugs are at an increased risk of death.",
@@ -3507,7 +3927,7 @@
       "source_id": "dm-2466a05c"
     },
     {
-      "id": "g4-7",
+      "id": "haloperidol-g4-7",
       "drug_id": "haloperidol",
       "category": "indication",
       "fact_text": "Haloperidol tablets are indicated for use in the management of manifestations of psychotic disorders. Haloperidol tablets are indicated for the control of tics and vocal utterances of Tourette's Disorder in children and adults.",
@@ -3515,7 +3935,7 @@
       "source_id": "dm-addb5b30"
     },
     {
-      "id": "g4-8",
+      "id": "haloperidol-g4-8",
       "drug_id": "haloperidol",
       "category": "contraindication",
       "fact_text": "Haloperidol tablets are contraindicated in severe toxic central nervous system depression or comatose states from any cause and in individuals who are hypersensitive to this drug or have Parkinson's disease.",
@@ -3523,7 +3943,7 @@
       "source_id": "dm-addb5b30"
     },
     {
-      "id": "g4-9",
+      "id": "haloperidol-g4-9",
       "drug_id": "haloperidol",
       "category": "boxed_warning",
       "fact_text": "WARNING Increased Mortality in Elderly Patients with Dementia-Related Psychosis Elderly patients with dementia-related psychosis treated with antipsychotic drugs are at an increased risk of death. Analyses of seventeen placebo-controlled trials (modal duration of 10 weeks), largely in patients taking atypical antipsychotic drugs, revealed a risk of death in drug-treated patients of between 1.6 to 1.7 times the risk of death in placebo-treated patients.",
@@ -3531,7 +3951,7 @@
       "source_id": "dm-addb5b30"
     },
     {
-      "id": "g4-10",
+      "id": "aripiprazole-g4-10",
       "drug_id": "aripiprazole",
       "category": "indication",
       "fact_text": "Aripiprazole tablets are indicated for the treatment of: Schizophrenia Acute Treatment of Manic and Mixed Episodes associated with Bipolar I Disorder Irritability Associated with Autistic Disorder Treatment of Tourette’s Disorder Aripiprazole is an atypical antipsychotic.",
@@ -3539,7 +3959,7 @@
       "source_id": "dm-a280fe6a"
     },
     {
-      "id": "g4-11",
+      "id": "aripiprazole-g4-11",
       "drug_id": "aripiprazole",
       "category": "contraindication",
       "fact_text": "Aripiprazole tablets are contraindicated in patients with a history of a hypersensitivity reaction to aripiprazole. Reactions have ranged from pruritus/urticaria to anaphylaxis. Known hypersensitivity to aripiprazole tablets",
@@ -3547,7 +3967,7 @@
       "source_id": "dm-a280fe6a"
     },
     {
-      "id": "g4-12",
+      "id": "aripiprazole-g4-12",
       "drug_id": "aripiprazole",
       "category": "boxed_warning",
       "fact_text": "INCREASED MORTALITY IN ELDERLY PATIENTS WITH DEMENTIA-RELATED PSYCHOSIS AND SUICIDAL THOUGHTS AND BEHAVIORS WITH ANTIDEPRESSANT DRUGS Elderly patients with dementia-related psychosis treated with antipsychotic drugs are at an increased risk of death. Aripiprazole is not approved for the treatment of patients with dementia-related psychosis.",
@@ -3555,7 +3975,7 @@
       "source_id": "dm-a280fe6a"
     },
     {
-      "id": "g4-13",
+      "id": "brexpiprazole-g4-13",
       "drug_id": "brexpiprazole",
       "category": "indication",
       "fact_text": "Brexpiprazole tablets are indicated for: Adjunctive treatment of major depressive disorder (MDD) in adults.",
@@ -3563,7 +3983,7 @@
       "source_id": "dm-993b584c"
     },
     {
-      "id": "g4-14",
+      "id": "brexpiprazole-g4-14",
       "drug_id": "brexpiprazole",
       "category": "contraindication",
       "fact_text": "Brexpiprazole tablets are contraindicated in patients with a known hypersensitivity to brexpiprazole or any of its components. Reactions have included rash, facial swelling, urticaria, and anaphylaxis. Known hypersensitivity to brexpiprazole tablets or any of its components",
@@ -3571,7 +3991,7 @@
       "source_id": "dm-993b584c"
     },
     {
-      "id": "g4-15",
+      "id": "brexpiprazole-g4-15",
       "drug_id": "brexpiprazole",
       "category": "boxed_warning",
       "fact_text": "INCREASED MORTALITY IN ELDERLY PATIENTS WITH DEMENTIA-RELATED PSYCHOSIS and SUICIDAL THOUGHTS AND BEHAVIORS Increased Mortality in Elderly Patients with Dementia-Related Psychosis Elderly patients with dementia-related psychosis treated with antipsychotic drugs are at an increased risk of death. Brexpiprazole tablets are not approved for the treatment of patients with dementia-related psychosis.",
@@ -3579,7 +3999,7 @@
       "source_id": "dm-993b584c"
     },
     {
-      "id": "g4-16",
+      "id": "sertraline-g4-16",
       "drug_id": "sertraline",
       "category": "indication",
       "fact_text": "Sertraline hydrochloride tablets are indicated for the treatment of the following: Major depressive disorder (MDD) Obsessive-compulsive disorder (OCD) Panic disorder (PD) Posttraumatic stress disorder (PTSD) Social anxiety disorder (SAD) Premenstrual dysphoric disorder (PMDD) Sertraline hydrochloride tablet is a selective serotonin reuptake inhibitor (SSRI) indicated for the treatment of: Major depressive disorder (MDD) Obsessive-compulsive disorder (OCD) Panic disorder (PD) Post-traumatic stress disorder (PTSD) Social anxiety disorder (SAD) Premenstrual dysphoric disorder (PMDD)",
@@ -3587,7 +4007,7 @@
       "source_id": "dm-cac718b8"
     },
     {
-      "id": "g4-17",
+      "id": "sertraline-g4-17",
       "drug_id": "sertraline",
       "category": "contraindication",
       "fact_text": "Sertraline hydrochloride tablets are contraindicated in patients: Taking, or within 14 days of stopping, MAOIs, (including the MAOIs linezolid and intravenous methylene blue) because of an increased risk of serotonin syndrome. Taking pimozide. With known hypersensitivity to sertraline (e.g., anaphylaxis, angioedema).",
@@ -3595,7 +4015,7 @@
       "source_id": "dm-cac718b8"
     },
     {
-      "id": "g4-18",
+      "id": "sertraline-g4-18",
       "drug_id": "sertraline",
       "category": "boxed_warning",
       "fact_text": "SUICIDAL THOUGHTS AND BEHAVIORS Antidepressants increased the risk of suicidal thoughts and behavior in pediatric and young adult patients in short-term studies. Closely monitor all antidepressant-treated patients for clinical worsening, and for emergence of suicidal thoughts and behaviors. WARNING: SUICIDAL THOUGHTS AND BEHAVIORS See full prescribing information for complete boxed warning.",
@@ -3603,7 +4023,7 @@
       "source_id": "dm-cac718b8"
     },
     {
-      "id": "g4-19",
+      "id": "citalopram-g4-19",
       "drug_id": "citalopram",
       "category": "indication",
       "fact_text": "Citalopram tablets are indicated for the treatment of major depressive disorder (MDD) in adults.",
@@ -3611,7 +4031,7 @@
       "source_id": "dm-0a967468"
     },
     {
-      "id": "g4-20",
+      "id": "citalopram-g4-20",
       "drug_id": "citalopram",
       "category": "contraindication",
       "fact_text": "Citalopram tablets are contraindicated in patients: taking, or within 14 days of stopping, MAOIs (including MAOIs such as linezolid or intravenous methylene blue) because of an increased risk of serotonin syndrome. taking pimozide because of risk of QT prolongation. with known hypersensitivity to citalopram or any of the inactive ingredients in citalopram tablets.",
@@ -3619,7 +4039,7 @@
       "source_id": "dm-0a967468"
     },
     {
-      "id": "g4-21",
+      "id": "citalopram-g4-21",
       "drug_id": "citalopram",
       "category": "boxed_warning",
       "fact_text": "SUICIDAL THOUGHTS AND BEHAVIORS Antidepressants increased the risk of suicidal thoughts and behaviors in pediatric and young adult patients in short-term studies. Closely monitor all antidepressant-treated patients for clinical worsening, and for emergence of suicidal thoughts and behaviors. Citalopram is not approved for use in pediatric patients.",
@@ -3627,7 +4047,7 @@
       "source_id": "dm-0a967468"
     },
     {
-      "id": "g4-22",
+      "id": "escitalopram-g4-22",
       "drug_id": "escitalopram",
       "category": "indication",
       "fact_text": "Escitalopram is a selective serotonin reuptake inhibitor (SSRI) indicated for the: treatment of major depressive disorder (MDD) in adults and pediatric patients 12 years of age and older treatment of generalized anxiety disorder (GAD) in adults and pediatric patients 7 years and older Escitalopram is indicated for the treatment of: • major depressive disorder (MDD) in adults and pediatric patients 12 years of age and older.",
@@ -3635,7 +4055,7 @@
       "source_id": "dm-de803217"
     },
     {
-      "id": "g4-23",
+      "id": "escitalopram-g4-23",
       "drug_id": "escitalopram",
       "category": "contraindication",
       "fact_text": "Escitalopram tablets are contraindicated in patients: taking MAOIs with escitalopram tablets or within 14 days of stopping treatment with escitalopram tablets because of an increased risk of serotonin syndrome. The use of escitalopram tablets within 14 days of stopping an MAOI intended to treat psychiatric disorders is also contraindicated.",
@@ -3643,7 +4063,7 @@
       "source_id": "dm-de803217"
     },
     {
-      "id": "g4-24",
+      "id": "escitalopram-g4-24",
       "drug_id": "escitalopram",
       "category": "boxed_warning",
       "fact_text": "SUICIDAL THOUGHTS AND BEHAVIORS Antidepressants increased the risk of suicidal thoughts and behaviors in pediatric and young adult patients in short-term studies. Closely monitor all antidepressant-treated patients for clinical worsening, and for emergence of suicidal thoughts and behaviors. Escitalopram tables are not approved for use in pediatric patients less than 7 years of age.",
@@ -3651,7 +4071,7 @@
       "source_id": "dm-de803217"
     },
     {
-      "id": "g4-25",
+      "id": "mirtazapine-g4-25",
       "drug_id": "mirtazapine",
       "category": "indication",
       "fact_text": "Mirtazapine tablets are indicated for the treatment of major depressive disorder (MDD) in adults.",
@@ -3659,7 +4079,7 @@
       "source_id": "dm-aa05d606"
     },
     {
-      "id": "g4-26",
+      "id": "mirtazapine-g4-26",
       "drug_id": "mirtazapine",
       "category": "contraindication",
       "fact_text": "Mirtazapine tablets are contraindicated in patients: Taking, or within 14 days of stopping, MAOIs (including the MAOIs linezolid and intravenous methylene blue) because of an increased risk of serotonin syndrome. With a known hypersensitivity to mirtazapine or to any of the excipients in mirtazapine tablets.",
@@ -3667,7 +4087,7 @@
       "source_id": "dm-aa05d606"
     },
     {
-      "id": "g4-27",
+      "id": "mirtazapine-g4-27",
       "drug_id": "mirtazapine",
       "category": "boxed_warning",
       "fact_text": "SUICIDAL THOUGHTS AND BEHAVIORS Antidepressants increased the risk of suicidal thoughts and behaviors in pediatric and young adult patients in short-term studies. Closely monitor all antidepressant-treated patients for clinical worsening, and for emergence of suicidal thoughts and behaviors. Mirtazapine tablets are not approved for use in pediatric patients.",
@@ -3675,7 +4095,7 @@
       "source_id": "dm-aa05d606"
     },
     {
-      "id": "g4-28",
+      "id": "mirtazapine-g4-28",
       "drug_id": "mirtazapine",
       "category": "side_effect",
       "fact_text": "Most common adverse reactions (≥5% or greater and twice placebo) were somnolence, increased appetite, weight gain, and dizziness.",
@@ -3683,7 +4103,7 @@
       "source_id": "dm-aa05d606"
     },
     {
-      "id": "g4-29",
+      "id": "trazodone-g4-29",
       "drug_id": "trazodone",
       "category": "indication",
       "fact_text": "Trazodone hydrochloride tablets are indicated for the treatment of major depressive disorder (MDD) in adults.",
@@ -3691,7 +4111,7 @@
       "source_id": "dm-5e861818"
     },
     {
-      "id": "g4-30",
+      "id": "trazodone-g4-30",
       "drug_id": "trazodone",
       "category": "contraindication",
       "fact_text": "Trazodone hydrochloride tablets are contraindicated in: • Patients taking, or within 14 days of stopping, monoamine oxidase inhibitors (MAOIs), including MAOIs such as linezolid or intravenous methylene blue, because of an increased risk of serotonin syndrome. Concomitant use of monoamine oxidase inhibitors (MAOIs), or use within 14 days of stopping MAOIs.",
@@ -3699,7 +4119,7 @@
       "source_id": "dm-5e861818"
     },
     {
-      "id": "g4-31",
+      "id": "trazodone-g4-31",
       "drug_id": "trazodone",
       "category": "boxed_warning",
       "fact_text": "SUICIDAL THOUGHTS and BEHAVIORS Antidepressants increased the risk of suicidal thoughts and behaviors in pediatric and young adult patients in short-term studies. Closely monitor all antidepressant-treated patients for clinical worsening, and for emergence of suicidal thoughts and behaviors. Trazodone hydrochloride tablets are not approved for use in pediatric patients.",
@@ -3707,7 +4127,7 @@
       "source_id": "dm-5e861818"
     },
     {
-      "id": "g4-32",
+      "id": "trazodone-g4-32",
       "drug_id": "trazodone",
       "category": "mechanism",
       "fact_text": "The mechanism of trazodone’s antidepressant action is not fully understood, but is thought to be related to its enhancement of serotonergic activity in the CNS. Trazodone is both a selective serotonin reuptake inhibitor (SSRI) and a 5HT2 receptor antagonist and the net result of this action on serotonergic transmission and its role in trazodone’s antidepressant effect is unknown.",
@@ -3715,7 +4135,7 @@
       "source_id": "dm-5e861818"
     },
     {
-      "id": "g4-33",
+      "id": "trazodone-g4-33",
       "drug_id": "trazodone",
       "category": "side_effect",
       "fact_text": "Most common adverse reactions (incidence ≥ 5% and twice that of placebo) are: edema, blurred vision, syncope, drowsiness, fatigue, diarrhea, nasal congestion, weight loss.",
@@ -3723,7 +4143,7 @@
       "source_id": "dm-5e861818"
     },
     {
-      "id": "g4-34",
+      "id": "lorazepam-g4-34",
       "drug_id": "lorazepam",
       "category": "indication",
       "fact_text": "Lorazepam tablets are indicated for the management of anxiety disorders or for the short-term relief of the symptoms of anxiety or anxiety associated with depressive symptoms.",
@@ -3731,7 +4151,7 @@
       "source_id": "dm-00960fbd"
     },
     {
-      "id": "g4-35",
+      "id": "lorazepam-g4-35",
       "drug_id": "lorazepam",
       "category": "contraindication",
       "fact_text": "Lorazepam is contraindicated in patients with: • hypersensitivity to benzodiazepines or to any components of the formulation • acute narrow-angle glaucoma.",
@@ -3739,7 +4159,7 @@
       "source_id": "dm-00960fbd"
     },
     {
-      "id": "g4-36",
+      "id": "lorazepam-g4-36",
       "drug_id": "lorazepam",
       "category": "boxed_warning",
       "fact_text": "RISKS FROM CONCOMITANT USE WITH OPIOIDS; ABUSE, MISUSE, AND ADDICTION; and DEPENDENCE AND WITHDRAWAL REACTIONS • Concomitant use of benzodiazepines and opioids may result in profound sedation, respiratory depression, coma, and death. Reserve concomitant prescribing of these drugs for patients for whom alternative treatment options are inadequate. Limit dosages and durations to the minimum required.",
@@ -3747,7 +4167,7 @@
       "source_id": "dm-00960fbd"
     },
     {
-      "id": "g4-37",
+      "id": "alprazolam-g4-37",
       "drug_id": "alprazolam",
       "category": "indication",
       "fact_text": "Alprazolam tablets are indicated for the: acute treatment of generalized anxiety disorder (GAD) in adults. treatment of panic disorder (PD), with or without agoraphobia in adults.",
@@ -3755,7 +4175,7 @@
       "source_id": "dm-7538d0d0"
     },
     {
-      "id": "g4-38",
+      "id": "alprazolam-g4-38",
       "drug_id": "alprazolam",
       "category": "contraindication",
       "fact_text": "Alprazolam is contraindicated in patients: with known hypersensitivity to alprazolam or other benzodiazepines. Angioedema has been reported. taking strong cytochrome P450 3A (CYP3A) inhibitors (e.g., ketoconazole, itraconazole), except ritonavir Known hypersensitivity to alprazolam or other benzodiazepines.",
@@ -3763,7 +4183,7 @@
       "source_id": "dm-7538d0d0"
     },
     {
-      "id": "g4-39",
+      "id": "alprazolam-g4-39",
       "drug_id": "alprazolam",
       "category": "boxed_warning",
       "fact_text": "RISKS FROM CONCOMITANT USE WITH OPIOIDS; ABUSE, MISUSE, AND ADDICTION; and DEPENDENCE AND WITHDRAWAL REACTIONS Concomitant use of benzodiazepines and opioids may result in profound sedation, respiratory depression, coma, and death. Reserve concomitant prescribing of these drugs for patients for whom alternative treatment options are inadequate. Limit dosages and durations to the minimum required.",
@@ -3771,7 +4191,7 @@
       "source_id": "dm-7538d0d0"
     },
     {
-      "id": "g4-40",
+      "id": "alprazolam-g4-40",
       "drug_id": "alprazolam",
       "category": "side_effect",
       "fact_text": "The most common adverse reactions reported in clinical trials for generalized anxiety disorder and panic disorder (incidence > 5% and at least twice that of placebo) include: impaired coordination, hypotension, dysarthria, and increased libido.",
@@ -3779,7 +4199,7 @@
       "source_id": "dm-7538d0d0"
     },
     {
-      "id": "g4-41",
+      "id": "diazepam-g4-41",
       "drug_id": "diazepam",
       "category": "indication",
       "fact_text": "Diazepam tablets are indicated for the: Treatment of anxiety disorders Short-term treatment of anxiety symptoms Treatment of tremor, acute agitation, hallucinosis, and impending delirium tremens or delirium tremens in acute alcohol withdrawal Adjunctive treatment of skeletal muscle spasm due to: reflex spasm to local pathology spasticity caused by upper motor neuron disorders athetosis stiff-person syndrome Adjunctive treatment of seizure disorders Limitations of Use The effectiveness of diazepam tablets for long-term use (greater than 4 months) has not been evaluated.",
@@ -3787,7 +4207,7 @@
       "source_id": "dm-2f799120"
     },
     {
-      "id": "g4-42",
+      "id": "diazepam-g4-42",
       "drug_id": "diazepam",
       "category": "contraindication",
       "fact_text": "Diazepam tablets are contraindicated in patients with: Known hypersensitivity to diazepam or any of the excipients of diazepam tablets Acute narrow-angle glaucoma Known hypersensitivity to diazepam or any excipients of diazepam tablets Acute narrow-angle glaucoma",
@@ -3795,7 +4215,7 @@
       "source_id": "dm-2f799120"
     },
     {
-      "id": "g4-43",
+      "id": "diazepam-g4-43",
       "drug_id": "diazepam",
       "category": "boxed_warning",
       "fact_text": "RISKS FROM CONCOMITANT USE WITH OPIOIDS; ABUSE, MISUSE, AND ADDICTION; and DEPENDENCE AND WITHDRAWAL REACTIONS Concomitant use of benzodiazepines and opioids may result in profound sedation, respiratory depression, coma, and death. Reserve concomitant prescribing of these drugs for patients for whom alternative treatment options are inadequate. Limit dosages and durations to the minimum required.",
@@ -3803,7 +4223,7 @@
       "source_id": "dm-2f799120"
     },
     {
-      "id": "g4-44",
+      "id": "diazepam-g4-44",
       "drug_id": "diazepam",
       "category": "side_effect",
       "fact_text": "Adverse reactions most commonly reported were drowsiness, fatigue, muscle weakness, and ataxia.",
@@ -3811,7 +4231,7 @@
       "source_id": "dm-2f799120"
     },
     {
-      "id": "g4-45",
+      "id": "clonazepam-g4-45",
       "drug_id": "clonazepam",
       "category": "indication",
       "fact_text": "Panic Disorder: Clonazepam tablets are indicated for the treatment of panic disorder, with or without agoraphobia, as defined in DSM-V.",
@@ -3819,7 +4239,7 @@
       "source_id": "dm-1ce88d2c"
     },
     {
-      "id": "g4-46",
+      "id": "clonazepam-g4-46",
       "drug_id": "clonazepam",
       "category": "contraindication",
       "fact_text": "Clonazepam tablets are contraindicated in patients with the following conditions: History of sensitivity to benzodiazepines Clinical or biochemical evidence of significant liver disease Acute narrow angle glaucoma (it may be used in patients with open angle glaucoma who are receiving appropriate therapy).",
@@ -3827,7 +4247,7 @@
       "source_id": "dm-1ce88d2c"
     },
     {
-      "id": "g4-47",
+      "id": "clonazepam-g4-47",
       "drug_id": "clonazepam",
       "category": "boxed_warning",
       "fact_text": "RISKS FROM CONCOMITANT USE WITH OPIOIDS; ABUSE, MISUSE, AND ADDICTION; and DEPENDENCE AND WITHDRAWAL REACTIONS Concomitant use of benzodiazepines and opioids may result in profound sedation, respiratory depression, coma, and death. Reserve concomitant prescribing of these drugs for patients for whom alternative treatment options are inadequate. Limit dosages and durations to the minimum required.",
@@ -3835,7 +4255,7 @@
       "source_id": "dm-1ce88d2c"
     },
     {
-      "id": "g4-48",
+      "id": "zolpidem-g4-48",
       "drug_id": "zolpidem",
       "category": "indication",
       "fact_text": "Zolpidem tartrate tablets, USP a gamma-amino butyric acid (GABA) A receptor positive modulator, is indicated for the short-term treatment of insomnia characterized by difficulties with sleep initiation. Zolpidem tartrate tablets, USP are indicated for the short-term treatment of insomnia characterized by difficulties with sleep initiation.",
@@ -3843,7 +4263,7 @@
       "source_id": "dm-3bbc3c35"
     },
     {
-      "id": "g4-49",
+      "id": "zolpidem-g4-49",
       "drug_id": "zolpidem",
       "category": "contraindication",
       "fact_text": "Patients who have experienced complex sleep behaviors after taking zolpidem tartare tablets Known hypersensitivity to zolpidem Zolpidem tartrate tablets are contraindicated in patients who have experienced complex sleep behaviors after taking zolpidem tartrate tablets. with known hypersensitivity to zolpidem.",
@@ -3851,7 +4271,7 @@
       "source_id": "dm-3bbc3c35"
     },
     {
-      "id": "g4-50",
+      "id": "zolpidem-g4-50",
       "drug_id": "zolpidem",
       "category": "boxed_warning",
       "fact_text": "COMPLEX SLEEP BEHAVIORS Complex sleep behaviors including sleep-walking, sleep-driving, and engaging in other activities while not fully awake may occur following use of zolpidem tartare tablets. Some of these events may result in serious injuries, including death. Discontinue zolpidem tartare tablets immediately if a patient experiences a complex sleep behavior.",
@@ -4420,6 +4840,149 @@
       "source_id": "fda-razadyne-2020",
       "verified_on": "2026-12-03",
       "review_status": "draft_unreviewed"
+    },
+    {
+      "id": "ix-clopidogrel-esomeprazole",
+      "drug_a_id": "clopidogrel",
+      "drug_b_id": "esomeprazole",
+      "severity": "major",
+      "description": "Esomeprazole inhibits CYP2C19, an enzyme involved in converting clopidogrel to its active metabolite. Concomitant use can lower active-metabolite exposure and reduce platelet inhibition. The clopidogrel prescribing information says to avoid concomitant use.",
+      "management": "Do not stop either medicine or change treatment yourself. Promptly ask the prescriber or pharmacist to review the combination and consider an appropriate alternative acid-reducing treatment if clinically suitable. Separating administration by 12 hours does not remove the interaction.",
+      "source_id": "dailymed-clopidogrel-2026",
+      "verified_on": "2026-12-06",
+      "review_status": "draft_unreviewed",
+      "description_ar": "الإيزوميبرازول بيثبط إنزيم CYP2C19، والإنزيم ده بيساعد الجسم يحوّل الكلوبيدوجريل للشكل النشط. استخدام الدوايين مع بعض ممكن يقلل كمية الشكل النشط ويضعف تأثير الكلوبيدوجريل المضاد للصفائح. النشرة الدوائية للكلوبيدوجريل بتنصح بتجنب الجمع بينهما.",
+      "management_ar": "ما توقفش أي دواء وما تغيرش العلاج من نفسك. راجع الطبيب أو الصيدلي لمراجعة التركيبة واختيار بديل مناسب لدواء الحموضة لو الحالة تسمح. فصل الجرعتين 12 ساعة مش بيلغي التداخل."
+    },
+    {
+      "id": "ix-clopidogrel-omeprazole",
+      "drug_a_id": "clopidogrel",
+      "drug_b_id": "omeprazole",
+      "severity": "major",
+      "description": "Omeprazole inhibits CYP2C19, which is involved in activation of clopidogrel. Concomitant use can reduce clopidogrel active-metabolite exposure and platelet inhibition. The clopidogrel prescribing information says to avoid concomitant use, including when doses are separated by 12 hours.",
+      "management": "Do not stop either medicine or change treatment yourself. Ask the prescriber or pharmacist to review the combination and consider an appropriate alternative acid-reducing treatment if clinically suitable.",
+      "source_id": "dailymed-clopidogrel-2026",
+      "verified_on": "2026-12-06",
+      "review_status": "draft_unreviewed",
+      "description_ar": "الأوميبرازول بيثبط إنزيم CYP2C19 المسؤول جزئيًا عن تنشيط الكلوبيدوجريل. الجمع بينهم ممكن يقلل تكوين الشكل النشط ويضعف تأثير الكلوبيدوجريل المضاد للصفائح. النشرة الدوائية بتنصح بتجنب الجمع، حتى لو اتفصلت الجرعات 12 ساعة.",
+      "management_ar": "ما توقفش أي دواء وما تغيرش العلاج من نفسك. راجع الطبيب أو الصيدلي لمراجعة التركيبة واختيار بديل مناسب لدواء الحموضة لو الحالة تسمح."
+    },
+    {
+      "id": "ix-warfarin-ibuprofen",
+      "drug_a_id": "warfarin",
+      "drug_b_id": "ibuprofen",
+      "severity": "major",
+      "description": "Warfarin with ibuprofen can increase bleeding risk. Ibuprofen is an NSAID listed among medicines that increase bleeding risk with warfarin.",
+      "management": "Avoid self-starting ibuprofen. Ask the prescriber or pharmacist to review pain-treatment options and whether closer INR/bleeding monitoring is needed.",
+      "description_ar": "الوارفارين مع الإيبوبروفين ممكن يزود خطر النزيف. الإيبوبروفين من مضادات الالتهاب غير الستيرويدية المذكورة ضمن الأدوية اللي بتزود خطر النزيف مع الوارفارين.",
+      "management_ar": "ما تبدأش إيبوبروفين من نفسك. راجع الطبيب أو الصيدلي لاختيار مسكن مناسب وتحديد إذا كنت محتاج متابعة أقرب للـINR أو علامات النزيف.",
+      "source_id": "dailymed-warfarin-2026",
+      "verified_on": "2026-12-06",
+      "review_status": "draft_unreviewed"
+    },
+    {
+      "id": "ix-warfarin-aspirin",
+      "drug_a_id": "warfarin",
+      "drug_b_id": "aspirin",
+      "severity": "major",
+      "description": "Warfarin with aspirin can increase bleeding risk through combined anticoagulant and antiplatelet effects.",
+      "management": "Do not add or stop aspirin yourself. The prescriber should confirm that the combination is intentional and define bleeding/INR monitoring.",
+      "description_ar": "الوارفارين مع الأسبرين ممكن يزود خطر النزيف بسبب تأثيرهما معًا على التجلط والصفائح الدموية.",
+      "management_ar": "ما تضيفش الأسبرين أو توقفه من نفسك. لازم الطبيب يتأكد إن الجمع مقصود ويحدد متابعة النزيف والـINR.",
+      "source_id": "dailymed-warfarin-2026",
+      "verified_on": "2026-12-06",
+      "review_status": "draft_unreviewed"
+    },
+    {
+      "id": "ix-warfarin-clopidogrel",
+      "drug_a_id": "warfarin",
+      "drug_b_id": "clopidogrel",
+      "severity": "major",
+      "description": "Warfarin with clopidogrel increases bleeding risk because both affect hemostasis by different mechanisms.",
+      "management": "Use only when specifically prescribed. Do not stop either medicine yourself; seek prompt prescriber/pharmacist review and follow the monitoring plan.",
+      "description_ar": "الوارفارين مع الكلوبيدوجريل ممكن يزود خطر النزيف لأن كل واحد بيأثر على إيقاف النزيف بطريقة مختلفة.",
+      "management_ar": "الجمع يكون بقرار الطبيب فقط. ما توقفش أي دواء من نفسك، وراجع الطبيب أو الصيدلي للتأكد من سبب الجمع وخطة المتابعة.",
+      "source_id": "dailymed-clopidogrel-2026",
+      "verified_on": "2026-12-06",
+      "review_status": "draft_unreviewed"
+    },
+    {
+      "id": "ix-warfarin-sertraline",
+      "drug_a_id": "warfarin",
+      "drug_b_id": "sertraline",
+      "severity": "moderate",
+      "description": "Sertraline, an SSRI, is listed among medicines that can increase bleeding risk when used with warfarin.",
+      "management": "Do not stop either medicine yourself. Ask the prescriber whether bleeding symptoms and INR need closer monitoring.",
+      "description_ar": "السيرترالين من أدوية SSRI، ومذكور ضمن الأدوية اللي ممكن تزود خطر النزيف عند استخدامه مع الوارفارين.",
+      "management_ar": "ما توقفش أي دواء من نفسك. اسأل الطبيب إذا كنت محتاج متابعة أقرب لعلامات النزيف أو تحليل INR.",
+      "source_id": "dailymed-warfarin-2026",
+      "verified_on": "2026-12-06",
+      "review_status": "draft_unreviewed"
+    },
+    {
+      "id": "ix-apixaban-ibuprofen",
+      "drug_a_id": "apixaban",
+      "drug_b_id": "ibuprofen",
+      "severity": "major",
+      "description": "Apixaban with NSAIDs such as ibuprofen can increase bleeding risk because both affect hemostasis.",
+      "management": "Avoid starting ibuprofen without prescriber advice. Seek urgent care for significant bleeding or symptoms of blood loss.",
+      "description_ar": "الأبيكسابان مع مضادات الالتهاب زي الإيبوبروفين ممكن يزود خطر النزيف لأن الاتنين بيأثروا على إيقاف النزيف.",
+      "management_ar": "ما تبدأش إيبوبروفين من غير مراجعة الطبيب أو الصيدلي. اطلب مساعدة طبية عاجلة لو ظهر نزيف واضح أو علامات فقدان دم.",
+      "source_id": "dailymed-eliquis-2026",
+      "verified_on": "2026-12-06",
+      "review_status": "draft_unreviewed"
+    },
+    {
+      "id": "ix-apixaban-aspirin",
+      "drug_a_id": "apixaban",
+      "drug_b_id": "aspirin",
+      "severity": "major",
+      "description": "Aspirin with apixaban can increase bleeding risk because aspirin is an antiplatelet medicine and apixaban is an anticoagulant.",
+      "management": "Do not add or stop aspirin yourself. The prescriber should confirm the indication and monitoring plan.",
+      "description_ar": "الأسبرين مع الأبيكسابان ممكن يزود خطر النزيف؛ الأسبرين مضاد للصفائح والأبيكسابان مضاد للتجلط.",
+      "management_ar": "ما تضيفش الأسبرين أو توقفه من نفسك. الطبيب لازم يراجع سبب الجمع وخطة متابعة النزيف.",
+      "source_id": "dailymed-eliquis-2026",
+      "verified_on": "2026-12-06",
+      "review_status": "draft_unreviewed"
+    },
+    {
+      "id": "ix-apixaban-clopidogrel",
+      "drug_a_id": "apixaban",
+      "drug_b_id": "clopidogrel",
+      "severity": "major",
+      "description": "Clopidogrel is an antiplatelet agent and apixaban is an anticoagulant; concomitant medicines affecting hemostasis increase bleeding risk.",
+      "management": "Use only under a prescriber-directed plan. Do not stop either medicine yourself; review bleeding risk and monitoring with the care team.",
+      "description_ar": "الكلوبيدوجريل مضاد للصفائح والأبيكسابان مضاد للتجلط؛ الجمع بين أدوية بتأثر على إيقاف النزيف ممكن يزود خطر النزيف.",
+      "management_ar": "الجمع يكون ضمن خطة الطبيب فقط. ما توقفش أي دواء من نفسك، وراجع فريق الرعاية لتقييم خطر النزيف والمتابعة.",
+      "source_id": "dailymed-eliquis-2026",
+      "verified_on": "2026-12-06",
+      "review_status": "draft_unreviewed"
+    },
+    {
+      "id": "ix-clopidogrel-ibuprofen",
+      "drug_a_id": "clopidogrel",
+      "drug_b_id": "ibuprofen",
+      "severity": "moderate",
+      "description": "Clopidogrel with NSAIDs such as ibuprofen increases the risk of bleeding, including gastrointestinal bleeding.",
+      "management": "Avoid self-starting ibuprofen. Ask the prescriber or pharmacist to choose an appropriate pain option and assess bleeding risk.",
+      "description_ar": "الكلوبيدوجريل مع مضادات الالتهاب زي الإيبوبروفين بيزود خطر النزيف، ومنه نزيف الجهاز الهضمي.",
+      "management_ar": "ما تبدأش إيبوبروفين من نفسك. اسأل الطبيب أو الصيدلي عن مسكن مناسب وتقييم خطر النزيف.",
+      "source_id": "dailymed-clopidogrel-2026",
+      "verified_on": "2026-12-06",
+      "review_status": "draft_unreviewed"
+    },
+    {
+      "id": "ix-ramipril-ibuprofen",
+      "drug_a_id": "ramipril",
+      "drug_b_id": "ibuprofen",
+      "severity": "moderate",
+      "description": "In older adults, people who are volume-depleted, or people with impaired renal function, ramipril with NSAIDs can worsen renal function, sometimes causing acute kidney injury, and may reduce the antihypertensive effect.",
+      "management": "Avoid self-starting ibuprofen. The prescriber may need to review renal function, hydration, blood pressure and the overall medicine combination.",
+      "description_ar": "عند كبار السن أو مع الجفاف أو ضعف وظائف الكلى، الجمع بين الراميبريل ومضادات الالتهاب زي الإيبوبروفين ممكن يدهور وظائف الكلى، وأحيانًا يسبب إصابة كلوية حادة، وكمان يقلل تأثير الراميبريل على الضغط.",
+      "management_ar": "ما تبدأش إيبوبروفين من نفسك. الطبيب ممكن يحتاج يراجع وظائف الكلى وحالة السوائل والضغط وباقي الأدوية.",
+      "source_id": "dailymed-ramipril-2026",
+      "verified_on": "2026-12-06",
+      "review_status": "draft_unreviewed"
     }
   ],
   "interaction_sources": [
@@ -4513,6 +5076,41 @@
       "publisher": "US FDA",
       "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2020/021169s034lbl.pdf",
       "dataset_version": "2020 label"
+    },
+    {
+      "id": "dailymed-clopidogrel-2026",
+      "name": "Clopidogrel tablets — CYP2C19 and bleeding interaction warnings",
+      "publisher": "DailyMed, U.S. National Library of Medicine",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=602d4863-a62e-24d8-e063-6394a90a359e",
+      "dataset_version": "Revised 11/2026"
+    },
+    {
+      "id": "fda-nexium-clopidogrel-2018",
+      "name": "NEXIUM (esomeprazole) prescribing information — clopidogrel interaction",
+      "publisher": "U.S. FDA",
+      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2018/021153s053,022101s017,021957s020lbl.pdf",
+      "dataset_version": "2018 label; historical label, verify latest local product information"
+    },
+    {
+      "id": "dailymed-warfarin-2026",
+      "name": "Warfarin sodium — drugs that increase bleeding risk (section 7.3)",
+      "publisher": "DailyMed, U.S. National Library of Medicine",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8ee94789-72d2-4c42-9dbd-0501e9767d97",
+      "dataset_version": "DailyMed label revised 2026-06-25"
+    },
+    {
+      "id": "dailymed-eliquis-2026",
+      "name": "Eliquis (apixaban) — concomitant medicines affecting hemostasis (sections 5.2 and 7.3)",
+      "publisher": "DailyMed, U.S. National Library of Medicine",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9481622-7cc6-418a-acb6-c5450daae9b0",
+      "dataset_version": "DailyMed label revised 2026-06-24"
+    },
+    {
+      "id": "dailymed-ramipril-2026",
+      "name": "Ramipril — NSAID interaction and renal monitoring (section 7.6)",
+      "publisher": "DailyMed, U.S. National Library of Medicine",
+      "url": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?audience=professional&setid=d856fb57-f1a0-49e6-bb2d-b4924af48515",
+      "dataset_version": "DailyMed label revised 2026-02"
     }
   ],
   "patient_medications": [],

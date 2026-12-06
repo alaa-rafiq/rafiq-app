@@ -9,7 +9,9 @@ const drugs = (seed as any).drugs as { id: string; generic_name: string }[];
 const brands = (seed as any).drug_brand_names as { drug_id: string; brand_name: string; brand_name_ar?: string }[];
 const pairs = (seed as any).drug_interactions as Row[];
 import arData from "../data/drug-names-ar.json";
+import aliasData from "../data/voice-drug-aliases.json";
 const arNames = ((arData as any).names ?? arData) as Record<string, { generic_ar?: string }>;
+const voiceAliases = ((aliasData as any).aliases ?? []) as { alias: string; alias_ar?: string; drug_id: string }[];
 const interactionSources = ((seed as any).interaction_sources ?? []) as { id: string; name: string; publisher?: string; url?: string }[];
 
 const stripParen = (s: string) => s.replace(/\(.*?\)/g, " ");
@@ -25,6 +27,10 @@ for (const d of drugs) {
 for (const b of brands) {
   add(b.brand_name, b.drug_id);
   add(b.brand_name_ar, b.drug_id);
+}
+for (const alias of voiceAliases) {
+  add(alias.alias, alias.drug_id);
+  add(alias.alias_ar, alias.drug_id);
 }
 // longest names first so "donepezil memantine" wins over "donepezil"
 keys.sort((a, b) => b.key.length - a.key.length);
