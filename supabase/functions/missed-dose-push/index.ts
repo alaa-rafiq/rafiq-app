@@ -1,5 +1,5 @@
 // RAFIQ: sends a phone push to a caregiver when a dose for a person they created has not been logged 60 minutes after its time.
-// Called every 5 minutes by pg_cron. Safe to call by anyone: it only sends for truly missed doses and each dose is sent once.
+// Called every 5 minutes by pg_cron. Requires a private shared secret; never expose this endpoint publicly.
 import { createClient } from "npm:@supabase/supabase-js@2";
 import webpush from "npm:web-push@3.6.7";
 
@@ -33,7 +33,21 @@ function zonedToUtc(day: string, hhmm: string, tz: string) {
 const drugName = (id: string) =>
   id.startsWith("custom:") ? id.slice(7) : id.split("_").map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" + ");
 
-Deno.serve(async () => {
+function safeEqual(a: string, b: string) {
+  if (a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return diff === 0;
+}
+
+Deno.serve(async (req: Request) => {
+  if (req.method !== "POST") return new Response("Method not allowed", { status: 405 });
+  const expected = Deno.env.get("MISSED_DOSE_CRON_SECRET") ?? "";
+  const provided = req.headers.get("x-rafiq-cron-secret") ?? "";
+  if (!expected || !safeEqual(provided, expected)) {
+    return Response.json({ error: "unauthorized" }, { status: 401 });
+  }
+
   const now = Date.now();
   const { data: subs, error: subErr } = await db.from("push_subscriptions").select("*");
   if (subErr) return Response.json({ error: subErr.message }, { status: 500 });
