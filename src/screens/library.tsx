@@ -19,6 +19,26 @@ const FACT_SECTIONS: [string, string][] = [
   ["precaution", "shield"],
 ];
 
+
+function medicineCategory(drug: any): string {
+  if (drug.library_group === "alzheimers_medicines") return "dementia";
+  const id = String(drug.id ?? "");
+  const cls = String(drug.drug_class ?? "").toLowerCase();
+  if (/beta[- ]?(?:1[- ]?)?(?:adrenergic )?blocker|antiarrhythmic|cardiac|cardiovascular|calcium channel blocker|ace inhibitor|angiotensin.*receptor blocker|diuretic|statin/.test(cls)) return "heart";
+  if (/antiplatelet|anticoagulant|coagulation/.test(cls)) return "blood";
+  if (/antidepressant|antipsychotic|benzodiazepine|sedative|antiepileptic|antiparkinsonian|nmda/.test(cls)) return "nervous";
+  if (/anticholinergic|antimuscarinic|urinary|cholinergic/.test(cls) || ["oxybutynin", "tolterodine", "bethanechol"].includes(id)) return "urinary";
+  if (/nonsteroidal|nsaid|analgesic|corticosteroid/.test(cls)) return "pain";
+  if (/antibiotic|antibacterial|antifungal/.test(cls)) return "infection";
+  if (/prokinetic|antiemetic|gastro|proton pump inhibitor/.test(cls)) return "digestive";
+  if (/antidiabetic|biguanide|sulfonylurea|insulin/.test(cls)) return "metabolic";
+  if (/thyroid hormone/.test(cls)) return "hormones";
+  if (/bronchodilator|beta-2 agonist|muscarinic antagonist/.test(cls)) return "respiratory";
+  return "other";
+}
+
+const CATEGORY_ORDER = ["dementia", "heart", "blood", "metabolic", "digestive", "nervous", "urinary", "pain", "respiratory", "hormones", "infection", "other"];
+
 function ReviewNote() {
   const { t } = useLang();
   return (
@@ -39,6 +59,7 @@ export function Library() {
     <>
       <PageHead title={t("library.title")} sub={data ? t("library.count", { n: data.drugs.length }) : undefined} icon="book" />
       <ReviewNote />
+      <p className="notice" role="note"><Icon name="info" size={20} />{t("library.coverageNote")}</p>
       <Field id="q" type="search" icon="search" label={t("library.search")} value={query} onChange={(e) => setQuery(e.target.value)} autoComplete="off" />
       {error && (
         <p className="error" role="alert">
@@ -57,30 +78,36 @@ export function Library() {
         </Card>
       )}
       <div className="stack">
-        {data?.drugs.map((drug: any, i: number) => (
-          <Link key={drug.id} to={`/${role}/library/${drug.id}`} className="card druglink rise" style={{ "--i": i } as any}>
-            <span className={`iconwrap pack-wrap${drug.pack?.photo_url ? " has-photo" : " no-photo"}`}>
-              {drug.pack?.photo_url ? (
-                <>
-                  <PackArt photo={drug.pack.photo_url} size={112} />
-                  {drug.pack.photo_draft ? <em className="pack-flag">{t("library.imageDraft")}</em> : null}
-                </>
-              ) : (
-                <span className="no-photo-note">{t("library.noPhoto")}</span>
-              )}
-            </span>
-            <div>
-              <h2>
-                <bdi>{brandLabel(primaryBrandRow((data.brandRows?.[drug.id] ?? []).filter((r: any) => r.source_id), drug.id), lang) ?? drug.generic_name}</bdi>
-              </h2>
-              <p className="drug-en">
-                <bdi>{drug.generic_name}</bdi>
-              </p>
-
-            </div>
-            <Icon name="chevron" size={24} className="chev" />
-          </Link>
-        ))}
+        {CATEGORY_ORDER.map((category) => {
+          const rows = (data?.drugs ?? []).filter((drug: any) => medicineCategory(drug) === category);
+          if (!rows.length) return null;
+          return (
+            <section className="stack" key={category} aria-label={t(`library.categories.${category}`)}>
+              <h2 className="section-title">{t(`library.categories.${category}`)} <span className="muted">({rows.length})</span></h2>
+              {rows.map((drug: any, i: number) => (
+                <Link key={drug.id} to={`/${role}/library/${drug.id}`} className="card druglink rise" style={{ "--i": i } as any}>
+                  <span className={`iconwrap pack-wrap${drug.pack?.photo_url ? " has-photo" : " no-photo"}`}>
+                    {drug.pack?.photo_url ? (
+                      <>
+                        <PackArt photo={drug.pack.photo_url} size={112} />
+                        {drug.pack.photo_draft ? <em className="pack-flag">{t("library.imageDraft")}</em> : null}
+                      </>
+                    ) : (
+                      <span className="no-photo-note">{t("library.noPhoto")}</span>
+                    )}
+                  </span>
+                  <div>
+                    <h2><bdi>{brandLabel(primaryBrandRow((data.brandRows?.[drug.id] ?? []).filter((r: any) => r.source_id), drug.id), lang) ?? drug.generic_name}</bdi></h2>
+                    <p className="drug-en"><bdi>{drug.generic_name}</bdi></p>
+                    <p className="muted drug-en"><bdi>{drug.drug_class}</bdi></p>
+                    {drug.market_status === "not_verified_egypt" && <Badge tone="warn">{lang === "ar" ? "التوافر في مصر غير متحقق" : "Egypt availability unverified"}</Badge>}
+                  </div>
+                  <Icon name="chevron" size={24} className="chev" />
+                </Link>
+              ))}
+            </section>
+          );
+        })}
       </div>
     </>
   );
@@ -189,7 +216,11 @@ export function DrugDetail() {
             {brandGroups.map((g: any) => (
               <span key={g.row.brand_name} className="brand-chip">
                 <bdi>{brandLabel(g.row, lang)}</bdi>
-                <em className="brand-region">{g.row.region}</em>
+                {g.row.region === "EG" || g.row.region === "US" ? (
+                  <em className="brand-region">{g.row.region}</em>
+                ) : g.row.region ? (
+                  <em className="brand-region">{t("library.intlRef")}</em>
+                ) : null}
                 {g.sources.map((sid: string) => (
                   <span key={sid}>{sup(sid)}</span>
                 ))}
@@ -201,9 +232,18 @@ export function DrugDetail() {
               {t("library.draft")}
             </Badge>
           )}
+          {drug.market_status === "not_verified_egypt" && (
+            <Badge tone="warn">{lang === "ar" ? "التوافر في مصر غير متحقق" : "Egypt availability unverified"}</Badge>
+          )}
         </div>
       </Card>
       <ReviewNote />
+      {forms.length === 0 && (
+        <p className="notice" role="note">
+          <Icon name="info" size={20} />
+          {lang === "ar" ? "لسه مفيش تركيزات أو أشكال صيدلية موثقة في المكتبة للدواء ده. ما تستخدمش الصفحة دي لتحديد الجرعة أو اختيار المستحضر." : "No verified strengths or dosage forms are recorded for this medicine yet. Do not use this page to choose a product or dose."}
+        </p>
+      )}
       {forms.length > 0 && (
       <Card className="fact-card">
         <h2>
