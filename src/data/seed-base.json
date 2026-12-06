@@ -69,7 +69,8 @@
         "form": "tablet",
         "photo_url": "/packs/donepezil-donhimer-5mg-apex-v1.webp",
         "photo_draft": true
-      }
+      },
+      "library_group": "alzheimers_medicines"
     },
     {
       "id": "rivastigmine",
@@ -82,7 +83,8 @@
         "form": "patch",
         "photo_url": "/packs/rivastigmine-rivamash-3mg-mashpremiere-v2.webp",
         "photo_draft": true
-      }
+      },
+      "library_group": "alzheimers_medicines"
     },
     {
       "id": "galantamine",
@@ -95,7 +97,8 @@
         "form": "tablet",
         "photo_url": "/packs/galantamine-famalzyl-8mg-october-v1.webp",
         "photo_draft": true
-      }
+      },
+      "library_group": "alzheimers_medicines"
     },
     {
       "id": "memantine",
@@ -108,7 +111,8 @@
         "form": "tablet",
         "photo_url": "/packs/memantine-mantine-10mg-adwia-v2.webp",
         "photo_draft": true
-      }
+      },
+      "library_group": "alzheimers_medicines"
     },
     {
       "id": "lecanemab",
@@ -120,7 +124,8 @@
         "color": "#17666a",
         "form": "infusion",
         "photo_url": null
-      }
+      },
+      "library_group": "alzheimers_medicines"
     },
     {
       "id": "donanemab",
@@ -132,7 +137,8 @@
         "color": "#9a3b3b",
         "form": "infusion",
         "photo_url": null
-      }
+      },
+      "library_group": "alzheimers_medicines"
     },
     {
       "id": "oxybutynin",
@@ -145,7 +151,8 @@
         "form": "tablet",
         "photo_url": "/packs/oxybutynin-detronin-v1.webp",
         "photo_draft": true
-      }
+      },
+      "library_group": "related_safety_medicines"
     },
     {
       "id": "metoclopramide",
@@ -158,7 +165,8 @@
         "form": "tablet",
         "photo_url": "/packs/metoclopramide-primperan-v1.webp",
         "photo_draft": true
-      }
+      },
+      "library_group": "related_safety_medicines"
     },
     {
       "id": "bisoprolol",
@@ -171,7 +179,8 @@
         "form": "tablet",
         "photo_url": "/packs/bisoprolol-bisobeta-v1.webp",
         "photo_draft": true
-      }
+      },
+      "library_group": "related_safety_medicines"
     },
     {
       "id": "amantadine",
@@ -183,7 +192,8 @@
         "color": "#6a3a5a",
         "form": "capsule",
         "photo_url": null
-      }
+      },
+      "library_group": "related_safety_medicines"
     },
     {
       "id": "tolterodine",
@@ -196,7 +206,8 @@
         "color": "#8a5a7a",
         "form": "tablet",
         "photo_url": null
-      }
+      },
+      "library_group": "related_safety_medicines"
     },
     {
       "id": "bethanechol",
@@ -209,7 +220,8 @@
         "color": "#5a7a8a",
         "form": "tablet",
         "photo_url": null
-      }
+      },
+      "library_group": "related_safety_medicines"
     },
     {
       "id": "succinylcholine",
@@ -222,7 +234,8 @@
         "color": "#7a7a5a",
         "form": "infusion",
         "photo_url": null
-      }
+      },
+      "library_group": "related_safety_medicines"
     },
     {
       "id": "atenolol",
@@ -236,7 +249,8 @@
         "form": "tablet",
         "photo_url": "/packs/atenolol-atelol-v1.webp",
         "photo_draft": true
-      }
+      },
+      "library_group": "related_safety_medicines"
     },
     {
       "id": "ketoconazole",
@@ -249,7 +263,8 @@
         "color": "#8a6a5a",
         "form": "tablet",
         "photo_url": null
-      }
+      },
+      "library_group": "related_safety_medicines"
     },
     {
       "id": "quinidine",
@@ -262,7 +277,8 @@
         "color": "#6a8a7a",
         "form": "tablet",
         "photo_url": null
-      }
+      },
+      "library_group": "related_safety_medicines"
     },
     {
       "id": "phenytoin",
@@ -276,7 +292,8 @@
         "form": "capsule",
         "photo_url": "/packs/phenytoin-epanutin-v1.webp",
         "photo_draft": true
-      }
+      },
+      "library_group": "related_safety_medicines"
     },
     {
       "id": "carbamazepine",
@@ -290,7 +307,8 @@
         "form": "tablet",
         "photo_url": "/packs/carbamazepine-carbapex-200mg-apex-v1.webp",
         "photo_draft": true
-      }
+      },
+      "library_group": "related_safety_medicines"
     },
     {
       "id": "rifampin",
@@ -304,7 +322,8 @@
         "form": "capsule",
         "photo_url": "/packs/rifampin-rifactine-v1.webp",
         "photo_draft": true
-      }
+      },
+      "library_group": "related_safety_medicines"
     },
     {
       "id": "dexamethasone",
@@ -318,7 +337,8 @@
         "form": "tablet",
         "photo_url": "/packs/dexamethasone-dexazone-v1.webp",
         "photo_draft": true
-      }
+      },
+      "library_group": "related_safety_medicines"
     },
     {
       "id": "phenobarbital",
@@ -332,7 +352,8 @@
         "form": "tablet",
         "photo_url": "/packs/phenobarbital-sominal-v1.webp",
         "photo_draft": true
-      }
+      },
+      "library_group": "related_safety_medicines"
     },
     {
       "id": "ibuprofen",
@@ -346,7 +367,8 @@
         "form": "tablet",
         "photo_url": "/packs/ibuprofen-alphafen-v1.webp",
         "photo_draft": true
-      }
+      },
+      "library_group": "related_safety_medicines"
     },
     {
       "id": "diclofenac",
@@ -360,7 +382,8 @@
         "form": "tablet",
         "photo_url": "/packs/diclofenac-actifast-50mg-october-v1.webp",
         "photo_draft": true
-      }
+      },
+      "library_group": "related_safety_medicines"
     },
     {
       "id": "ketamine",
@@ -373,7 +396,8 @@
         "color": "#8a4a7a",
         "form": "infusion",
         "photo_url": null
-      }
+      },
+      "library_group": "related_safety_medicines"
     },
     {
       "id": "acetazolamide",
@@ -387,7 +411,8 @@
         "form": "tablet",
         "photo_url": "/packs/acetazolamide-cidamex-v1.webp",
         "photo_draft": true
-      }
+      },
+      "library_group": "related_safety_medicines"
     },
     {
       "id": "donepezil_memantine",
@@ -400,7 +425,8 @@
         "form": "capsule",
         "photo_url": "/packs/donepezil_memantine-donazepine-v1.webp",
         "photo_draft": true
-      }
+      },
+      "library_group": "alzheimers_medicines"
     },
     {
       "id": "risperidone",
@@ -413,7 +439,8 @@
         "color": "#7a6a9a",
         "form": "tablet",
         "photo_url": null
-      }
+      },
+      "library_group": "related_safety_medicines"
     },
     {
       "id": "quetiapine",
@@ -426,7 +453,8 @@
         "color": "#6a7a9a",
         "form": "tablet",
         "photo_url": null
-      }
+      },
+      "library_group": "related_safety_medicines"
     },
     {
       "id": "haloperidol",
@@ -440,7 +468,8 @@
         "form": "tablet",
         "photo_url": "/packs/haloperidol-halonace-v1.webp",
         "photo_draft": true
-      }
+      },
+      "library_group": "related_safety_medicines"
     },
     {
       "id": "aripiprazole",
@@ -454,7 +483,8 @@
         "form": "tablet",
         "photo_url": "/packs/aripiprazole-abilify-v1.webp",
         "photo_draft": true
-      }
+      },
+      "library_group": "related_safety_medicines"
     },
     {
       "id": "brexpiprazole",
@@ -467,7 +497,8 @@
         "color": "#8a6a9a",
         "form": "tablet",
         "photo_url": null
-      }
+      },
+      "library_group": "related_safety_medicines"
     },
     {
       "id": "sertraline",
@@ -481,7 +512,8 @@
         "form": "tablet",
         "photo_url": "/packs/sertraline-lustral-v1.webp",
         "photo_draft": true
-      }
+      },
+      "library_group": "related_safety_medicines"
     },
     {
       "id": "citalopram",
@@ -495,7 +527,8 @@
         "form": "tablet",
         "photo_url": "/packs/citalopram-cipram-v1.webp",
         "photo_draft": true
-      }
+      },
+      "library_group": "related_safety_medicines"
     },
     {
       "id": "escitalopram",
@@ -509,7 +542,8 @@
         "form": "tablet",
         "photo_url": "/packs/escitalopram-cipralex-v1.webp",
         "photo_draft": true
-      }
+      },
+      "library_group": "related_safety_medicines"
     },
     {
       "id": "mirtazapine",
@@ -522,7 +556,8 @@
         "color": "#9a6a7a",
         "form": "tablet",
         "photo_url": null
-      }
+      },
+      "library_group": "related_safety_medicines"
     },
     {
       "id": "trazodone",
@@ -536,7 +571,8 @@
         "form": "tablet",
         "photo_url": "/packs/trazodone-trittico-v1.webp",
         "photo_draft": true
-      }
+      },
+      "library_group": "related_safety_medicines"
     },
     {
       "id": "lorazepam",
@@ -549,7 +585,8 @@
         "color": "#9a5a5a",
         "form": "tablet",
         "photo_url": null
-      }
+      },
+      "library_group": "related_safety_medicines"
     },
     {
       "id": "alprazolam",
@@ -563,7 +600,8 @@
         "form": "tablet",
         "photo_url": "/packs/alprazolam-alprax-v1.webp",
         "photo_draft": true
-      }
+      },
+      "library_group": "related_safety_medicines"
     },
     {
       "id": "diazepam",
@@ -577,7 +615,8 @@
         "form": "tablet",
         "photo_url": "/packs/diazepam-valpam-v1.webp",
         "photo_draft": true
-      }
+      },
+      "library_group": "related_safety_medicines"
     },
     {
       "id": "clonazepam",
@@ -591,7 +630,8 @@
         "form": "tablet",
         "photo_url": "/packs/clonazepam-rivotril-v1.webp",
         "photo_draft": true
-      }
+      },
+      "library_group": "related_safety_medicines"
     },
     {
       "id": "zolpidem",
@@ -604,7 +644,8 @@
         "color": "#8a5a9a",
         "form": "tablet",
         "photo_url": null
-      }
+      },
+      "library_group": "related_safety_medicines"
     }
   ],
   "drug_sources": [
@@ -3394,7 +3435,7 @@
       "source_id": "dm-268db224"
     },
     {
-      "id": "g4-1",
+      "id": "donepezil_memantine-g4-1",
       "drug_id": "donepezil_memantine",
       "category": "indication",
       "fact_text": "NAMZARIC is indicated for the treatment of moderate to severe dementia of the Alzheimer’s type in patients stabilized on 10 mg of donepezil hydrochloride once daily.",
@@ -3402,7 +3443,7 @@
       "source_id": "dm-90fedc32"
     },
     {
-      "id": "g4-2",
+      "id": "donepezil_memantine-g4-2",
       "drug_id": "donepezil_memantine",
       "category": "contraindication",
       "fact_text": "NAMZARIC is contraindicated in patients with known hypersensitivity to memantine hydrochloride, donepezil hydrochloride, piperidine derivatives, or to any excipients used in the formulation.",
@@ -3410,7 +3451,7 @@
       "source_id": "dm-90fedc32"
     },
     {
-      "id": "g4-3",
+      "id": "donepezil_memantine-g4-3",
       "drug_id": "donepezil_memantine",
       "category": "side_effect",
       "fact_text": "The most common adverse reactions, occurring at a frequency of at least 5% and greater than placebo with memantine hydrochloride extended-release 28 mg/day, were headache, diarrhea, and dizziness.",
