@@ -1,0 +1,5 @@
+# Service-to-service cron invocation is authenticated inside the function
+# with MISSED_DOSE_CRON_SECRET. The gateway JWT check is disabled only for
+# this function; all other functions retain Supabase's default JWT validation.
+[functions.missed-dose-push]
+verify_jwt = false
