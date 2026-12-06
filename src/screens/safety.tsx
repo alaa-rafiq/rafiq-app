@@ -6,6 +6,8 @@ import { getPatientMeds, searchDrugs } from "../lib/api";
 import { drugNameCandidates, matchesAllergy } from "../lib/safety";
 import { Badge, Btn, Card, Empty, Icon, PageHead, Skel } from "../components/ui";
 import acb from "../data/acb.json";
+import seedBase from "../data/seed-base.json";
+import { analyzeDrugPairs } from "../lib/ixvoice";
 
 type Allergy = { id: string; substance: string; note: string | null };
 
@@ -36,6 +38,8 @@ export function SafetyPanel({ patientId }: { patientId: string }) {
   const [err, setErr] = useState(false);
 
   const medList = (meds.data ?? []) as any[];
+  const interactionReport = analyzeDrugPairs(medList.map((m) => String(m.drug_id)));
+  const interactionSourceById = new Map((seedBase as any).interaction_sources.map((source: any) => [source.id, source]));
   const nameOf = (drugId: string) => {
     if (String(drugId).startsWith("custom:")) return String(drugId).slice(7);
     return library.data?.drugs.find((d: any) => d.id === drugId)?.generic_name ?? drugId;
@@ -107,6 +111,49 @@ export function SafetyPanel({ patientId }: { patientId: string }) {
           ? "معلومات إرشادية، اسأل الصيدلي أو الطبيب"
           : "For guidance only. Ask a pharmacist or doctor."}
       </p>
+
+      <Card tone={interactionReport.flagged.length ? "bad" : undefined}>
+        <h2>
+          <Icon name="alert" size={22} />
+          {a ? "مراجعة التداخلات بين أدويتك" : "Drug interaction review"}
+        </h2>
+        <Badge tone="yellow" icon="clock">
+          {a ? "مراجعة أولية من قاعدة البيانات — يلزم اعتماد صيدلي" : "Preliminary database check — pharmacist review required"}
+        </Badge>
+        {meds.loading ? <Skel h={64} /> : medList.length < 2 ? (
+          <p className="muted gap">{a ? "ضيف دوائين أو أكتر عشان نقدر نراجع التركيبات بينهم." : "Add at least two medicines to review combinations."}</p>
+        ) : (
+          <>
+            {interactionReport.flagged.length > 0 ? (
+              <ul className="stack gap">
+                {interactionReport.flagged.map(({ a: aid, b: bid, row }: any) => {
+                  const src: any = interactionSourceById.get(row.source_id);
+                  const level = row.severity === "major" ? (a ? "تداخل مهم" : "Major interaction") : row.severity === "moderate" ? (a ? "تداخل متوسط" : "Moderate interaction") : row.severity === "minor" ? (a ? "تداخل بسيط" : "Minor interaction") : (a ? "تحذير بالنشرة" : "Label warning");
+                  return (
+                    <li key={row.id} className="stack gap">
+                      <div className="row" style={{ justifyContent: "space-between" }}>
+                        <strong><bdi>{nameOf(aid)}</bdi> + <bdi>{nameOf(bid)}</bdi></strong>
+                        <Badge tone={row.severity === "major" ? "bad" : "warn"}>{level}</Badge>
+                      </div>
+                      <p>{a ? (row.description_ar ?? "التفاصيل العلمية للتداخل متاحة في المصدر باللغة الإنجليزية.") : row.description}</p>
+                      {(a ? row.management_ar : row.management) && <p><strong>{a ? "التصرف المقترح:" : "Suggested action:"}</strong> {a ? row.management_ar : row.management}</p>}
+                      {src?.url && <p className="muted">{a ? "المصدر:" : "Source:"} <a href={src.url} target="_blank" rel="noreferrer">{src.name}</a></p>}
+                    </li>
+                  );
+                })}
+              </ul>
+            ) : (
+              <p className="muted gap">{a ? "مفيش تداخل إيجابي مسجل بين التركيبات اللي اتراجعت في قاعدة البيانات." : "No positive interaction record was found among the combinations assessed in this database."}</p>
+            )}
+            <p className="muted gap">
+              {a
+                ? `عدد التركيبات غير المُقيّمة: ${interactionReport.unassessed.length} من ${interactionReport.total}. وعدم وجود سجل لا يعني إن التركيبة آمنة.`
+                : `Unassessed combinations: ${interactionReport.unassessed.length} of ${interactionReport.total}. No record does not mean a combination is safe.`}
+            </p>
+            {customCount > 0 && <p className="muted gap">{a ? `${customCount} دواء متسجل بالاسم فقط ومش داخل في فحص التداخلات.` : `${customCount} custom medicine(s) saved by name only are not included in the interaction check.`}</p>}
+          </>
+        )}
+      </Card>
 
       <Card>
         <h2>

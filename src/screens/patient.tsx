@@ -973,20 +973,27 @@ export function Interactions({ patientId }: { patientId?: string }) {
   const [result, setResult] = useState<{ pairs: any[]; sources: any[] } | null>(null);
   const [failed, setFailed] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [medsReady, setMedsReady] = useState(!patientId);
+  const lastAutoCheck = useRef("");
 
-  useState(() => {
+  useEffect(() => {
+    let active = true;
     if (patientId)
       import("../lib/api").then(({ getPatientMeds }) =>
         getPatientMeds(patientId)
           .then((meds) => {
+            if (!active) return;
             const ids = Array.from(new Set(meds.map((m: any) => m.drug_id).filter((x: string) => !isCustom(x)))) as string[];
             setSelected(ids);
             setMine(ids);
             setCustomCount(meds.filter((m: any) => isCustom(m.drug_id)).length);
+            setMedsReady(true);
           })
-          .catch(() => {}),
+          .catch(() => { if (active) { setFailed(true); setMedsReady(true); } }),
       );
-  });
+    else setMedsReady(true);
+    return () => { active = false; };
+  }, [patientId]);
 
   const check = async () => {
     setBusy(true);
@@ -1001,7 +1008,13 @@ export function Interactions({ patientId }: { patientId?: string }) {
         const found = (rows.data ?? []).filter(
           (r: any) => (r.drug_a_id === a && r.drug_b_id === b) || (r.drug_a_id === b && r.drug_b_id === a),
         );
-        return { a, b, status: found.length ? "verified" : "unavailable", rows: found };
+        const hasInteraction = found.some((r: any) => r.severity !== "none");
+        return {
+          a,
+          b,
+          status: !found.length ? "unassessed" : hasInteraction ? "interaction" : "no_known_interaction",
+          rows: found,
+        };
       });
       setResult({ pairs, sources: sources.data ?? [] });
     } catch {
@@ -1011,6 +1024,14 @@ export function Interactions({ patientId }: { patientId?: string }) {
       setBusy(false);
     }
   };
+
+  useEffect(() => {
+    if (!patientId || !medsReady || selected.length < 2) return;
+    const signature = [...selected].sort().join("|");
+    if (lastAutoCheck.current === signature) return;
+    lastAutoCheck.current = signature;
+    void check();
+  }, [patientId, medsReady, selected]);
 
   const nameOf = (id: string) => library.data?.drugs.find((d: any) => d.id === id)?.generic_name ?? id;
   const sourceOf = (id: string) => result?.sources.find((s: any) => s.id === id);
@@ -1146,25 +1167,26 @@ export function Interactions({ patientId }: { patientId?: string }) {
       )}
       <div className="stack gap">
         {result?.pairs.map((pair, i) => (
-          <Card key={pair.a + pair.b} className={`rise ${pair.status === "verified" ? "ix-verified" : "ix-unavailable"}`} style={{ "--i": i } as any}>
+          <Card key={pair.a + pair.b} className={`rise ${pair.status === "interaction" ? "ix-verified" : "ix-unavailable"}`} style={{ "--i": i } as any}>
             <h2>
               <bdi>{nameOf(pair.a)}</bdi> <Icon name="plus" size={18} /> <bdi>{nameOf(pair.b)}</bdi>
             </h2>
-            <Badge tone={pair.status === "verified" ? "ok" : "info"} icon={pair.status === "verified" ? "check" : "info"}>
-              {t(pair.status === "verified" ? "ix.verified" : "ix.unassessed")}
+            <Badge
+              tone={pair.status === "interaction" ? "warn" : "info"}
+              icon={pair.status === "interaction" ? "alert" : "info"}
+            >
+              {t(pair.status === "interaction" ? "ix.interactionFound" : pair.status === "no_known_interaction" ? "ix.noKnownInteraction" : "ix.unassessed")}
             </Badge>
             <p className="gap">
               <strong>
-                {pair.status === "verified"
-                  ? t("ix.summaryFound", { a: nameOf(pair.a), b: nameOf(pair.b) })
-                  : t("ix.summaryNone", { a: nameOf(pair.a), b: nameOf(pair.b) })}
+                {t(pair.status === "interaction" ? "ix.summaryFound" : pair.status === "no_known_interaction" ? "ix.summaryNoKnown" : "ix.summaryUnassessed", { a: nameOf(pair.a), b: nameOf(pair.b) })}
               </strong>
             </p>
-            {pair.status === "unavailable" ? (
+            {pair.status === "unassessed" ? (
               <p className="muted gap">{t("ix.unassessedNote")}</p>
             ) : (
               pair.rows.map((row: any) => (
-                <div className="gap" key={row.source_id}>
+                <div className="gap" key={row.id ?? row.source_id}>
                   <p>
                     <strong>{t("ix.severity")}:</strong> {t(`ix.${row.severity}`)}{" "}
                     <Badge tone="yellow" icon="clock">
