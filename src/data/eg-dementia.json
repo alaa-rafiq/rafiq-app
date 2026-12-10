@@ -1,0 +1,614 @@
+{
+  "_note": "Egyptian registered dementia products transcribed from the Egyptian Drug Authority database (EDDB, eservices.edaegypt.gov.eg) on 2026-12-10. Trade names, compositions, dosage forms and applicant companies are as registered by EDA. Registration does not mean the product is stocked in every pharmacy.",
+  "verified_on": "2026-12-10",
+  "source": "https://eservices.edaegypt.gov.eg/EDASearch/SearchRegDrugs.aspx",
+  "counts": {
+    "donepezil": 20,
+    "donepezil_memantine": 8,
+    "memantine": 28,
+    "rivastigmine": 17,
+    "galantamine": 2
+  },
+  "products": [
+    {
+      "trade": "ALKAPEZIL 5 mg",
+      "composition": "DONEPEZIL HCl 5.000 mg",
+      "form": "Film Coated Tablets",
+      "form_ar": "أقراص مغلفة",
+      "company": "Chemipharm Pharmaceutical Industries",
+      "molecule": "donepezil"
+    },
+    {
+      "trade": "ALZAGLOB",
+      "composition": "DONEPEZIL HCl 10.000 mg",
+      "form": "Scored Film Coated Tablet",
+      "form_ar": "أقراص مغلفة قابلة للقسم",
+      "company": "Global Health Care",
+      "molecule": "donepezil"
+    },
+    {
+      "trade": "Alzepizil 10 mg",
+      "composition": "DONEPEZIL 10 mg",
+      "form": "Film Coated Tablets",
+      "form_ar": "أقراص مغلفة",
+      "company": "Global NAPI Pharmaceuticals - GNP",
+      "molecule": "donepezil"
+    },
+    {
+      "trade": "ALZEPIZIL 5mg",
+      "composition": "DONEPEZIL 5.000 mg",
+      "form": "Film Coated Tablets",
+      "form_ar": "أقراص مغلفة",
+      "company": "Global NAPI Pharmaceuticals - GNP",
+      "molecule": "donepezil"
+    },
+    {
+      "trade": "Aricept 10 mg",
+      "composition": "DONEPEZIL HCl 10 mg  + DONEPEZIL 9.12 mg",
+      "form": "Film Coated Tablets",
+      "form_ar": "أقراص مغلفة",
+      "company": "Pfizer Biopharmaceuticals Egypt LLC",
+      "molecule": "donepezil"
+    },
+    {
+      "trade": "Aricept 5mg",
+      "composition": "DONEPEZIL HCl 5 mg",
+      "form": "Film Coated Tablets",
+      "form_ar": "أقراص مغلفة",
+      "company": "Pfizer Biopharmaceuticals Egypt LLC",
+      "molecule": "donepezil"
+    },
+    {
+      "trade": "Diradour",
+      "composition": "DONEPEZIL 4.56 mg",
+      "form": "Film Coated Tablets",
+      "form_ar": "أقراص مغلفة",
+      "company": "Hochster pharmaceutical industries",
+      "molecule": "donepezil"
+    },
+    {
+      "trade": "DONAZIL",
+      "composition": "DONEPEZIL HCl 5.000 mg",
+      "form": "Film Coated Tablets",
+      "form_ar": "أقراص مغلفة",
+      "company": "Eva pharma for Pharmaceuticals and Medical Appliances - Eva Pharma",
+      "molecule": "donepezil"
+    },
+    {
+      "trade": "Donazil 10 mg",
+      "composition": "DONEPEZIL 10 mg",
+      "form": "orally disintegrating Tablets",
+      "form_ar": "أقراص تتفتت في الفم",
+      "company": "Eva pharma for Pharmaceuticals and Medical Appliances - Eva Pharma",
+      "molecule": "donepezil"
+    },
+    {
+      "trade": "Donazil 10mg",
+      "composition": "DONEPEZIL HCl 10 mg",
+      "form": "Film Coated Tablets",
+      "form_ar": "أقراص مغلفة",
+      "company": "Eva pharma for Pharmaceuticals and Medical Appliances - Eva Pharma",
+      "molecule": "donepezil"
+    },
+    {
+      "trade": "Donazil 23mg",
+      "composition": "DONEPEZIL HCl 23 mg",
+      "form": "Film Coated Tablets",
+      "form_ar": "أقراص مغلفة",
+      "company": "Eva pharma for Pharmaceuticals and Medical Appliances - Eva Pharma",
+      "molecule": "donepezil"
+    },
+    {
+      "trade": "Donazil 5 mg",
+      "composition": "DONEPEZIL 5 mg",
+      "form": "orally disintegrating Tablets",
+      "form_ar": "أقراص تتفتت في الفم",
+      "company": "Eva pharma for Pharmaceuticals and Medical Appliances - Eva Pharma",
+      "molecule": "donepezil"
+    },
+    {
+      "trade": "Donepezil 10 mg",
+      "composition": "DONEPEZIL 10 mg",
+      "form": "Film Coated Tablets",
+      "form_ar": "أقراص مغلفة",
+      "company": "El Delta for Pharmaceutical Industries - Delta Pharma",
+      "molecule": "donepezil"
+    },
+    {
+      "trade": "Donepezil 5 mg",
+      "composition": "DONEPEZIL 5 mg",
+      "form": "Film Coated Tablets",
+      "form_ar": "أقراص مغلفة",
+      "company": "El Delta for Pharmaceutical Industries - Delta Pharma",
+      "molecule": "donepezil"
+    },
+    {
+      "trade": "Donhimer 5mg",
+      "composition": "DONEPEZIL HCl 5 mg",
+      "form": "Film Coated Tablets",
+      "form_ar": "أقراص مغلفة",
+      "company": "Apex pharma",
+      "molecule": "donepezil"
+    },
+    {
+      "trade": "lidemtzil 5mg",
+      "composition": "DONEPEZIL 5.000 mg",
+      "form": "Dispersible Tablet",
+      "form_ar": "أقراص قابلة للتشتيت",
+      "company": "Life",
+      "molecule": "donepezil"
+    },
+    {
+      "trade": "Nerhapezil 10 mg",
+      "composition": "DONEPEZIL HCl 10.000 mg",
+      "form": "Oro-dispersible Film",
+      "form_ar": "شرائط تتفتت في الفم",
+      "company": "Technocure Pharma",
+      "molecule": "donepezil"
+    },
+    {
+      "trade": "Nerhapezil 5 mg",
+      "composition": "DONEPEZIL HCl 5.000 mg",
+      "form": "Oro-dispersible Film",
+      "form_ar": "شرائط تتفتت في الفم",
+      "company": "Technocure Pharma",
+      "molecule": "donepezil"
+    },
+    {
+      "trade": "Norepezil",
+      "composition": "DONEPEZIL HCl 10.000 mg",
+      "form": "Film Coated Tablets",
+      "form_ar": "أقراص مغلفة",
+      "company": "Tabarak Trade Pharma",
+      "molecule": "donepezil"
+    },
+    {
+      "trade": "Norepezil 5 mg",
+      "composition": "DONEPEZIL HCl 5.00 mg",
+      "form": "Film Coated Tablets",
+      "form_ar": "أقراص مغلفة",
+      "company": "Tabarak Trade Pharma",
+      "molecule": "donepezil"
+    },
+    {
+      "trade": "Alzepizil plus 14/10 mg",
+      "composition": "MEMANTINE HYDROCHLORIDE 14.000 mg  + DONEPEZIL HCl 10.000 mg",
+      "form": "Extended release hard gelatin capsule",
+      "form_ar": "كبسولات ممتدة المفعول",
+      "company": "Global NAPI Pharmaceuticals - GNP",
+      "molecule": "donepezil_memantine"
+    },
+    {
+      "trade": "Donazepine 14/10 mg",
+      "composition": "MEMANTINE HYDROCHLORIDE 14 mg  + DONEPEZIL HCl 10 mg",
+      "form": "Hard gelatin capsules containing pellets",
+      "form_ar": "كبسولات",
+      "company": "EVAPHARMA for Pharmaceutical Industries ( EVAPHARMA)",
+      "molecule": "donepezil_memantine"
+    },
+    {
+      "trade": "Donazepine 28/10 mg",
+      "composition": "MEMANTINE HYDROCHLORIDE 28 mg  + DONEPEZIL HCl 10 mg",
+      "form": "Hard gelatin capsules containing pellets",
+      "form_ar": "كبسولات",
+      "company": "EVAPHARMA for Pharmaceutical Industries ( EVAPHARMA)",
+      "molecule": "donepezil_memantine"
+    },
+    {
+      "trade": "Memedoniz 21 /10",
+      "composition": "MEMANTINE HYDROCHLORIDE 21 mg  + DONEPEZIL HCl 10 mg",
+      "form": "Extended release hard gelatin capsule",
+      "form_ar": "كبسولات ممتدة المفعول",
+      "company": "P and C Labs - Pellets and CR Products",
+      "molecule": "donepezil_memantine"
+    },
+    {
+      "trade": "Memedoniz 28/10 mg",
+      "composition": "MEMANTINE HYDROCHLORIDE 28.000 mg  + DONEPEZIL HCl 10.000 mg",
+      "form": "Extended release hard gelatin capsule",
+      "form_ar": "كبسولات ممتدة المفعول",
+      "company": "P and C Labs - Pellets and CR Products",
+      "molecule": "donepezil_memantine"
+    },
+    {
+      "trade": "Memedoniz 7/10",
+      "composition": "MEMANTINE HYDROCHLORIDE 7 mg  + DONEPEZIL HCl 10 mg",
+      "form": "Extended release hard gelatin capsule",
+      "form_ar": "كبسولات ممتدة المفعول",
+      "company": "P and C Labs - Pellets and CR Products",
+      "molecule": "donepezil_memantine"
+    },
+    {
+      "trade": "Mixmazil 14/10 mg",
+      "composition": "MEMANTINE HYDROCHLORIDE 14.000 mg  + DONEPEZIL HCl 10.000 mg",
+      "form": "Extended release hard gelatin capsule",
+      "form_ar": "كبسولات ممتدة المفعول",
+      "company": "Hikma Pharmaceuticals industries",
+      "molecule": "donepezil_memantine"
+    },
+    {
+      "trade": "Mixmazil 28/10 mg",
+      "composition": "MEMANTINE HYDROCHLORIDE 28 mg  + DONEPEZIL HCl 10 mg",
+      "form": "Extended release hard gelatin capsule",
+      "form_ar": "كبسولات ممتدة المفعول",
+      "company": "Hikma Pharmaceuticals industries",
+      "molecule": "donepezil_memantine"
+    },
+    {
+      "trade": "Alomantinesun 10 mg",
+      "composition": "MEMANTINE HYDROCHLORIDE 10 mg",
+      "form": "Film Coated Tablets",
+      "form_ar": "أقراص مغلفة",
+      "company": "Sun pharma Egypt limited",
+      "molecule": "memantine"
+    },
+    {
+      "trade": "Alomantinesun 5 mg",
+      "composition": "MEMANTINE HYDROCHLORIDE 5 mg",
+      "form": "Film Coated Tablets",
+      "form_ar": "أقراص مغلفة",
+      "company": "Sun pharma Egypt limited",
+      "molecule": "memantine"
+    },
+    {
+      "trade": "Alzazonex",
+      "composition": "MEMANTINE HYDROCHLORIDE 28.000 mg",
+      "form": "Extended release hard gelatin capsule",
+      "form_ar": "كبسولات ممتدة المفعول",
+      "company": "Zeta Pharma for Pharmaceutical Industries (Zeta Pharma)",
+      "molecule": "memantine"
+    },
+    {
+      "trade": "Alzemantine 10 mg",
+      "composition": "MEMANTINE 8.31 mg",
+      "form": "Oro-dispersible tablet",
+      "form_ar": "أقراص تتفتت في الفم",
+      "company": "AVERROES PHARMA for pharmaceutical industries",
+      "molecule": "memantine"
+    },
+    {
+      "trade": "Alzemantine 20 mg",
+      "composition": "MEMANTINE 16.62 mg",
+      "form": "Oro-dispersible tablet",
+      "form_ar": "أقراص تتفتت في الفم",
+      "company": "AVERROES PHARMA for pharmaceutical industries",
+      "molecule": "memantine"
+    },
+    {
+      "trade": "Alzixa",
+      "composition": "MEMANTINE 10.000 mg",
+      "form": "Film Coated Tablets",
+      "form_ar": "أقراص مغلفة",
+      "company": "Mash for pharmaceutical Industries and cosmetic - mash premiere",
+      "molecule": "memantine"
+    },
+    {
+      "trade": "Alzixa 5 mg",
+      "composition": "MEMANTINE HYDROCHLORIDE 5 mg",
+      "form": "Film Coated Tablets",
+      "form_ar": "أقراص مغلفة",
+      "company": "Mash for pharmaceutical Industries and cosmetic - mash premiere",
+      "molecule": "memantine"
+    },
+    {
+      "trade": "Alzmenda",
+      "composition": "MEMANTINE 8.31 mg/gm",
+      "form": "Oral Drops",
+      "form_ar": "نقط فموية",
+      "company": "Marcyrl pharmaceutical industries - MPI",
+      "molecule": "memantine"
+    },
+    {
+      "trade": "Alzmenda 10mg",
+      "composition": "MEMANTINE 8.31 mg",
+      "form": "Film Coated Tablets",
+      "form_ar": "أقراص مغلفة",
+      "company": "Marcyrl pharmaceutical industries - MPI",
+      "molecule": "memantine"
+    },
+    {
+      "trade": "Alzmenda 20 mg",
+      "composition": "MEMANTINE 20.000 mg",
+      "form": "Film Coated Tablets",
+      "form_ar": "أقراص مغلفة",
+      "company": "Marcyrl pharmaceutical industries - MPI",
+      "molecule": "memantine"
+    },
+    {
+      "trade": "Alzmenda 5 mg",
+      "composition": "MEMANTINE HYDROCHLORIDE 5.000 mg",
+      "form": "Film Coated Tablets",
+      "form_ar": "أقراص مغلفة",
+      "company": "Marcyrl pharmaceutical industries - MPI",
+      "molecule": "memantine"
+    },
+    {
+      "trade": "Condomania 10 mg",
+      "composition": "MEMANTINE HYDROCHLORIDE 10 mg",
+      "form": "Film Coated Tablets",
+      "form_ar": "أقراص مغلفة",
+      "company": "The Tenth of Ramadan for Pharmaceutical Industries & Diagnostic Reagents \"RAMEDA\"",
+      "molecule": "memantine"
+    },
+    {
+      "trade": "DELMENDA 10 mg",
+      "composition": "MEMANTINE HYDROCHLORIDE 10.000 mg",
+      "form": "Film Coated Tablets",
+      "form_ar": "أقراص مغلفة",
+      "company": "El Delta for Pharmaceutical Industries - Delta Pharma",
+      "molecule": "memantine"
+    },
+    {
+      "trade": "DEMENTEXA",
+      "composition": "MEMANTINE HYDROCHLORIDE 10.000 mg",
+      "form": "Film Coated Tablets",
+      "form_ar": "أقراص مغلفة",
+      "company": "pharaonia pharmaceuticals (pharo pharma)",
+      "molecule": "memantine"
+    },
+    {
+      "trade": "EBIXA 10 mg",
+      "composition": "MEMANTINE 8.31 mg",
+      "form": "Film Coated Tablets",
+      "form_ar": "أقراص مغلفة",
+      "company": "Multipharma for Pharmaceuticals and Chemicals Company",
+      "molecule": "memantine"
+    },
+    {
+      "trade": "Iximantine",
+      "composition": "MEMANTINE HYDROCHLORIDE 10 mg",
+      "form": "Oral Solution",
+      "form_ar": "محلول فموي",
+      "company": "Chemipharm Pharmaceutical Industries",
+      "molecule": "memantine"
+    },
+    {
+      "trade": "LURVNTEL",
+      "composition": "MEMANTINE HYDROCHLORIDE 10.000 mg",
+      "form": "Film Coated Tablets",
+      "form_ar": "أقراص مغلفة",
+      "company": "Elixir pharma",
+      "molecule": "memantine"
+    },
+    {
+      "trade": "MANTINE 10 mg",
+      "composition": "MEMANTINE 8.310 mg",
+      "form": "Film Coated Tablets",
+      "form_ar": "أقراص مغلفة",
+      "company": "Adwia",
+      "molecule": "memantine"
+    },
+    {
+      "trade": "Memantcare",
+      "composition": "MEMANTINE HYDROCHLORIDE 10 mg",
+      "form": "Scored Film Coated Tablet",
+      "form_ar": "أقراص مغلفة قابلة للقسم",
+      "company": "Multicare Egypt for Pharmaceutical Industries",
+      "molecule": "memantine"
+    },
+    {
+      "trade": "Memantine Hydrochloride",
+      "composition": "MEMANTINE HYDROCHLORIDE 10 mg/ml",
+      "form": "Oral Solution",
+      "form_ar": "محلول فموي",
+      "company": "Diligence Pharma",
+      "molecule": "memantine"
+    },
+    {
+      "trade": "Memexa",
+      "composition": "MEMANTINE 0.831 gm",
+      "form": "Oral Drops",
+      "form_ar": "نقط فموية",
+      "company": "copad egypt for trade and pharmaceutical industries (copad pharma)",
+      "molecule": "memantine"
+    },
+    {
+      "trade": "memexa 10 mg",
+      "composition": "MEMANTINE 10.000 mg",
+      "form": "Film Coated Tablets",
+      "form_ar": "أقراص مغلفة",
+      "company": "copad egypt for trade and pharmaceutical industries (copad pharma)",
+      "molecule": "memantine"
+    },
+    {
+      "trade": "PENTABIXA",
+      "composition": "MEMANTINE HYDROCHLORIDE 10.000 mg",
+      "form": "Film Coated Tablets",
+      "form_ar": "أقراص مغلفة",
+      "company": "penta pharma egypt",
+      "molecule": "memantine"
+    },
+    {
+      "trade": "Ravemantine",
+      "composition": "MEMANTINE HYDROCHLORIDE 10 mg",
+      "form": "Film Coated Tablets",
+      "form_ar": "أقراص مغلفة",
+      "company": "Eva pharma for Pharmaceuticals and Medical Appliances - Eva Pharma",
+      "molecule": "memantine"
+    },
+    {
+      "trade": "Serinomantine 14 mg",
+      "composition": "MEMANTINE HYDROCHLORIDE 14 mg",
+      "form": "Hard Gelatin Capsules Containing Extended Release Pellets",
+      "form_ar": "كبسولات ممتدة المفعول",
+      "company": "Eva pharma for Pharmaceuticals and Medical Appliances - Eva Pharma",
+      "molecule": "memantine"
+    },
+    {
+      "trade": "Serinomantine 28 mg",
+      "composition": "MEMANTINE HYDROCHLORIDE 28 mg",
+      "form": "Hard Gelatin Capsules Containing Extended Release Pellets",
+      "form_ar": "كبسولات ممتدة المفعول",
+      "company": "Eva pharma for Pharmaceuticals and Medical Appliances - Eva Pharma",
+      "molecule": "memantine"
+    },
+    {
+      "trade": "Serinomantine 7mg",
+      "composition": "MEMANTINE HYDROCHLORIDE 7 mg",
+      "form": "Hard Gelatin Capsules Containing Extended Release Pellets",
+      "form_ar": "كبسولات ممتدة المفعول",
+      "company": "Eva pharma for Pharmaceuticals and Medical Appliances - Eva Pharma",
+      "molecule": "memantine"
+    },
+    {
+      "trade": "Zalhinapex",
+      "composition": "MEMANTINE HYDROCHLORIDE 2.000 mg",
+      "form": "Oral Solution",
+      "form_ar": "محلول فموي",
+      "company": "Apex pharma",
+      "molecule": "memantine"
+    },
+    {
+      "trade": "Exelon® 4.5 mg",
+      "composition": "RIVASTIGMINE 7.2 mg",
+      "form": "Hard Gelatin Capsules",
+      "form_ar": "كبسولات",
+      "company": "Novartis Pharma",
+      "molecule": "rivastigmine"
+    },
+    {
+      "trade": "Exelon® Patch 10",
+      "composition": "RIVASTIGMINE 18 mg/5cm2",
+      "form": "Transdermal Patch",
+      "form_ar": "لاصقة جلدية",
+      "company": "Novartis Pharma",
+      "molecule": "rivastigmine"
+    },
+    {
+      "trade": "Exelon® patch 5",
+      "composition": "RIVASTIGMINE 9 mg/5cm2",
+      "form": "Transdermal Patch",
+      "form_ar": "لاصقة جلدية",
+      "company": "Novartis Pharma",
+      "molecule": "rivastigmine"
+    },
+    {
+      "trade": "Exelon®1.5 mg",
+      "composition": "RIVASTIGMINE 1.5 mg",
+      "form": "Hard Gelatin Capsules",
+      "form_ar": "كبسولات",
+      "company": "Novartis Pharma",
+      "molecule": "rivastigmine"
+    },
+    {
+      "trade": "Exelon®3mg",
+      "composition": "RIVASTIGMINE 3 mg",
+      "form": "Hard Gelatin Capsules",
+      "form_ar": "كبسولات",
+      "company": "Novartis Pharma",
+      "molecule": "rivastigmine"
+    },
+    {
+      "trade": "Exelon®6mg",
+      "composition": "RIVASTIGMINE 6 mg",
+      "form": "Hard Gelatin Capsules",
+      "form_ar": "كبسولات",
+      "company": "Novartis Pharma",
+      "molecule": "rivastigmine"
+    },
+    {
+      "trade": "Mentiamax 1.5 mg",
+      "composition": "RIVASTIGMINE 1.5 mg",
+      "form": "Hard Gelatin Capsules",
+      "form_ar": "كبسولات",
+      "company": "Chemipharm Pharmaceutical Industries",
+      "molecule": "rivastigmine"
+    },
+    {
+      "trade": "Mentiamax 3 mg",
+      "composition": "RIVASTIGMINE 3 mg",
+      "form": "Hard Gelatin Capsules",
+      "form_ar": "كبسولات",
+      "company": "Chemipharm Pharmaceutical Industries",
+      "molecule": "rivastigmine"
+    },
+    {
+      "trade": "Mentiamax 4.5 mg",
+      "composition": "RIVASTIGMINE 4.5 mg",
+      "form": "Hard Gelatin Capsules",
+      "form_ar": "كبسولات",
+      "company": "Chemipharm Pharmaceutical Industries",
+      "molecule": "rivastigmine"
+    },
+    {
+      "trade": "Mentiamax 6 mg",
+      "composition": "RIVASTIGMINE 6 mg",
+      "form": "Hard Gelatin Capsules",
+      "form_ar": "كبسولات",
+      "company": "Chemipharm Pharmaceutical Industries",
+      "molecule": "rivastigmine"
+    },
+    {
+      "trade": "Rivahimer 3 mg",
+      "composition": "RIVASTIGMINE 3 mg",
+      "form": "Hard Gelatin Capsules",
+      "form_ar": "كبسولات",
+      "company": "The Arab drug company for pharmaceuticals and chemical industries",
+      "molecule": "rivastigmine"
+    },
+    {
+      "trade": "Rivahimer 4.5 mg",
+      "composition": "RIVASTIGMINE 4.5 mg",
+      "form": "Hard Gelatin Capsules",
+      "form_ar": "كبسولات",
+      "company": "The Arab drug company for pharmaceuticals and chemical industries",
+      "molecule": "rivastigmine"
+    },
+    {
+      "trade": "RIVAMASH",
+      "composition": "RIVASTIGMINE 6.000 mg",
+      "form": "Hard Gelatin Capsules",
+      "form_ar": "كبسولات",
+      "company": "Bio Med For Pharmaceutical Industries (BIOMED)",
+      "molecule": "rivastigmine"
+    },
+    {
+      "trade": "RIVAMASH",
+      "composition": "RIVASTIGMINE 3.000 mg",
+      "form": "Hard Gelatin Capsules",
+      "form_ar": "كبسولات",
+      "company": "Bio Med For Pharmaceutical Industries (BIOMED)",
+      "molecule": "rivastigmine"
+    },
+    {
+      "trade": "RIVAMASH",
+      "composition": "RIVASTIGMINE 1.500 mg",
+      "form": "Hard Gelatin Capsules",
+      "form_ar": "كبسولات",
+      "company": "Bio Med For Pharmaceutical Industries (BIOMED)",
+      "molecule": "rivastigmine"
+    },
+    {
+      "trade": "RIVAMASH",
+      "composition": "RIVASTIGMINE 4.500 mg",
+      "form": "Hard Gelatin Capsules",
+      "form_ar": "كبسولات",
+      "company": "Bio Med For Pharmaceutical Industries (BIOMED)",
+      "molecule": "rivastigmine"
+    },
+    {
+      "trade": "Rivastalone",
+      "composition": "RIVASTIGMINE 16 mg/5ml",
+      "form": "Oral Solution",
+      "form_ar": "محلول فموي",
+      "company": "Eva pharma for Pharmaceuticals and Medical Appliances - Eva Pharma",
+      "molecule": "rivastigmine"
+    },
+    {
+      "trade": "Famalzyl",
+      "composition": "GALANTAMINE 4 mg",
+      "form": "Oral Solution",
+      "form_ar": "محلول فموي",
+      "company": "October Pharma",
+      "molecule": "galantamine"
+    },
+    {
+      "trade": "FAMALZYL",
+      "composition": "GALANTAMINE 8.000 mg",
+      "form": "Film Coated Tablets",
+      "form_ar": "أقراص مغلفة",
+      "company": "October Pharma",
+      "molecule": "galantamine"
+    }
+  ]
+}

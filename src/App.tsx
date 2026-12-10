@@ -8,6 +8,7 @@ import { MemoryLane } from "./screens/memories";
 import { Interactions, PatientHome, PatientInteractions, PatientMeds, PatientShell, PatientToday } from "./screens/patient";
 import { Profile, PatientCare, Settings } from "./screens/account";
 import { DrugDetail, Library } from "./screens/library";
+import { EgyptDementia } from "./screens/eg";
 import {
   CaregiverHome,
   CaregiverPatient,
@@ -45,6 +46,7 @@ export default function App() {
               <Route path="meds" element={<PatientMeds />} />
               <Route path="library" element={<Library />} />
               <Route path="library/:id" element={<DrugDetail />} />
+              <Route path="dementia" element={<EgyptDementia />} />
               <Route path="interactions" element={<PatientInteractions />} />
               <Route path="care" element={<PatientCare />} />
               <Route path="memories" element={<MemoryLane />} />
@@ -73,6 +75,7 @@ export default function App() {
               </Route>
               <Route path="library" element={<Library />} />
               <Route path="library/:id" element={<DrugDetail />} />
+              <Route path="dementia" element={<EgyptDementia />} />
               <Route path="interactions" element={<Interactions />} />
               <Route path="profile" element={<Profile />} />
               <Route path="settings" element={<Settings />} />
