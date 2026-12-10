@@ -317,6 +317,23 @@ export const en: typeof import("./ar").ar = {
     "originalText": "Original text",
     "intlRef": "International reference",
   },
+  "eg": {
+    "title": "Dementia and Alzheimer’s medicines in Egypt",
+    "sub": "{n} products registered with the Egyptian Drug Authority",
+    "entry": "Dementia and Alzheimer’s medicines in Egypt",
+    "entrySub": "{n} registered products, from the EDA database",
+    "source": "Transcribed from the Egyptian Drug Authority database on {date}: trade name, composition, strength, form and company are as registered there. Registration does not mean the product is stocked in every pharmacy. Ask a pharmacist or doctor.",
+    "company": "Company",
+    "originalForm": "Registered form",
+    "safety": "Safety information for the active ingredient",
+    "molecules": {
+      "donepezil": "Donepezil",
+      "donepezil_memantine": "Donepezil + memantine",
+      "memantine": "Memantine",
+      "rivastigmine": "Rivastigmine",
+      "galantamine": "Galantamine"
+    }
+  },
   "meds": {
     "nameLabel": "Medicine name",
     "nameHint": "type it as it appears on the box",

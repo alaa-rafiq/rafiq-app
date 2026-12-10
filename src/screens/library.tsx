@@ -9,6 +9,7 @@ import { Badge, Card, Empty, Field, PageHead, Skel } from "../components/ui";
 import { Icon } from "../components/Icon";
 import { PackArt } from "../components/art";
 import contraAr from "../data/facts-ar.json";
+import { egProductCount } from "./eg";
 
 const FACT_SECTIONS: [string, string][] = [
   ["boxed_warning", "alert"],
@@ -60,6 +61,16 @@ export function Library() {
       <PageHead title={t("library.title")} sub={data ? t("library.count", { n: data.drugs.length }) : undefined} icon="book" />
       <ReviewNote />
       <p className="notice" role="note"><Icon name="info" size={20} />{t("library.coverageNote")}</p>
+      <Link to={`/${role}/dementia`} className="card druglink rise">
+        <span className="iconwrap">
+          <Icon name="heart" size={28} />
+        </span>
+        <div>
+          <h2>{t("eg.entry")}</h2>
+          <p className="muted" style={{ margin: 0 }}>{t("eg.entrySub", { n: egProductCount() })}</p>
+        </div>
+        <Icon name="chevron" size={24} className="chev" />
+      </Link>
       <Field id="q" type="search" icon="search" label={t("library.search")} value={query} onChange={(e) => setQuery(e.target.value)} autoComplete="off" />
       {error && (
         <p className="error" role="alert">
